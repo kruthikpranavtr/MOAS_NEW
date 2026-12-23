@@ -39,7 +39,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
   const [routingStatus, setRoutingStatus] = useState<{
-    type: "success" | "wrongPassword" | "notFound";
+    type: "success" | "wrongPassword" | "notFound" | "offline";
     message: string;
   } | null>(null);
 
@@ -117,8 +117,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
     } catch (err: any) {
       setIsLoading(false);
       setRoutingStatus({
-        type: "wrongPassword",
-        message: "Connection failed. Please ensure the MOAS server is running.",
+        type: "offline",
+        message: "Could not reach the MOAS server, so your password was not checked. Please try again later.",
       });
     }
   };
