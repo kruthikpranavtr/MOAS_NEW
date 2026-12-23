@@ -13,7 +13,7 @@ export class CompanyController {
         location: req.query.location as string | undefined,
         size: (req.query.size || req.query.companySize) as string | undefined,
         verifiedOnly: req.query.verifiedOnly === "true",
-        verificationStatus: req.query.verificationStatus as string | undefined,
+        verificationStatus: (req.query.verificationStatus || req.query.verifiedStatus) as string | undefined,
         minRating: req.query.minRating ? parseFloat(req.query.minRating as string) : undefined,
       };
 

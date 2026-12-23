@@ -13,3 +13,5 @@ uploads/**
  
 *.docx
 
+
+.postgres_data/
