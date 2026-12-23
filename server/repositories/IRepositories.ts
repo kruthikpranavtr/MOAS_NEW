@@ -103,7 +103,7 @@ export interface IMessagingRepository {
 
 export interface IProfileViewRepository {
   getAll(userId?: string): Promise<{ count: number; views: ProfileViewRecord[] }>;
-  record(view: Partial<ProfileViewRecord>): Promise<ProfileViewRecord>;
+  record(view: Partial<ProfileViewRecord>): Promise<ProfileViewRecord | null>;
   clear(userId?: string): Promise<{ success: boolean; cleared: number } | boolean>;
 }
 

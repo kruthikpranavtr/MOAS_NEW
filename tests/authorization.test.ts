@@ -413,6 +413,22 @@ test("MOAS Phase 6 Role-Based Access Control & Permissions Test Suite", async (t
       .set("Authorization", `Bearer ${candBToken}`)
       .send({ userId: candAId });
     assert.equal(resetOtherViewsRes.status, 403);
+
+    // A view counts only for a logged-in employer, and the request cannot choose the name or company
+    const invented = { userId: candAId, viewerName: "Talent Partner", viewerCompany: "Famous AI Lab", isVerifiedRecruiter: true };
+    const record = (token?: string) => {
+      const req = request(app).post("/api/moas/profile-views/record");
+      return (token ? req.set("Authorization", `Bearer ${token}`) : req).send(invented);
+    };
+    assert.equal((await record()).status, 401);
+    assert.equal((await record(candBToken)).status, 403);
+    const viewRes = await record(empAlphaToken);
+    assert.equal(viewRes.status, 201);
+    assert.notEqual(viewRes.body.view.viewerName, "Talent Partner");
+    assert.notEqual(viewRes.body.view.viewerCompany, "Famous AI Lab");
+    const ownViews = await request(app).get("/api/moas/profile-views").set("Authorization", `Bearer ${candAToken}`);
+    assert.equal(ownViews.body.count, 1);
+    assert.equal((await request(app).post("/api/moas/ratings").send({ companyName: "X", rating: 5 })).status, 401);
   });
 
   // 9. Admin Security & Self-Registration Prevention

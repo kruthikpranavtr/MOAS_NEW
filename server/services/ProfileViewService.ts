@@ -9,23 +9,21 @@ export class ProfileViewService {
     return await this.profileViewRepo.getAll(userId);
   }
 
-  async recordView(viewData: {
-    userId?: string;
-    recruiterId?: string;
-    recruiterName?: string;
-    recruiterRole?: string;
-    recruiterCompany?: string;
-    recruiterAvatar?: string;
-    action?: "viewed" | "searched" | "downloaded_resume";
-  }): Promise<ProfileViewRecord> {
+  async recordView(data: {
+    userId: string;
+    source?: string;
+    jobId?: string;
+    jobTitle?: string;
+    viewer: { userId: string; name: string; role: string };
+  }): Promise<ProfileViewRecord | null> {
     return await this.profileViewRepo.record({
-      userId: viewData.userId || "anonymous",
-      recruiterId: viewData.recruiterId || "rec_anon",
-      recruiterName: viewData.recruiterName || "Recruiter",
-      recruiterRole: viewData.recruiterRole || "Talent Acquisition",
-      recruiterCompany: viewData.recruiterCompany || "Confidential",
-      recruiterAvatar: viewData.recruiterAvatar || "",
-      action: viewData.action || "viewed",
+      userId: data.userId,
+      source: data.source,
+      jobId: data.jobId,
+      jobTitle: data.jobTitle,
+      recruiterId: data.viewer.userId,
+      viewerName: data.viewer.name,
+      viewerType: data.viewer.role,
     });
   }
 

@@ -280,7 +280,8 @@ export default function App() {
   useEffect(() => {
     const interval = setInterval(async () => {
       try {
-        const viewsRes = await fetch("/api/moas/profile-views");
+        if (!localStorage.getItem("moas_auth_token")) return;
+        const viewsRes = await authFetch("/api/moas/profile-views");
         if (viewsRes.ok) {
           const viewsData = await viewsRes.json();
           if (viewsData.success) {
@@ -297,61 +298,10 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Live Profile Views Interactive Handlers
-  const handleSimulateLiveProfileView = async (companyName?: string) => {
-    try {
-      const targetCompany = companyName || "Anthropic AI";
-      const compObj = companies.find(
-        (c) => c.name.toLowerCase() === targetCompany.toLowerCase()
-      );
-
-      const res = await fetch("/api/moas/profile-views/record", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userId: user.id || "candidate-current",
-          viewerType: "Recruiter",
-          viewerName: `Talent Partner (${targetCompany.split(" ")[0]})`,
-          viewerCompany: targetCompany,
-          viewerRole: "Senior Technical Talent Acquisition",
-          viewerAvatar:
-            compObj?.logo ||
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
-          source:
-            applications.length > 0
-              ? `Application Review (${applications[0].jobTitle})`
-              : "Direct MOAS Candidate Discovery",
-          isVerifiedRecruiter: true,
-          durationSeconds: Math.floor(Math.random() * 90) + 40,
-        }),
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.view) {
-          setProfileViewEvents((prev) => [data.view, ...prev]);
-          setProfileViews((prev) => prev + 1);
-
-          // Add live system alert notification
-          const newNotif: AppNotification = {
-            id: `notif-view-${Date.now()}`,
-            title: `Live Recruiter Inspection: ${data.view.viewerCompany}`,
-            description: `${data.view.viewerName} inspected your verified candidate profile via ${data.view.source}.`,
-            time: "Just now",
-            type: "system",
-            read: false,
-          };
-          setNotifications((prev) => [newNotif, ...prev]);
-        }
-      }
-    } catch (err) {
-      console.error("Failed to record simulated view:", err);
-    }
-  };
-
+  // Profile views
   const handleResetProfileViews = async () => {
     try {
-      const res = await fetch("/api/moas/profile-views/reset", {
+      const res = await authFetch("/api/moas/profile-views/reset", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: user.id || undefined }),
@@ -372,20 +322,11 @@ export default function App() {
     roleTitle: string
   ) => {
     try {
-      await fetch("/api/moas/profile-views/record", {
+      // The server takes the name and the company from the login
+      await authFetch("/api/moas/profile-views/record", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userId: candidateId,
-          viewerType: "Employer",
-          viewerName: user.name || "Verified Enterprise Recruiter",
-          viewerCompany: user.companyName || "Verified Tech Employer",
-          viewerRole: "Hiring Manager & Talent Lead",
-          viewerAvatar: user.avatarUrl,
-          source: `Candidate Review (${roleTitle || "Applicant Pipeline"})`,
-          isVerifiedRecruiter: true,
-          durationSeconds: 110,
-        }),
+        body: JSON.stringify({ userId: candidateId, source: `Application for ${roleTitle || "a job"}` }),
       });
       fetchDataFromBackend();
     } catch (e) {
@@ -1551,7 +1492,6 @@ export default function App() {
         viewsCount={profileViews}
         viewEvents={profileViewEvents}
         user={user}
-        onSimulateView={handleSimulateLiveProfileView}
         onResetViews={handleResetProfileViews}
       />
     </div>

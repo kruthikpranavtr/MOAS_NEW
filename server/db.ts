@@ -1395,19 +1395,17 @@ export async function recordProfileView(
   const newView: DBProfileView = {
     id,
     userId: viewData.userId || "candidate-current",
-    viewerType: viewData.viewerType || "Recruiter",
-    viewerName: viewData.viewerName || "Staff Technical Recruiter",
-    viewerCompany: viewData.viewerCompany || "Anthropic AI",
-    viewerRole: viewData.viewerRole || "Talent Acquisition Partner",
-    viewerAvatar:
-      viewData.viewerAvatar ||
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
-    source: viewData.source || "Direct Candidate Search",
+    viewerType: viewData.viewerType || "Employer",
+    viewerName: viewData.viewerName || "",
+    viewerCompany: viewData.viewerCompany || "",
+    viewerRole: viewData.viewerRole || "",
+    viewerAvatar: viewData.viewerAvatar || "",
+    source: viewData.source || "",
     viewedAt: viewData.viewedAt || now,
-    durationSeconds: viewData.durationSeconds || Math.floor(Math.random() * 85) + 35,
+    durationSeconds: viewData.durationSeconds,
     jobId: viewData.jobId,
     jobTitle: viewData.jobTitle,
-    isVerifiedRecruiter: viewData.isVerifiedRecruiter ?? true,
+    isVerifiedRecruiter: viewData.isVerifiedRecruiter ?? false,
   };
 
   memoryStore.profileViews.set(newView.id, newView);

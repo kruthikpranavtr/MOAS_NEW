@@ -29,21 +29,21 @@ export class ProfileViewController {
     }
   }
 
-  async recordView(req: Request, res: Response) {
+  /** A view is recorded only for a logged-in employer. Who looked comes from the session, never from the request. */
+  async recordView(req: AuthenticatedRequest, res: Response) {
     try {
-      const authReq = req as AuthenticatedRequest;
-      const viewData = {
-        ...req.body,
-        viewerId: authReq.user?.userId || req.body.viewerId,
-        viewerName: authReq.user?.name || req.body.viewerName || "Platform Visitor",
-        viewerRole: authReq.user?.role || req.body.viewerRole,
-      };
-
-      const recorded = await profileViewService.recordView(viewData);
-      return sendSuccess(res, { view: recorded, message: "Profile view recorded." }, 201);
+      const viewer = req.user;
+      if (!viewer) return sendError(res, "Authentication required.", 401);
+      const { userId, source, jobId, jobTitle } = req.body || {};
+      if (!userId || userId === viewer.userId) {
+        return sendError(res, "userId of the viewed candidate is required.", 400);
+      }
+      const view = await profileViewService.recordView({ userId, source, jobId, jobTitle, viewer });
+      if (!view) return sendError(res, "Candidate not found.", 404);
+      return sendSuccess(res, { view, message: "Profile view recorded." }, 201);
     } catch (error: any) {
       logger.error("[ProfileView] recordView error:", error);
-      return sendError(res, error.message || "Failed to record profile view", 500);
+      return sendError(res, "Failed to record profile view", 500);
     }
   }
 

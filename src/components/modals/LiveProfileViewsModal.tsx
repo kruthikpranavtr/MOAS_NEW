@@ -11,7 +11,6 @@ import {
   UserCheck,
   CheckCircle2,
   ExternalLink,
-  Zap,
 } from "lucide-react";
 import { ProfileViewEvent, UserProfile } from "../../types";
 
@@ -21,7 +20,6 @@ interface LiveProfileViewsModalProps {
   viewsCount: number;
   viewEvents: ProfileViewEvent[];
   user: UserProfile;
-  onSimulateView: (companyName?: string, recruiterRole?: string) => Promise<void>;
   onResetViews: () => Promise<void>;
 }
 
@@ -31,26 +29,14 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
   viewsCount,
   viewEvents,
   user,
-  onSimulateView,
   onResetViews,
 }) => {
-  const [isSimulating, setIsSimulating] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
-  const [selectedCompany, setSelectedCompany] = useState("Anthropic AI");
 
   if (!isOpen) return null;
 
-  const handleTriggerSimulation = async () => {
-    setIsSimulating(true);
-    try {
-      await onSimulateView(selectedCompany);
-    } finally {
-      setIsSimulating(false);
-    }
-  };
-
   const handleTriggerReset = async () => {
-    if (!window.confirm("Reset all profile views to 0 to verify clean live tracking?")) return;
+    if (!window.confirm("Delete the list of your profile views?")) return;
     setIsResetting(true);
     try {
       await onResetViews();
@@ -62,13 +48,6 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
   // Compute live metrics
   const uniqueCompanies = new Set(viewEvents.map((v) => v.viewerCompany)).size;
   const verifiedRecruitersCount = viewEvents.filter((v) => v.isVerifiedRecruiter).length;
-  const avgDuration =
-    viewEvents.length > 0
-      ? Math.round(
-          viewEvents.reduce((acc, v) => acc + (v.durationSeconds || 60), 0) / viewEvents.length
-        )
-      : 0;
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
       <div
@@ -85,13 +64,12 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
               <div className="flex items-center gap-2 mb-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  LIVE RECRUITER TRACKING ACTIVE
+                  EMPLOYER VIEWS
                 </span>
-                <span className="text-xs text-slate-400">Cloud Firestore Synced</span>
               </div>
-              <h2 className="text-xl font-extrabold tracking-tight">Live Profile Impressions & Activity</h2>
+              <h2 className="text-xl font-extrabold tracking-tight">Who viewed your profile</h2>
               <p className="text-xs text-slate-300 mt-0.5">
-                Authentic, real-time views registered when employers & recruiters inspect {user.name}&apos;s profile.
+                Employers who opened the profile of {user.name}.
               </p>
             </div>
           </div>
@@ -125,12 +103,12 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
           </div>
 
           <div className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Avg. Inspection</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Verified</span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-2xl font-black text-slate-900">
-                {avgDuration > 0 ? `${avgDuration}s` : "--"}
+                {verifiedRecruitersCount}
               </span>
-              <span className="text-[10px] text-slate-500 font-medium">Duration</span>
+              <span className="text-[10px] text-slate-500 font-medium">By a verified company</span>
             </div>
           </div>
         </div>
@@ -140,7 +118,7 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-sm font-bold text-slate-900">Verified Recruiter Views Audit Trail</h3>
+              <h3 className="text-sm font-bold text-slate-900">Views</h3>
             </div>
             <span className="text-xs text-slate-500">
               {viewEvents.length} recorded event{viewEvents.length === 1 ? "" : "s"}
@@ -154,18 +132,8 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
               </div>
               <h4 className="text-sm font-bold text-slate-800">No profile views recorded yet</h4>
               <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-                Your live counter starts strictly at 0. When verified recruiters or employers view your candidate profile or review your applications, real live views will record here instantly.
+                When an employer opens your profile from one of your applications, it appears here.
               </p>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <button
-                  onClick={handleTriggerSimulation}
-                  disabled={isSimulating}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Zap className="w-3.5 h-3.5" />
-                  <span>{isSimulating ? "Pinging Recruiter..." : "Test Recruiter Live View"}</span>
-                </button>
-              </div>
             </div>
           ) : (
             <div className="space-y-3">
@@ -185,14 +153,9 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
                     className="p-4 bg-white border border-slate-200/90 rounded-2xl shadow-2xs hover:border-indigo-500/40 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
-                      <img
-                        src={
-                          evt.viewerAvatar ||
-                          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop"
-                        }
-                        alt={evt.viewerCompany}
-                        className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
-                      />
+                      <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 border border-slate-200 shrink-0 flex items-center justify-center font-bold">
+                        {(evt.viewerName || "?").charAt(0).toUpperCase()}
+                      </div>
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-bold text-slate-900">{evt.viewerName}</span>
@@ -210,9 +173,6 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
                           <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium">
                             {evt.source}
                           </span>
-                          {evt.durationSeconds && (
-                            <span>{evt.durationSeconds}s inspection</span>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -231,27 +191,7 @@ export const LiveProfileViewsModal: React.FC<LiveProfileViewsModalProps> = ({
         {/* Modal Footer / Interactive Live Actions */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <select
-              value={selectedCompany}
-              onChange={(e) => setSelectedCompany(e.target.value)}
-              className="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
-            >
-              <option value="Anthropic AI">Anthropic AI</option>
-              <option value="Google DeepMind">Google DeepMind</option>
-              <option value="Cursor / Anysphere">Cursor / Anysphere</option>
-              <option value="Mistral Systems">Mistral Systems</option>
-              <option value="NVIDIA Corp">NVIDIA Corp</option>
-              <option value="Databricks Mosaic">Databricks Mosaic</option>
-            </select>
-            <button
-              onClick={handleTriggerSimulation}
-              disabled={isSimulating}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer shrink-0"
-              title="Record a live verified recruiter view in real-time"
-            >
-              <Zap className="w-3.5 h-3.5" />
-              <span>{isSimulating ? "Recording..." : "Simulate Recruiter View"}</span>
-            </button>
+            <p className="text-xs text-slate-500">Only logged-in employers are counted.</p>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">

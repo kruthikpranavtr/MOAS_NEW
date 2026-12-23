@@ -406,17 +406,18 @@ export class CompanyController {
 
   async postRating(req: AuthenticatedRequest, res: Response) {
     try {
+      if (!req.user) return sendError(res, "Authentication required.", 401);
       const { companyId, companyName, rating, reviewTitle, reviewText } = req.body;
       const targetCompany = companyId || companyName;
-      if (!targetCompany || !rating) {
+      if (!targetCompany || !(Number(rating) >= 1 && Number(rating) <= 5)) {
         return sendError(res, "companyId (or companyName) and rating (1-5) are required", 400);
       }
 
       const userSession = {
-        userId: req.user?.userId || req.body.userId || "usr-anon",
-        name: req.user?.name || req.body.userName || "Verified Candidate",
-        role: req.user?.role || req.body.userRole || "Candidate",
-        email: req.user?.email || req.body.email,
+        userId: req.user.userId,
+        name: req.user.name,
+        role: req.user.role,
+        email: req.user.email,
       };
 
       const result = await companyService.submitRating(req.body, userSession);

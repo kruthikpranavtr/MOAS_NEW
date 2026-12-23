@@ -6,33 +6,34 @@ function mapRowToView(row: any): ProfileViewRecord {
   return {
     id: row.id,
     userId: row.user_id,
-    viewerType: row.viewer_type || "Recruiter",
-    viewerName: row.viewer_name || "Verified Recruiter",
-    viewerCompany: row.viewer_company || "AI Enterprise",
-    viewerRole: row.viewer_role || "Technical Sourcer",
+    viewerType: row.viewer_type || "Employer",
+    viewerName: row.viewer_name,
+    viewerCompany: row.viewer_company || "",
+    viewerRole: row.viewer_role || "",
     viewerAvatar: row.viewer_avatar || undefined,
     recruiterId: row.viewer_id || undefined,
-    recruiterName: row.viewer_name || "Verified Recruiter",
-    recruiterCompany: row.viewer_company || "AI Enterprise",
-    recruiterRole: row.viewer_role || "Technical Sourcer",
+    recruiterName: row.viewer_name,
+    recruiterCompany: row.viewer_company || "",
+    recruiterRole: row.viewer_role || "",
     recruiterAvatar: row.viewer_avatar || undefined,
-    source: row.source || "Search & Recommendations",
+    source: row.source || "",
     viewedAt: row.viewed_at || (row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString()),
-    durationSeconds: row.duration_seconds || 60,
+    durationSeconds: row.duration_seconds ?? undefined,
     jobId: row.job_id || undefined,
     jobTitle: row.job_title || undefined,
-    isVerifiedRecruiter: row.is_verified_recruiter ?? true,
+    isVerifiedRecruiter: row.is_verified_recruiter === true,
   };
 }
 
 export class ProfileViewRepository implements IProfileViewRepository {
   async getAll(userId?: string): Promise<{ count: number; views: ProfileViewRecord[] }> {
-    let sql = "SELECT * FROM profile_views";
+    // Rows without a viewer are test entries of an earlier version ("Simulate Recruiter View")
+    let sql = "SELECT * FROM profile_views WHERE viewer_id IS NOT NULL";
     const params: any[] = [];
 
     if (userId) {
       params.push(userId);
-      sql += " WHERE user_id = $1";
+      sql += " AND user_id = $1";
     }
 
     sql += " ORDER BY created_at DESC;";
@@ -41,41 +42,40 @@ export class ProfileViewRepository implements IProfileViewRepository {
     return { count: views.length, views };
   }
 
-  async record(view: Partial<ProfileViewRecord>): Promise<ProfileViewRecord> {
-    const id = view.id || `view-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-    const userId = view.userId || "usr-anon";
+  async record(view: Partial<ProfileViewRecord>): Promise<ProfileViewRecord | null> {
+    const target = await query("SELECT id FROM users WHERE id = $1 LIMIT 1;", [view.userId]);
+    if (target.rows.length === 0) return null;
 
-    // Ensure viewed user exists
-    const userExists = await query("SELECT id FROM users WHERE id = $1 LIMIT 1;", [userId]);
-    if (userExists.rows.length === 0) {
-      await query(
-        `INSERT INTO users (id, email, password_hash, role, name, email_verified)
-        VALUES ($1, $2, 'scrypt:autogen', 'Candidate', 'User', true)
-        ON CONFLICT (email) DO NOTHING;`,
-        [userId, `${userId}@moas.ai`]
-      );
-    }
+    // The company, the role there and its verification come from the membership table
+    const membership = await query(
+      `SELECT c.name, c.verified, cm.role
+       FROM moas.company_members cm
+       JOIN moas.companies c ON cm.company_id = c.id
+       WHERE cm.user_id = $1 AND cm.status <> 'pending'
+       ORDER BY cm.created_at LIMIT 1;`,
+      [view.recruiterId]
+    );
+    const company = membership.rows[0];
 
     const res = await query(
       `INSERT INTO profile_views (
-        id, user_id, viewer_type, viewer_name, viewer_company, viewer_role,
-        viewer_avatar, source, viewed_at, duration_seconds, job_id, job_title, is_verified_recruiter
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+        id, user_id, viewer_id, viewer_type, viewer_name, viewer_company, viewer_role,
+        source, viewed_at, duration_seconds, job_id, job_title, is_verified_recruiter
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, $10, $11, $12)
       RETURNING *;`,
       [
-        id,
-        userId,
-        view.viewerType || "Recruiter",
-        view.viewerName || view.recruiterName || "Talent Partner",
-        view.viewerCompany || view.recruiterCompany || "Leading AI Lab",
-        view.viewerRole || view.recruiterRole || "Senior Recruiter",
-        view.viewerAvatar || view.recruiterAvatar || null,
-        view.source || "Talent Match Engine",
-        view.viewedAt || new Date().toISOString(),
-        view.durationSeconds || 60,
+        `view-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+        view.userId,
+        view.recruiterId || null,
+        view.viewerType || "Employer",
+        view.viewerName || "",
+        company?.name || "",
+        company?.role || "",
+        view.source || null,
+        new Date().toISOString(),
         view.jobId || null,
         view.jobTitle || null,
-        view.isVerifiedRecruiter ?? true,
+        company?.verified === true,
       ]
     );
 

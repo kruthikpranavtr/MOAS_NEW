@@ -73,7 +73,7 @@ legacyRouter.get("/companies", (req, res) => companyController.getCompanies(req,
 legacyRouter.get("/moas/companies", (req, res) => companyController.getCompanies(req, res));
 legacyRouter.get("/moas/top-companies", (req, res) => companyController.getTopCompanies(req, res));
 legacyRouter.get("/moas/ratings", (req, res) => companyController.getRatings(req, res));
-legacyRouter.post("/moas/ratings", (req, res) => companyController.postRating(req, res));
+legacyRouter.post("/moas/ratings", requireAuth, (req, res) => companyController.postRating(req, res));
 legacyRouter.patch("/companies/:id/verify", requireAuth, requireAdmin, (req, res) =>
   companyController.verifyCompany(req, res)
 );
@@ -95,7 +95,7 @@ legacyRouter.delete("/alerts/:id", requireAuth, (req, res) => jobAlertController
 // 7. PROFILE VIEWS (Legacy /api/moas/profile-views/*)
 // ==========================================
 legacyRouter.get("/moas/profile-views", requireAuth, (req, res) => profileViewController.getViews(req, res));
-legacyRouter.post("/moas/profile-views/record", (req, res) => profileViewController.recordView(req, res));
+legacyRouter.post("/moas/profile-views/record", requireAuth, requireRole(["Employer", "employer", "Admin"]), (req, res) => profileViewController.recordView(req, res));
 legacyRouter.post("/moas/profile-views/reset", requireAuth, (req, res) => profileViewController.resetViews(req, res));
 
 // ==========================================

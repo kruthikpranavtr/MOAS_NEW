@@ -560,27 +560,26 @@ export class CompanyService {
       throw new Error("Duplicate review: You have already submitted a review for this company.");
     }
 
-    const ratingVal = Math.min(Math.max(Number(data.rating) || 5, 1), 5);
+    const ratingVal = Math.min(Math.max(Number(data.rating), 1), 5);
+    if (!Number.isFinite(ratingVal)) throw new Error("A rating from 1 to 5 is required.");
 
     const newRating: CompanyRatingRecord = {
       id: data.id || `rate-${Date.now()}`,
       companyId: data.companyId,
       companyName: compName,
       userId: userSession.userId,
-      userName: data.userName || userSession.name || "Verified Reviewer",
-      userRole: data.userRole || userSession.role || "Team Member",
-      userAvatar:
-        data.userAvatar ||
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+      userName: userSession.name,
+      userRole: data.userRole || userSession.role || "",
+      userAvatar: data.userAvatar || "",
       rating: ratingVal,
       cultureRating: Number(data.cultureRating) || ratingVal,
       workLifeRating: Number(data.workLifeRating) || ratingVal,
       growthRating: Number(data.growthRating) || ratingVal,
       compensationRating: Number(data.compensationRating) || ratingVal,
-      reviewTitle: data.reviewTitle || `Experience with ${compName}`,
-      reviewText: data.reviewText || "Strong technical culture with high engineering standards.",
-      pros: data.pros || "Great work environment and skilled peers",
-      cons: data.cons || "Fast-paced deliverables",
+      reviewTitle: data.reviewTitle || "",
+      reviewText: data.reviewText || "",
+      pros: data.pros || "",
+      cons: data.cons || "",
       recommendToFriend: data.recommendToFriend !== undefined ? Boolean(data.recommendToFriend) : true,
       createdAt: new Date().toISOString(),
     };
