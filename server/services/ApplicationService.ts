@@ -1,3 +1,4 @@
+import { jobSkills, matchSkills } from "../../src/lib/skillMatch.js";
 import { applicationRepository } from "../repositories/ApplicationRepository.js";
 import { jobRepository } from "../repositories/JobRepository.js";
 import { userRepository } from "../repositories/UserRepository.js";
@@ -173,6 +174,10 @@ export class ApplicationService {
       }
     }
 
+    // The score comes from the saved profile and job, not from the request
+    const candidate = await userRepository.getByIdOrEmail(candidateSession.userId);
+    const { matchScore } = matchSkills(candidate?.skills || [], jobSkills(targetJob));
+
     // 4. Construct authoritative application record
     const newApp: ApplicationRecord = {
       id: data.id || `app-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
@@ -185,7 +190,7 @@ export class ApplicationService {
       appliedDate: new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
       status: "Applied",
       stage: "Initial Screening",
-      matchScore: data.matchScore ?? 90,
+      matchScore: matchScore ?? undefined,
       resumeId: resolvedResumeId,
       resumeName: resolvedResumeName,
       resumeUrl: resolvedResumeUrl,

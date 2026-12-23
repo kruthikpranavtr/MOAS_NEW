@@ -159,9 +159,8 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
 
   // Average rating of all companies
   const averageRating = useMemo(() => {
-    if (companies.length === 0) return "4.7";
-    const sum = companies.reduce((acc, c) => acc + c.rating, 0);
-    return (sum / companies.length).toFixed(1);
+    const rated = companies.filter((c) => c.rating > 0);
+    return rated.length ? (rated.reduce((acc, c) => acc + c.rating, 0) / rated.length).toFixed(1) : null;
   }, [companies]);
 
   const handleViewJobs = (companyName: string) => {
@@ -219,7 +218,7 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
               <Star className="w-4 h-4 fill-cyan-400" />
             </div>
             <div>
-              <div className="text-lg font-extrabold text-white">{averageRating} / 5.0</div>
+              <div className="text-lg font-extrabold text-white">{averageRating === null ? "No ratings yet" : `${averageRating} / 5.0`}</div>
               <div className="text-[11px] text-slate-400">Average Employer Score</div>
             </div>
           </div>
@@ -237,8 +236,8 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
               <MessageSquare className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-lg font-extrabold text-white">{ratings.length || "200+"} Reviews</div>
-              <div className="text-[11px] text-slate-400">Persistent Candidate Reviews</div>
+              <div className="text-lg font-extrabold text-white">{ratings.length} Reviews</div>
+              <div className="text-[11px] text-slate-400">From MOAS members</div>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -520,14 +519,14 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
                         ))}
                       </div>
                       <span className="text-base font-extrabold text-cyan-950">
-                        {company.rating.toFixed(1)}
+                        {company.rating > 0 ? company.rating.toFixed(1) : "No ratings yet"}
                       </span>
                       <span className="text-xs text-cyan-800 font-medium">
-                        ({company.reviewsCount || companyReviews.length}+ ratings)
+                        {Number(company.reviewsCount) > 0 ? `(${company.reviewsCount} ${Number(company.reviewsCount) === 1 ? "rating" : "ratings"})` : ""}
                       </span>
                     </div>
 
-                    {company.rating >= 4.8 && (
+                    {company.rating >= 4.8 && Number(company.reviewsCount) >= 5 && (
                       <span className="px-2 py-0.5 bg-cyan-200/80 text-cyan-900 rounded-md text-[10px] font-black uppercase tracking-wider">
                         Elite Workplace
                       </span>
@@ -535,7 +534,7 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
                   </div>
 
                   {/* Sub-Metric Bars */}
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className={`grid-cols-2 gap-2 text-xs ${company.rating > 0 ? "grid" : "hidden"}`}>
                     <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
                       <span className="text-slate-600 font-medium">🏢 Culture</span>
                       <span className="font-bold text-slate-800">
@@ -775,10 +774,10 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
                   Comprehensive Workplace Rating
                 </span>
                 <span className="text-base font-extrabold text-cyan-950">
-                  {selectedCompanyForDetails.rating.toFixed(1)} / 5.0
+                  {selectedCompanyForDetails.rating > 0 ? `${selectedCompanyForDetails.rating.toFixed(1)} / 5.0` : "No ratings yet"}
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className={`grid-cols-2 sm:grid-cols-4 gap-2 text-xs ${selectedCompanyForDetails.rating > 0 ? "grid" : "hidden"}`}>
                 <div className="p-2.5 rounded-xl bg-white border border-cyan-100 text-center">
                   <div className="text-[11px] text-slate-500 font-medium">Workplace Culture</div>
                   <div className="font-bold text-slate-900 mt-0.5">

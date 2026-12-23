@@ -224,7 +224,8 @@ export class ResumeController {
   async analyzeResume(req: AuthenticatedRequest, res: Response) {
     try {
       const { id } = req.params;
-      const { role, skills, experienceYears, targetJobRequirements } = req.body;
+      const { role, skills, experienceYears } = req.body;
+      const targetJobRequirements = req.body.targetJobRequirements || req.body.jobRequirements;
 
       const callerSession = req.user
         ? {

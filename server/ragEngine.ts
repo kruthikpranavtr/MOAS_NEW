@@ -1,3 +1,4 @@
+import { fitLabel, jobSkills, matchSkills } from "../src/lib/skillMatch.js";
 import { GoogleGenAI } from "@google/genai";
 
 export interface JobDocument {
@@ -38,7 +39,7 @@ export interface RAGMatchResponse {
   jobId: string;
   jobTitle: string;
   company: string;
-  matchScore: number;
+  matchScore: number | null;
   groundedSummary: string;
   verifiedStrengths: Array<{
     strength: string;
@@ -51,7 +52,6 @@ export interface RAGMatchResponse {
     recommendation: string;
   }>;
   tailoredApplicationPitch: string;
-  atsScore: number;
   source: string;
 }
 
@@ -123,7 +123,7 @@ export function scoreDocumentSimilarity(queryTokens: string[], job: JobDocument)
 
   // Normalization to 0-100 percentage
   const maxPossible = Math.max(1, queryTokens.length * 4);
-  const normalizedScore = Math.min(99, Math.max(30, Math.round((rawScore / maxPossible) * 75) + (matchedKeywords.length > 0 ? 25 : 0)));
+  const normalizedScore = Math.min(100, Math.round((rawScore / maxPossible) * 100));
 
   // Generate citation snippet
   const snippet = `${job.title} at ${job.company} (${job.location}, ${job.workMode || "Hybrid"}): ${job.description.slice(0, 140)}... Tech: ${job.tags.slice(0, 4).join(", ")}`;
@@ -156,7 +156,7 @@ export function retrieveTopJobChunks(query: string, jobs: JobDocument[], topK: n
 
   // Sort descending by similarity score
   scored.sort((a, b) => b.similarityScore - a.similarityScore);
-  return scored.slice(0, topK);
+  return scored.filter((c) => c.matchedKeywords.length > 0).slice(0, topK);
 }
 
 // RAG Search Handler (Retrieval-Augmented Generation)
@@ -167,6 +167,10 @@ export async function handleRAGSearch(
   language: string = "en"
 ): Promise<RAGSearchResponse> {
   const retrievedChunks = retrieveTopJobChunks(query, jobs, 4);
+
+  if (retrievedChunks.length === 0) {
+    return { success: true, query, groundedAnswer: `No job on MOAS matches "${query}". Try a skill, job title or city.`, retrievedJobs: [], source: "moas-search" };
+  }
 
   if (!aiClient) {
     // Grounded deterministic RAG fallback response
@@ -181,7 +185,7 @@ export async function handleRAGSearch(
     return {
       success: true,
       query,
-      groundedAnswer: `Based on your query **"${query}"**, our RAG (Retrieval-Augmented Generation) engine retrieved and analyzed ${retrievedChunks.length} relevant positions from the MOAS verified database:\n\n${topPicks}\n\n💡 *RAG Recommendation*: You can apply directly or initiate an autonomous agent application workflow for any of these roles.`,
+      groundedAnswer: `Based on your query **"${query}"**, these are the closest of the jobs listed on MOAS:\n\n${topPicks}`,
       retrievedJobs: retrievedChunks,
       source: "moas-rag-engine",
     };
@@ -247,41 +251,29 @@ export async function handleRAGJobMatch(
   aiClient: GoogleGenAI | null
 ): Promise<RAGMatchResponse> {
   const candidateSkills = candidate.skills || [];
-  const jobRequirements = job.requirements || job.tags;
+  const jobRequirements = jobSkills(job);
 
-  // Match skills
-  const matched = candidateSkills.filter((s) =>
-    jobRequirements.some((r) => r.toLowerCase().includes(s.toLowerCase()) || s.toLowerCase().includes(r.toLowerCase()))
-  );
-  const gaps = jobRequirements.filter(
-    (r) => !candidateSkills.some((s) => s.toLowerCase().includes(r.toLowerCase()) || r.toLowerCase().includes(s.toLowerCase()))
-  );
+  // Compare skills
+  const { matchedSkills: matched, missingSkills: gaps, matchScore } = matchSkills(candidateSkills, jobRequirements);
+  const total = matched.length + gaps.length;
+  // Facts worked out from the two skill lists; the model only helps with wording
+  const base: RAGMatchResponse = {
+    success: true,
+    jobId: job.id,
+    jobTitle: job.title,
+    company: job.company,
+    matchScore,
+    groundedSummary:
+      matchScore === null
+        ? "This job does not list any skills to compare with."
+        : `${fitLabel(matchScore)}: your profile has ${matched.length} of the ${total} skills listed for ${job.title} at ${job.company}.`,
+    verifiedStrengths: matched.map((s) => ({ strength: s, citedJobRequirement: `Listed in the ${job.title} requirements`, candidateEvidence: "In your profile skills" })),
+    criticalSkillGaps: gaps.map((g) => ({ skill: g, importance: "Medium" as const, recommendation: `Add ${g} to your profile if you already know it, or build a small project with it.` })),
+    tailoredApplicationPitch: `Dear Hiring Team at ${job.company},\n\nI am applying for the ${job.title} role.${matched.length ? ` I have worked with ${matched.slice(0, 4).join(", ")}.` : ""} [Add one or two sentences about a project that shows this.]\n\nI would welcome the chance to talk about the role.\n\nBest regards,\n${candidate.name}`,
+    source: "skill-comparison",
+  };
 
-  const calculatedScore = Math.min(98, Math.max(65, Math.round((matched.length / Math.max(1, jobRequirements.length)) * 50) + 48));
-
-  if (!aiClient) {
-    return {
-      success: true,
-      jobId: job.id,
-      jobTitle: job.title,
-      company: job.company,
-      matchScore: calculatedScore,
-      groundedSummary: `${candidate.name} has a strong ${calculatedScore}% grounded alignment with ${job.company}'s requirements for ${job.title}, particularly across core algorithmic and front-end development pillars.`,
-      verifiedStrengths: matched.slice(0, 3).map((s) => ({
-        strength: `Demonstrated proficiency in ${s}`,
-        citedJobRequirement: `Matches required core competency for ${job.title}`,
-        candidateEvidence: `Verified in candidate skills portfolio & experience profile`,
-      })),
-      criticalSkillGaps: gaps.slice(0, 2).map((g) => ({
-        skill: g,
-        importance: "Medium",
-        recommendation: `Highlight recent hands-on projects or self-study in ${g} to boost ATS relevancy.`,
-      })),
-      tailoredApplicationPitch: `Dear Hiring Team at ${job.company},\n\nI am writing to express my strong interest in the ${job.title} role. With hands-on experience in ${matched.slice(0, 3).join(", ")}, I have built scalable full-stack applications with optimal latency. I admire ${job.company}'s engineering standards and would welcome the opportunity to discuss how my skill set will deliver value to your team.\n\nBest regards,\n${candidate.name}`,
-      atsScore: Math.min(96, calculatedScore + 3),
-      source: "moas-rag-engine",
-    };
-  }
+  if (!aiClient) return base;
 
   try {
     const prompt = `You are MOAS RAG Match Engine. Analyze candidate profile against the retrieved target job document.
@@ -299,28 +291,10 @@ Candidate Profile:
 - Verified Skills: ${candidateSkills.join(", ")}
 - Experience Level: ${candidate.experience}
 
-Perform a grounded RAG matching analysis and output a valid JSON object with this exact structure:
-{
-  "matchScore": number (65 to 98),
-  "groundedSummary": "2-3 sentences evaluating exact fit based on retrieved job requirements and candidate profile",
-  "verifiedStrengths": [
-    {
-      "strength": "specific strength",
-      "citedJobRequirement": "exact job requirement it fulfills",
-      "candidateEvidence": "evidence from candidate profile"
-    }
-  ],
-  "criticalSkillGaps": [
-    {
-      "skill": "missing or nice-to-have requirement",
-      "importance": "High" | "Medium" | "Low",
-      "recommendation": "actionable advice to bridge the gap"
-    }
-  ],
-  "tailoredApplicationPitch": "A personalized, compelling 3-paragraph outreach pitch/cover letter for this specific role and company",
-  "atsScore": number (70 to 99)
-}
-Only output the JSON.`;
+The skill comparison is already done: has ${matched.join(", ") || "none"}; missing ${gaps.join(", ") || "none"}.
+Use only the facts above. Do not invent experience, employers, projects or results, and do not give a score.
+Return only JSON:
+{"groundedSummary": "2 sentences on the fit", "tailoredApplicationPitch": "a short cover letter, with [brackets] where the person must add a real example", "gapAdvice": {"<missing skill>": "one specific way to learn or show it"}}`;
 
     const response = await aiClient.models.generateContent({
       model: "gemini-3.8-flash",
@@ -332,44 +306,14 @@ Only output the JSON.`;
 
     const parsed = JSON.parse(response.text || "{}");
     return {
-      success: true,
-      jobId: job.id,
-      jobTitle: job.title,
-      company: job.company,
-      matchScore: parsed.matchScore || calculatedScore,
-      groundedSummary: parsed.groundedSummary || "Strong alignment with core job requirements.",
-      verifiedStrengths: parsed.verifiedStrengths || [],
-      criticalSkillGaps: parsed.criticalSkillGaps || [],
-      tailoredApplicationPitch: parsed.tailoredApplicationPitch || "",
-      atsScore: parsed.atsScore || calculatedScore,
-      source: "gemini-3.8-flash+rag",
+      ...base,
+      groundedSummary: parsed.groundedSummary || base.groundedSummary,
+      tailoredApplicationPitch: parsed.tailoredApplicationPitch || base.tailoredApplicationPitch,
+      criticalSkillGaps: base.criticalSkillGaps.map((g) => ({ ...g, recommendation: parsed.gapAdvice?.[g.skill] || g.recommendation })),
+      source: "skill-comparison + gemini-3.8-flash",
     };
   } catch (error) {
     console.error("RAG Job Match error:", error);
-    return {
-      success: true,
-      jobId: job.id,
-      jobTitle: job.title,
-      company: job.company,
-      matchScore: calculatedScore,
-      groundedSummary: `Solid alignment with ${job.company}'s technical requirements.`,
-      verifiedStrengths: [
-        {
-          strength: "Proficiency in core engineering stack",
-          citedJobRequirement: `Core requirement for ${job.title}`,
-          candidateEvidence: candidateSkills.slice(0, 3).join(", "),
-        },
-      ],
-      criticalSkillGaps: [
-        {
-          skill: gaps[0] || "Advanced Systems Optimization",
-          importance: "Medium",
-          recommendation: "Demonstrate practical production experience in this area.",
-        },
-      ],
-      tailoredApplicationPitch: `Dear Hiring Manager,\n\nI am thrilled to apply for the ${job.title} position at ${job.company}. My background in ${candidateSkills.slice(0, 3).join(", ")} aligns directly with your technical needs.`,
-      atsScore: 88,
-      source: "moas-rag-resilience",
-    };
+    return base;
   }
 }

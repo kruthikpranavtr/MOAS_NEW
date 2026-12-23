@@ -1,3 +1,4 @@
+import { Markdown } from "../Markdown";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Search,
@@ -194,7 +195,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   const urlConv = queryParams?.get("conv");
   const initialMode = (urlMode === "agent" || urlView === "agent" || urlView === "copilot") ? "agent" : "llm";
 
-  const defaultConvId = urlConv || (conversations.find((c) => c.id === "conv-deepmind-recruiter") ? "conv-deepmind-recruiter" : conversations[0]?.id || "conv-moas-ai");
+  const defaultConvId = urlConv || conversations[0]?.id || "conv-moas-ai";
 
   const [selectedConvId, setSelectedConvId] = useState<string>(defaultConvId);
   const [activeTab, setActiveTab] = useState<"All" | "Unread">("All");
@@ -214,110 +215,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     "Autonomously find roles matching my profile, benchmark compensation, craft tailored recruiter outreach, and generate technical interview challenges"
   );
   const [isAgentRunning, setIsAgentRunning] = useState(false);
-  const [agentResult, setAgentResult] = useState<AgentRunResult | null>(() => {
-    return {
-      goal: "Help me land a Senior AI / Machine Learning Engineer role focusing on RAG and distributed systems",
-      status: "completed",
-      source: "Google Gemini 3.8 Flash + BM25 RAG Pipeline",
-      plan: [
-        "1. Query verified job repository via weighted BM25",
-        "2. Execute candidate fit matrix against mandatory requirements",
-        "3. Benchmark compensation bands and equity expectations",
-        "4. Synthesize tailored recruiter outreach pitch",
-        "5. Formulate deep-dive system design & algorithmic interview scenarios",
-        "6. Package atomic application with ATS verification badge"
-      ],
-      steps: [
-        {
-          stepNumber: 1,
-          title: "RAG Job Corpus Retrieval",
-          thought: "Querying embedded PostgreSQL 18 repository with BM25 weighting for 'Senior AI Engineer RAG PyTorch'...",
-          tool: "search_jobs_rag",
-          input: { query: "Senior AI Engineer RAG", minScore: 80 },
-          output: { matchedCount: 4, topRequisition: "Staff Machine Learning Engineer (Anthropic Partner Labs)" },
-          status: "completed",
-          durationMs: 320
-        },
-        {
-          stepNumber: 2,
-          title: "Candidate-Job Fit & Citation Matrix",
-          thought: "Analyzing candidate resume tokens against mandatory GPU clustering and RAG pipeline requirements...",
-          tool: "assess_candidate_fit",
-          input: { candidateId: "cand_001", targetJob: "Staff ML Engineer" },
-          output: { atsScore: 94, verifiedStrengths: ["PyTorch", "RAG", "TypeScript", "PostgreSQL"], gaps: ["Multi-region Kubernetes federation"] },
-          status: "completed",
-          durationMs: 410
-        },
-        {
-          stepNumber: 3,
-          title: "Market Compensation Benchmarking",
-          thought: "Benchmarking 85th percentile salary and equity bands for 2-4 years experience in Bengaluru/Remote...",
-          tool: "benchmark_compensation",
-          input: { role: "Staff ML Engineer", region: "Bengaluru / Remote" },
-          output: { targetBand: "₹36 LPA - ₹52 LPA", equityPercentile: "85th Percentile" },
-          status: "completed",
-          durationMs: 180
-        },
-        {
-          stepNumber: 4,
-          title: "Grounded Recruiter Outreach Synthesis",
-          thought: "Synthesizing evidence-backed application cover pitch linking candidate PyTorch & RAG achievements to job requirements...",
-          tool: "draft_application_pitch",
-          input: { candidateName: "TR. Kruthik Pranav", targetCompany: "Anthropic Partner Labs" },
-          output: { pitchGenerated: true },
-          status: "completed",
-          durationMs: 520
-        },
-        {
-          stepNumber: 5,
-          title: "Technical Mock Interview Synthesis",
-          thought: "Formulating role-specific system design scenarios and algorithmic coding challenges targeting gap remediation...",
-          tool: "generate_technical_prep",
-          input: { focusAreas: ["Low-Latency RAG", "Verbatim Requirement Citations"] },
-          output: { scenariosCount: 3 },
-          status: "completed",
-          durationMs: 380
-        },
-        {
-          stepNumber: 6,
-          title: "Atomic Application Submission",
-          thought: "Packaging atomic candidate payload and committing to embedded PostgreSQL 18 WASM and Cloud Firestore...",
-          tool: "execute_auto_apply",
-          input: { stage: "Applied", atsScore: 94 },
-          output: { applicationId: "app_901", status: "Active" },
-          status: "completed",
-          durationMs: 240
-        }
-      ],
-      finalSynthesis: "Autonomous career workflow complete. Target requisition locked: Staff Machine Learning Engineer at Anthropic Partner Labs. Candidate demonstrates 94% ATS alignment backed by verified proficiencies in PyTorch, TypeScript, and RAG architectures. Recruiter pitch synthesized and technical interview preparation challenges compiled.",
-      actionableArtifacts: {
-        recommendedJobIds: ["job_ml_101"],
-        marketInsights: {
-          medianSalary: "₹36 LPA - ₹52 LPA",
-          demandLevel: "Very High (Top 5%)",
-          topHiringLocations: ["Bengaluru", "Remote", "Hyderabad"]
-        },
-        tailoredPitch: "Dear Hiring Team at Anthropic Partner Labs,\n\nI am applying for the Staff Machine Learning Engineer position. With direct experience architecting production Retrieval-Augmented Generation (RAG) pipelines, building TypeScript microservices, and implementing BM25 token-weighted retrieval engines, I achieve a 94% ATS alignment with your cited role specifications. My recent work demonstrates deterministic citation grounding and low-latency WebAssembly relational persistence.\n\nI look forward to discussing how my experience with PyTorch and distributed AI systems can support your team's initiatives.",
-        mockQuestions: [
-          {
-            question: "Architect a low-latency hybrid BM25 + RAG retrieval pipeline for production scale.",
-            category: "System Design",
-            sampleAnswerHint: "Discuss sparse token weighting, reciprocal rank fusion (RRF), in-memory caching, and sub-500ms SLA guarantees."
-          },
-          {
-            question: "How do you eliminate hallucination and enforce verbatim requirement citations in LLM outputs?",
-            category: "Generative AI",
-            sampleAnswerHint: "Detail structured prompt schema injection, token verification bounds, and deterministic substring validation."
-          },
-          {
-            question: "Explain multi-node GPU cluster scheduling and fault tolerance in distributed PyTorch training.",
-            category: "Distributed ML",
-            sampleAnswerHint: "Address gradient synchronization, checkpoint offloading, NCCL backends, and handling worker node dropouts."
-          }
-        ]
-      }
-    };
-  });
+  const [agentResult, setAgentResult] = useState<AgentRunResult | null>(null);
   const [copiedPitch, setCopiedPitch] = useState(false);
 
   // Chatbot specific language state
@@ -580,10 +478,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     return true;
   });
 
-  const isAiAssistant =
-    currentConv?.id === "conv-moas-ai" ||
-    currentConv?.recruiterName?.toLowerCase().includes("ai") ||
-    currentConv?.company?.includes("MOAS");
+  const isAiAssistant = currentConv?.id === "conv-moas-ai";
 
   const activeLanguageOption =
     SUPPORTED_LANGUAGES.find((l) => l.code === chatLanguage) || SUPPORTED_LANGUAGES[0];
@@ -732,7 +627,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             </div>
 
             {/* AI Architecture Selector: LLM Assistant | RAG Search | Agentic Copilot */}
-            {currentConv.isBot && (
+            {isAiAssistant && (
               <div className="px-4 py-2 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between gap-2 overflow-x-auto">
                 <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-xl">
                   <button
@@ -912,7 +807,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
                           }`}
                         >
-                          {displayText}
+                          {isMe ? displayText : <Markdown text={displayText} />}
 
                           {/* Translation Tag if active */}
                           {isTranslated && (
@@ -926,6 +821,31 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                 Show Original
                               </button>
                             </div>
+                          )}
+                          {msg.live === false && (
+                            <p className="mt-2 pt-2 border-t border-slate-200 text-xs text-amber-800">
+                              Not checked on the web. Facts that change may be out of date.
+                            </p>
+                          )}
+                          {!!msg.sources?.length && (
+                            <div className="mt-2 pt-2 border-t border-slate-200 text-xs text-slate-600">
+                              <span className="font-bold">Sources: </span>
+                              {msg.sources
+                                .filter((s) => /^https?:\/\//i.test(s.url))
+                                .map((s, i) => (
+                                  <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-indigo-700 mr-2 break-words">
+                                    {s.title || `Source ${i + 1}`}
+                                  </a>
+                                ))}
+                            </div>
+                          )}
+                          {msg.searchHtml && (
+                            <iframe
+                              title="Google Search suggestions"
+                              sandbox="allow-popups allow-popups-to-escape-sandbox"
+                              srcDoc={`<base target="_blank">${msg.searchHtml}`}
+                              className="mt-2 w-full h-14 border-0"
+                            />
                           )}
                         </div>
 
@@ -1074,7 +994,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       </h4>
                     </div>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      BM25 + TF-IDF Grounded
+                      Keyword search
                     </span>
                   </div>
 
@@ -1145,7 +1065,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         Retrieving & Grounding Evidence...
                       </h4>
                       <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                        Vectorizing job corpus, computing weighted term frequencies, and synthesizing citations with Gemini.
+                        Searching the job list and synthesizing citations with Gemini.
                       </p>
                     </div>
                   ) : ragResult ? (
@@ -1163,9 +1083,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             Source: {ragResult.source}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                          {ragResult.groundedAnswer}
-                        </p>
+                        <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          <Markdown text={ragResult.groundedAnswer} />
+                        </div>
                       </div>
 
                       {/* Retrieved Documents / Job Cards */}
@@ -1176,7 +1096,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             <span>Retrieved Corpus Evidence ({ragResult.retrievedJobs.length} Jobs)</span>
                           </h5>
                           <span className="text-[11px] text-slate-500 font-medium">
-                            Ranked by BM25 Relevance
+                            Best match first
                           </span>
                         </div>
 
@@ -1342,9 +1262,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             Source: {agentResult.source}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                          {agentResult.finalSynthesis}
-                        </p>
+                        <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          <Markdown text={agentResult.finalSynthesis} />
+                        </div>
                       </div>
 
                       {/* Actionable Artifacts */}
@@ -1355,23 +1275,23 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
                               <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                                 <TrendingUp className="w-4 h-4 text-emerald-600" />
-                                <span>Market Compensation Benchmark</span>
+                                <span>Similar jobs on MOAS</span>
                               </h5>
                               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
                                 <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                                  <span className="text-[10px] text-slate-400 font-semibold block">Median Salary</span>
+                                  <span className="text-[10px] text-slate-400 font-semibold block">Listed Salaries</span>
                                   <span className="text-xs font-bold text-emerald-700">
                                     {agentResult.actionableArtifacts.marketInsights.medianSalary}
                                   </span>
                                 </div>
                                 <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                                  <span className="text-[10px] text-slate-400 font-semibold block">Market Demand</span>
+                                  <span className="text-[10px] text-slate-400 font-semibold block">Openings</span>
                                   <span className="text-xs font-bold text-indigo-700">
                                     {agentResult.actionableArtifacts.marketInsights.demandLevel}
                                   </span>
                                 </div>
                                 <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100 col-span-2 sm:col-span-1">
-                                  <span className="text-[10px] text-slate-400 font-semibold block">Top Hubs</span>
+                                  <span className="text-[10px] text-slate-400 font-semibold block">Locations</span>
                                   <span className="text-[11px] font-bold text-slate-700">
                                     {agentResult.actionableArtifacts.marketInsights.topHiringLocations.join(", ")}
                                   </span>
@@ -1449,7 +1369,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                   <span>{step.title}</span>
                                 </span>
                                 <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">
-                                  tool: {step.tool} ({step.durationMs}ms)
+                                  tool: {step.tool}
                                 </span>
                               </div>
                               <p className="text-[11px] text-slate-500 italic pl-5">
@@ -1519,7 +1439,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   <h4 className="text-xs font-bold text-slate-900">RAG Job Corpus</h4>
                 </div>
                 <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">
-                  BM25 + Vector
+                  Keyword search
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 mt-1">

@@ -336,7 +336,7 @@ export async function pgUpsertApplication(app: DBApplication) {
       app.appliedDate || new Date().toISOString(),
       app.status || "Applied",
       app.stage || "Initial Screening",
-      app.matchScore || 85,
+      app.matchScore ?? null,
       app.resumeName || "Resume.pdf",
       app.notes || "",
     ]

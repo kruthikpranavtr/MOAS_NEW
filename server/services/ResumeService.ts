@@ -1,3 +1,5 @@
+import { matchSkills } from "../../src/lib/skillMatch.js";
+import { checkResume } from "../utils/resumeChecklist.js";
 import path from "path";
 import { userRepository } from "../repositories/UserRepository.js";
 import { applicationRepository } from "../repositories/ApplicationRepository.js";
@@ -14,7 +16,6 @@ import {
   extractTextFromPdf,
   extractTextFromDocx,
   extractSkillsFromText,
-  compareSkillsWithRequirements,
 } from "../utils/resumeParser.js";
 import { profileCompletenessService } from "./ProfileCompletenessService.js";
 import { aiService } from "./AIService.js";
@@ -328,35 +329,34 @@ export class ResumeService {
     }
 
     const userSkills = Array.from(new Set([...(params.skills || []), ...extractedSkills]));
-    const skillComparison = compareSkillsWithRequirements(
-      userSkills,
-      params.targetJobRequirements || [
-        "Python",
-        "PyTorch",
-        "Docker",
-        "PostgreSQL",
-        "TypeScript",
-        "System Design",
-      ]
-    );
-
-    // Call AI service for algorithmic insights
+    // Compared only with a job the caller chose, never with a list we made up
+    const comparison = matchSkills(userSkills, params.targetJobRequirements || []);
+    const checklist = checkResume(parsedText);
     const aiResult = await aiService.analyzeResume({
-      resumeName,
+      resumeText: parsedText,
       role: params.role,
       skills: userSkills,
       experienceYears: params.experienceYears,
     });
+    const tips = checklist.checks.filter((c) => !c.passed).map((c) => c.tip);
+    const passed = checklist.checks.filter((c) => c.passed).map((c) => c.label);
 
     return {
       ...aiResult,
-      score: skillComparison.matchScore,
-      matchScore: skillComparison.matchScore,
+      summary:
+        checklist.score === null
+          ? "No text could be read from this file. It may be a scanned image. Upload a PDF or DOCX with selectable text."
+          : aiResult.summary || `${passed.length} of ${checklist.checks.length} basic resume checks passed.`,
+      strengths: aiResult.strengths.length ? aiResult.strengths : passed,
+      improvements: [...tips, ...aiResult.improvements],
+      recommendations: [...tips, ...aiResult.improvements],
+      score: checklist.score,
+      checks: checklist.checks,
+      matchScore: comparison.matchScore,
       extractedSkills,
-      matchedSkills: skillComparison.matchedSkills,
-      missingSkills: skillComparison.missingSkills,
-      recommendations: aiResult.improvements || [],
-      isAiEstimated: true,
+      matchedSkills: comparison.matchedSkills,
+      missingSkills: comparison.missingSkills,
+      isAiEstimated: aiResult.source !== "rules",
       textSample: parsedText ? parsedText.slice(0, 300) + "..." : undefined,
     };
   }

@@ -23,6 +23,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { Job, UserProfile, RAGJobMatchResult, AgentRunResult } from "../../types";
+import { fitLabel, jobSkills, matchSkills } from "../../lib/skillMatch";
 
 interface JobDetailsModalProps {
   job: Job;
@@ -56,6 +57,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   const [copiedPitch, setCopiedPitch] = useState(false);
 
   // RAG Deep Match State
+  const jobMatch = matchSkills(user?.skills || [], jobSkills(job));
   const [ragResult, setRagResult] = useState<RAGJobMatchResult | null>(null);
   const [isRagLoading, setIsRagLoading] = useState(false);
 
@@ -470,18 +472,12 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                         </span>
                         <div className="flex items-baseline gap-2 mt-0.5">
                           <span className="text-3xl font-black text-emerald-700">
-                            {ragResult.matchScore}%
+                            {ragResult.matchScore === null ? "-" : `${ragResult.matchScore}%`}
                           </span>
                           <span className="text-xs font-bold text-slate-600">
-                            High Strategic Alignment
+                            {fitLabel(ragResult.matchScore)}
                           </span>
                         </div>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          ATS Score
-                        </span>
-                        <p className="text-lg font-bold text-indigo-800">{ragResult.atsScore}%</p>
                       </div>
                     </div>
 
@@ -636,7 +632,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                               <span className="text-xs font-bold text-slate-900">{step.title}</span>
                             </div>
                             <span className="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded-md">
-                              Tool: {step.tool} ({step.durationMs}ms)
+                              Tool: {step.tool}
                             </span>
                           </div>
 
@@ -658,17 +654,17 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                       <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                         <TrendingUp className="w-4 h-4 text-emerald-600" />
-                        Market Compensation Benchmark
+                        Similar jobs on MOAS
                       </h4>
                       <div className="grid grid-cols-2 gap-3 mt-2">
                         <div className="p-3 bg-white rounded-xl border border-slate-200">
-                          <span className="text-[10px] font-bold text-slate-400 uppercase">Median Range</span>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase">Listed Salaries</span>
                           <p className="text-xs font-bold text-slate-900">
                             {agentResult.actionableArtifacts.marketInsights.medianSalary}
                           </p>
                         </div>
                         <div className="p-3 bg-white rounded-xl border border-slate-200">
-                          <span className="text-[10px] font-bold text-slate-400 uppercase">Hiring Demand</span>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase">Openings</span>
                           <p className="text-xs font-bold text-indigo-700">
                             {agentResult.actionableArtifacts.marketInsights.demandLevel}
                           </p>
@@ -766,19 +762,19 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
               </div>
 
               {/* MOAS Algorithmic Match Card */}
-              {job.matchScore && (
+              {jobMatch.matchScore !== null && (
                 <div className="p-4 bg-gradient-to-r from-indigo-50 via-emerald-50/60 to-slate-50 border border-indigo-200/80 rounded-2xl flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
-                      {job.matchScore}%
+                      {jobMatch.matchScore}%
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                        MOAS Algorithmic Compatibility
+                        Skill match
                       </h4>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Your skills ({user.skills.slice(0, 3).join(", ")}) align directly with this job's requirements.
+                        {jobMatch.matchedSkills.length ? `You have ${jobMatch.matchedSkills.join(", ")}.` : "None of the listed skills are in your profile."}{jobMatch.missingSkills.length ? ` Missing: ${jobMatch.missingSkills.join(", ")}.` : ""}
                       </p>
                     </div>
                   </div>

@@ -70,22 +70,10 @@ const pageVariants = {
 };
 
 export default function App() {
-  const queryParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-  const urlView = queryParams?.get("view");
-  const urlRole = queryParams?.get("role");
-
   // Authentication Guard: strictly protects the application
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => Boolean(urlView));
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [currentNav, setCurrentNav] = useState<NavigationState>(() => {
-    if (urlView === "candidate-dashboard" || urlView === "dashboard") return "dashboard/jobseeker";
-    if (urlView === "kanban" || urlView === "employer-dashboard") return "dashboard/employer";
-    if (urlView === "post-job") return "post-job";
-    if (urlView === "resume" || urlView === "cv" || urlView === "resume-cv") return "resume-cv";
-    if (urlView === "messages" || urlView === "copilot" || urlView === "agent") return "messages";
-    if (urlView === "find-jobs") return "find-jobs";
-    return "login";
-  });
+  const [currentNav, setCurrentNav] = useState<NavigationState>("login");
   const [registeredUsers, setRegisteredUsers] = useState<RegisteredUser[]>([]);
   const [pendingUser, setPendingUser] = useState<RegisteredUser | null>(null);
   const [registrationNotice, setRegistrationNotice] = useState<string | undefined>(undefined);
@@ -107,45 +95,7 @@ export default function App() {
   const [isRateModalOpen, setIsRateModalOpen] = useState(false);
   const [targetRatingCompany, setTargetRatingCompany] = useState("");
 
-  const [user, setUser] = useState<UserProfile>(() => {
-    const isEmp = urlRole === "employer" || urlView === "kanban" || urlView === "employer-dashboard" || urlView === "post-job";
-    if (isEmp) {
-      return {
-        ...initialProfile,
-        id: "emp_001",
-        name: "Priya Natarajan",
-        role: "Employer",
-        title: "Head of AI Talent & Engineering Acquisition",
-        companyName: "Anthropic Partner Labs",
-        companyEmail: "talent@anthropic-partner.io",
-        email: "talent@anthropic-partner.io",
-        industry: "Artificial Intelligence & RAG Systems",
-        location: "Bengaluru, India",
-        avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop",
-      };
-    }
-    return {
-      ...initialProfile,
-      id: "cand_001",
-      name: "Kruthik Pranav TR",
-      role: "Job Seeker",
-      email: "kruthik@srishakthi.ac.in",
-      title: "AI & Full-Stack Engineer (RAG & Agentic Systems)",
-      skills: ["React 19", "TypeScript", "Node.js 22", "PyTorch", "RAG", "PostgreSQL 18 WASM", "BM25 Retrieval", "Kubernetes"],
-      experienceLevel: "2 Years",
-      location: "Coimbatore / Bengaluru, India",
-      resumes: [
-        {
-          id: "res-001",
-          name: "Kruthik_Pranav_TR_AI_Engineer_Resume.pdf",
-          size: "1.4 MB",
-          updatedAt: "October 2026",
-          type: "PDF",
-          isPrimary: true,
-        }
-      ]
-    };
-  });
+  const [user, setUser] = useState<UserProfile>(initialProfile);
 
   // Resilient JSON fetch helper with retry for cold-start resilience
   const safeFetchJson = async <T,>(url: string, retries = 2, delayMs = 600): Promise<T | null> => {
@@ -202,11 +152,7 @@ export default function App() {
           if (data.success && data.user) {
             const rawRole = (data.user.role || "").toLowerCase();
             const normalizedRole = rawRole === "admin" ? "Admin" : rawRole === "employer" ? "Employer" : "Candidate";
-            setUser((prev) => ({
-              ...prev,
-              ...data.user,
-              role: normalizedRole,
-            }));
+            setUser({ ...initialProfile, ...data.user, role: normalizedRole });
             setIsAuthenticated(true);
             setCurrentNav(normalizedRole === "Employer" ? "dashboard/employer" : "dashboard/jobseeker");
           }
@@ -264,7 +210,6 @@ export default function App() {
             isFeatured: dbJob.isFeatured ?? initialMatch?.isFeatured ?? (index < 3),
             isNew: true,
             isSaved: false,
-            matchScore: initialMatch?.matchScore || (90 + (index % 8)),
           };
         });
 
@@ -461,7 +406,7 @@ export default function App() {
     setCompanies((prev) =>
       prev.map((c) => {
         if (c.name.toLowerCase() === newRating.companyName.toLowerCase()) {
-          const currentCount = parseInt(c.reviewsCount.replace(/\D/g, ""), 10) || 100;
+          const currentCount = parseInt(c.reviewsCount.replace(/\D/g, ""), 10) || 0;
           const newCount = currentCount + 1;
           const newAvg = Number(((c.rating * currentCount + newRating.rating) / newCount).toFixed(1));
           return {
@@ -490,7 +435,7 @@ export default function App() {
     const newNotif: AppNotification = {
       id: `notif-${Date.now()}`,
       title: `Review Published: ${newRating.companyName}`,
-      description: `Your ${newRating.rating}★ rating and review for ${newRating.companyName} has been verified and added to the leaderboard.`,
+      description: `Your ${newRating.rating}★ rating and review for ${newRating.companyName} was published.`,
       time: "Just now",
       type: "system",
       read: false,
@@ -594,8 +539,10 @@ export default function App() {
     const normalizedRole = rawRole === "admin" ? "Admin" : rawRole === "employer" ? "Employer" : "Candidate";
     const isEmployer = normalizedRole === "Employer";
 
-    setUser((prev) => ({
+    const prev = initialProfile;
+    setUser({
       ...prev,
+      ...(existingUser as Partial<UserProfile>),
       id: existingUser.id || prev.id,
       username: existingUser.username || prev.username,
       password: existingUser.password || prev.password,
@@ -615,7 +562,7 @@ export default function App() {
         existingUser.resumes && existingUser.resumes.length > 0
           ? existingUser.resumes
           : prev.resumes,
-    }));
+    });
     setAuthEmail(existingUser.username || existingUser.id || existingUser.email);
     setAuthPhone(existingUser.phone);
     setRegistrationNotice(undefined);
@@ -712,8 +659,10 @@ export default function App() {
         return updated;
       });
 
-      setUser((prev) => ({
+      const prev = initialProfile;
+      setUser({
         ...prev,
+        ...(pendingUser as Partial<UserProfile>),
         id: pendingUser.id,
         username: pendingUser.username,
         password: pendingUser.password,
@@ -733,7 +682,7 @@ export default function App() {
         avatarUrl: pendingUser.avatarUrl || prev.avatarUrl,
         location: pendingUser.location || prev.location,
         resumes: pendingUser.resumes || prev.resumes,
-      }));
+      });
 
       // Synchronize permanent candidate or employer record to backend
       authFetch("/api/moas/users", {
@@ -773,6 +722,15 @@ export default function App() {
     }
     setIsAuthenticated(false);
     setCurrentNav("login");
+    // Leave nothing of this person for the next one on the same device
+    setUser(initialProfile);
+    setApplications(initialApplications);
+    setAlerts(initialJobAlerts);
+    setConversations(initialConversations);
+    setNotifications([]);
+    setProfileViews(0);
+    setProfileViewEvents([]);
+    setJobs((prev) => prev.map((j) => ({ ...j, isSaved: false })));
   };
 
   const handleToggleSaveJob = (jobId: string) => {
@@ -844,7 +802,6 @@ export default function App() {
     };
 
     setApplications((prev) => [newApp, ...prev]);
-    setProfileViews((prev) => prev + 2);
 
     // Persist job application to Cloud Firestore database
     authFetch("/api/applications", {
@@ -859,7 +816,6 @@ export default function App() {
         candidateName: user.name,
         candidateEmail: user.email,
         resumeName,
-        matchScore: targetJob.matchScore || 92,
       }),
     }).catch((e) => console.warn("[MOAS Application Sync]", e?.message || e));
 
@@ -1033,9 +989,7 @@ export default function App() {
 
     // If message is in MOAS AI conversation or target is AI, request AI response
     if (
-      conversationId === "conv-moas-ai" ||
-      targetConv?.recruiterName?.includes("AI") ||
-      targetConv?.company?.includes("MOAS")
+      conversationId === "conv-moas-ai"
     ) {
       setIsBotTyping(true);
       try {
@@ -1052,13 +1006,16 @@ export default function App() {
         const data = await res.json();
         const replyText =
           data.reply ||
-          "I'm here to assist you with job discovery, resume optimization, and algorithmic mock interview prep. What would you like to explore next?";
+          data.error || "The assistant did not send an answer. Please try again.";
 
         const botMsg = {
           id: `msg-${Date.now() + 1}`,
           sender: "recruiter" as const,
           text: replyText,
           time: "Just now",
+          live: data.live,
+          sources: data.sources,
+          searchHtml: data.searchHtml,
         };
 
         setConversations((prev) =>
@@ -1080,7 +1037,7 @@ export default function App() {
         const fallbackMsg = {
           id: `msg-${Date.now() + 1}`,
           sender: "recruiter" as const,
-          text: "Thank you for your question. As your MOAS Career AI, I can help you prepare for technical interviews, format your resume for ATS screening, and find top algorithmic roles. Please feel free to ask about any specific role or topic!",
+          text: "I could not reach the MOAS server. Please check your connection and try again.",
           time: "Just now",
         };
         setConversations((prev) =>
@@ -1384,6 +1341,9 @@ export default function App() {
 
               {/* Main Content Area with Smooth Animation */}
               <main className="lg:col-span-9 xl:col-span-9 min-w-0">
+                <p className="mb-4 px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
+                  Demo project: the jobs and companies that come with MOAS are samples, not real openings.
+                </p>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentNav}

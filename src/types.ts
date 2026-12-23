@@ -140,6 +140,10 @@ export interface Message {
   text: string;
   time: string;
   status?: "sent" | "delivered" | "read";
+  /** AI replies only: true when Google Search was used, false when it was not */
+  live?: boolean;
+  sources?: { url: string; title: string }[];
+  searchHtml?: string;
 }
 
 export interface Conversation {
@@ -384,7 +388,7 @@ export interface RAGJobMatchResult {
   jobId: string;
   jobTitle: string;
   company: string;
-  matchScore: number;
+  matchScore: number | null;
   groundedSummary: string;
   verifiedStrengths: Array<{
     strength: string;
@@ -397,7 +401,6 @@ export interface RAGJobMatchResult {
     recommendation: string;
   }>;
   tailoredApplicationPitch: string;
-  atsScore: number;
   source: string;
 }
 

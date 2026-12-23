@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
-import { JobDocument, retrieveTopJobChunks, handleRAGJobMatch } from "./ragEngine.js";
+import { JobDocument, retrieveTopJobChunks } from "./ragEngine.js";
+import { fitLabel, jobSkills, matchSkills } from "../src/lib/skillMatch.js";
 
 export interface AgentExecutionStep {
   stepNumber: number;
@@ -68,10 +69,16 @@ export async function runCareerAgent(
 
   // STEP 1: Search & Retrieve Jobs via RAG
   const queryToUse = goal.length > 5 ? goal : `${candidateProfile.role} ${candidateProfile.skills.slice(0, 3).join(" ")}`;
-  const retrievedChunks = retrieveTopJobChunks(queryToUse, jobsDatabase, 3);
+  // Words such as "find" or "pitch" in the goal say little, so rank by skill match first, then by the words
+  const byWords = retrieveTopJobChunks(queryToUse, jobsDatabase, jobsDatabase.length);
+  const wordScore = new Map(byWords.map((c) => [c.jobId, c.similarityScore]));
+  const ranked = jobsDatabase
+    .map((job) => ({ job, skill: matchSkills(candidateProfile.skills, jobSkills(job)).matchScore ?? 0, words: wordScore.get(job.id) ?? 0 }))
+    .sort((a, b) => b.skill - a.skill || b.words - a.words)
+    .slice(0, 3);
   const targetJob = targetJobId
     ? jobsDatabase.find((j) => j.id === targetJobId) || jobsDatabase[0]
-    : jobsDatabase.find((j) => j.id === retrievedChunks[0]?.jobId) || jobsDatabase[0];
+    : ranked[0].job;
 
   steps.push({
     stepNumber: 1,
@@ -80,30 +87,28 @@ export async function runCareerAgent(
     tool: "search_jobs_rag",
     input: { query: queryToUse, targetRoles: candidateProfile.role, topK: 3 },
     output: {
-      totalRetrieved: retrievedChunks.length,
-      topMatches: retrievedChunks.map((c) => ({
-        jobId: c.jobId,
-        title: c.jobTitle,
-        company: c.company,
-        relevanceScore: `${c.similarityScore}%`,
-        location: c.location,
-        salary: c.salaryText,
+      totalRetrieved: ranked.length,
+      topMatches: ranked.map(({ job, skill }) => ({
+        jobId: job.id,
+        title: job.title,
+        company: job.company,
+        skillMatch: `${skill}%`,
+        location: job.location,
+        salary: job.salaryText,
       })),
     },
     status: "completed",
-    durationMs: 320,
   });
 
   // STEP 2: Candidate Fit Assessment
-  const matchedSkills = candidateProfile.skills.filter((s) =>
-    (targetJob.requirements || targetJob.tags).some(
-      (r) => r.toLowerCase().includes(s.toLowerCase()) || s.toLowerCase().includes(r.toLowerCase())
-    )
-  );
-  const missingSkills = (targetJob.requirements || targetJob.tags).filter(
-    (r) => !candidateProfile.skills.some((s) => s.toLowerCase().includes(r.toLowerCase()) || r.toLowerCase().includes(s.toLowerCase()))
-  );
-  const fitScore = Math.min(97, Math.max(72, Math.round((matchedSkills.length / Math.max(1, (targetJob.requirements || targetJob.tags).length)) * 45) + 52));
+  const { matchedSkills, missingSkills, matchScore } = matchSkills(candidateProfile.skills, jobSkills(targetJob));
+  const fitText = matchScore === null ? "not enough data" : `${matchScore}%`;
+
+  // Salaries and places come from the jobs listed on MOAS, not from outside statistics
+  const similar = jobsDatabase.filter((j) => j.tags.some((t) => targetJob.tags.includes(t)));
+  const listedSalaries = [...new Set(similar.map((j) => j.salaryText).filter(Boolean))].slice(0, 4);
+  const locations = [...new Set(similar.map((j) => j.location).filter(Boolean))].slice(0, 4);
+  const demand = `${similar.length} similar ${similar.length === 1 ? "job" : "jobs"} listed`;
 
   steps.push({
     stepNumber: 2,
@@ -117,21 +122,19 @@ export async function runCareerAgent(
       candidateSkills: candidateProfile.skills,
     },
     output: {
-      fitScore: `${fitScore}%`,
-      status: fitScore >= 85 ? "High Probability Match" : "Strong Potential Match",
+      fitScore: fitText,
+      status: fitLabel(matchScore),
       matchedCoreSkills: matchedSkills,
       recommendedUpskills: missingSkills.slice(0, 3),
-      atsResumeCompatibility: `${Math.min(96, fitScore + 2)}%`,
     },
     status: "completed",
-    durationMs: 410,
   });
 
   // STEP 3: Compensation Benchmarking
   steps.push({
     stepNumber: 3,
-    title: "Market Compensation & Demand Analysis",
-    thought: `Cross-referencing compensation bands for "${targetJob.title}" in ${targetJob.location} against prevailing industry percentiles (P50-P90) to arm candidate with strategic negotiation leverage.`,
+    title: "Salaries listed on MOAS",
+    thought: `Reading the salaries of the ${similar.length} jobs on MOAS that share a skill tag with "${targetJob.title}".`,
     tool: "benchmark_compensation",
     input: {
       role: targetJob.title,
@@ -140,21 +143,20 @@ export async function runCareerAgent(
     },
     output: {
       offeredRange: targetJob.salaryText,
-      marketMedian: "$145,000 - $185,000 / year",
-      negotiationHeadroom: "+8% to +14% based on high-demand skills",
-      hiringDemand: "Very High (Top 8% in tech index)",
+      similarJobs: demand,
+      similarSalaries: listedSalaries,
     },
     status: "completed",
-    durationMs: 280,
   });
 
   // STEP 4: Application Pitch Generation (LLM or deterministic high-conviction)
-  let tailoredPitch = `Dear Hiring Manager at ${targetJob.company},\n\nI am reaching out regarding the ${targetJob.title} opening. With an established background in ${matchedSkills.slice(0, 3).join(", ")}, I specialize in building performant, low-latency web applications and algorithmic services. Having reviewed ${targetJob.company}'s engineering milestones, I am confident my hands-on problem-solving will drive immediate velocity to your product roadmap.\n\nI welcome the opportunity to connect for a brief technical walkthrough.\n\nSincerely,\n${candidateProfile.name}`;
+  let tailoredPitch = `Dear Hiring Team at ${targetJob.company},\n\nI am applying for the ${targetJob.title} role.${matchedSkills.length ? ` I have worked with ${matchedSkills.slice(0, 4).join(", ")}.` : ""} [Add one or two sentences about a project that shows this.]\n\nI would welcome the chance to talk about the role.\n\nBest regards,\n${candidateProfile.name}`;
 
   if (aiClient) {
     try {
-      const pitchPrompt = `You are the MOAS Agentic Career Engine. Write a compelling, high-converting 3-paragraph outreach pitch/cover letter for candidate "${candidateProfile.name}" applying for "${targetJob.title}" at "${targetJob.company}".
+      const pitchPrompt = `You are the MOAS Agentic Career Engine. Write a short, honest cover letter for candidate "${candidateProfile.name}" applying for "${targetJob.title}" at "${targetJob.company}".
 Skills to emphasize: ${matchedSkills.join(", ")}.
+Do not invent experience, employers or results: write [brackets] where the person must add a real example.
 Output ONLY the letter text.`;
       const pitchRes = await aiClient.models.generateContent({
         model: "gemini-3.8-flash",
@@ -178,7 +180,6 @@ Output ONLY the letter text.`;
       previewSnippet: tailoredPitch.slice(0, 160) + "...",
     },
     status: "completed",
-    durationMs: 530,
   });
 
   // STEP 5: Role-Specific Technical Interview Prep
@@ -211,27 +212,26 @@ Output ONLY the letter text.`;
       topicsCovered: ["System Design", "Algorithmic Complexity", "Production Troubleshooting"],
     },
     status: "completed",
-    durationMs: 380,
   });
 
   // FINAL SYNTHESIS
-  const finalSynthesis = `### 🤖 MOAS Autonomous Career Agent Execution Report
+  const finalSynthesis = `### Career agent report
 
 **Primary Objective**: *${goal}*
 
-**Status**: ✅ All 5 autonomous workflow steps executed successfully.
+**Status**: ✅ All 5 steps finished. Nothing was sent: applying is up to you.
 
 ---
 
 #### 🌟 Top Recommended Target Role
 - **Position**: **${targetJob.title}** at **${targetJob.company}**
-- **Location**: ${targetJob.location} (${targetJob.workMode || "Hybrid"})
+- **Location**: ${targetJob.location}
 - **Compensation**: **${targetJob.salaryText}**
-- **Algorithmic Fit Score**: **${fitScore}%** (High Relevancy Match)
+- **Skill match**: **${fitText}** (${fitLabel(matchScore)})
 
 #### 🎯 Strategic Action Plan
 1. **Application Submission**: Review the tailored pitch below and submit your application with prioritized recruiter outreach.
-2. **Bridge High-Impact Gaps**: Touch upon ${missingSkills.slice(0, 2).join(" and ") || "cloud orchestration"} in your resume portfolio.
+2. **Bridge High-Impact Gaps**: Touch upon ${missingSkills.slice(0, 2).join(" and ") || "a recent project"} in your resume portfolio.
 3. **Interview Preparation**: Practice the 3 role-specific system design & coding questions generated by the agent.`;
 
   return {
@@ -242,13 +242,13 @@ Output ONLY the letter text.`;
     steps,
     finalSynthesis,
     actionableArtifacts: {
-      recommendedJobIds: retrievedChunks.map((c) => c.jobId),
+      recommendedJobIds: ranked.map(({ job }) => job.id),
       tailoredPitch,
       mockQuestions,
       marketInsights: {
-        medianSalary: "$145,000 - $185,000 / year",
-        demandLevel: "Very High",
-        topHiringLocations: ["San Francisco, CA", "Bengaluru, India", "Remote Global", "New York, NY"],
+        medianSalary: listedSalaries.join("; ") || "Not listed",
+        demandLevel: demand,
+        topHiringLocations: locations,
       },
     },
     source: aiClient ? "gemini-3.8-flash+agentic-engine" : "moas-autonomous-agent",

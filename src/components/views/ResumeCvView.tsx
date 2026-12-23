@@ -26,8 +26,8 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
   const resumes = user.resumes || [];
   const primaryResume = resumes.find((r) => r.isPrimary) || resumes[0];
 
-  const [atsScore, setAtsScore] = useState(88);
-  const [scoreLabel, setScoreLabel] = useState("High Match");
+  const [atsScore, setAtsScore] = useState<number | null>(null);
+  const [scoreLabel, setScoreLabel] = useState("Not checked yet");
   const [aiAnalyzing, setAiAnalyzing] = useState(false);
   const [aiResults, setAiResults] = useState<any>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -64,9 +64,9 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
       if (data.success && data.data) {
         const result = data.data;
         setAiResults(result);
-        if (result.score) setAtsScore(result.score);
-        if (result.label) setScoreLabel(result.label);
-        setActionNotice("✓ AI resume text extraction & algorithmic analysis completed!");
+        setAtsScore(result.score ?? null);
+        setScoreLabel(result.score === null || result.score === undefined ? "No readable text" : `${result.checks.filter((c: any) => c.passed).length} of ${result.checks.length} checks`);
+        setActionNotice("✓ Resume check finished.");
         setTimeout(() => setActionNotice(null), 4000);
       } else {
         throw new Error(data.message || "Failed to analyze resume.");
@@ -370,11 +370,11 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
 
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="p-3 bg-slate-50 rounded-xl text-center">
-              <p className="text-[11px] text-slate-400">ATS Readiness</p>
-              <p className="text-sm font-bold text-slate-800 mt-0.5">High (92%)</p>
+              <p className="text-[11px] text-slate-400">Resume check</p>
+              <p className="text-sm font-bold text-slate-800 mt-0.5">{atsScore === null ? "Not run yet" : `${atsScore} / 100`}</p>
             </div>
             <div className="p-3 bg-slate-50 rounded-xl text-center">
-              <p className="text-[11px] text-slate-400">Skills Matched</p>
+              <p className="text-[11px] text-slate-400">Profile skills</p>
               <p className="text-sm font-bold text-slate-800 mt-0.5">
                 {user.skills?.length || 0} Skills
               </p>
@@ -390,7 +390,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
         <div className="md:col-span-5 bg-gradient-to-br from-indigo-900 to-[#290f4d] text-white p-6 rounded-3xl shadow-md flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
-              Algorithmic ATS Index
+              Resume checklist
             </span>
             <span className="p-1.5 bg-indigo-800/80 rounded-lg text-indigo-200">
               <TrendingUp className="w-4 h-4" />
@@ -398,7 +398,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
           </div>
 
           <div className="flex items-end gap-3 my-2">
-            <span className="text-5xl font-extrabold text-white">{atsScore}</span>
+            <span className="text-5xl font-extrabold text-white">{atsScore ?? "-"}</span>
             <span className="text-slate-300 text-sm font-semibold mb-1">/ 100</span>
             <span className="ml-auto px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-lg border border-emerald-400/30">
               {scoreLabel}
@@ -406,11 +406,11 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
           </div>
 
           <p className="text-xs text-indigo-100/80 leading-relaxed">
-            Your document passes standard algorithmic parser checks and machine-learning screening criteria.
+            Checks the basics: contact details, education, experience, skills, results, links and length. It is not a prediction of any employer's decision.
           </p>
 
           <div className="pt-3 border-t border-indigo-800/50 flex items-center justify-between text-xs text-indigo-200">
-            <span>Verified Candidate:</span>
+            <span>Candidate:</span>
             <span className="font-bold text-white">{user.name}</span>
           </div>
         </div>
@@ -452,7 +452,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
             <div className="p-4 bg-cyan-50/60 border border-cyan-100 rounded-2xl space-y-2">
               <h4 className="text-xs font-bold text-cyan-900 flex items-center gap-1.5">
                 <AlertCircle className="w-4 h-4 text-cyan-600" />
-                Recommendations for 95+ Score
+                What to improve
               </h4>
               <ul className="space-y-1 text-xs text-slate-600">
                 {aiResults.improvements?.map((imp: string, i: number) => (
@@ -639,24 +639,22 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
             </div>
 
             <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider pt-2">
-              Resume Optimization Checklist
+              What to include
             </h3>
 
             <div className="space-y-3 text-xs">
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-slate-900">Work Experience</h4>
-                  <p className="text-slate-500 text-[11px]">Quantifiable performance metrics</p>
+                  <p className="text-slate-500 text-[11px]">Results with numbers</p>
                 </div>
-                <span className="font-bold text-indigo-700">+10%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
                 <div>
                   <h4 className="font-bold text-slate-900">Technical Skills</h4>
-                  <p className="text-slate-500 text-[11px]">Matching top hiring criteria</p>
+                  <p className="text-slate-500 text-[11px]">Tools and languages you know</p>
                 </div>
-                <span className="font-bold text-indigo-700">+5%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
@@ -664,7 +662,6 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Algorithmic Keywords</h4>
                   <p className="text-slate-500 text-[11px]">ML models, APIs, and frameworks</p>
                 </div>
-                <span className="font-bold text-indigo-700">+5%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
@@ -672,7 +669,6 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Higher Education</h4>
                   <p className="text-slate-500 text-[11px]">Degrees and certifications</p>
                 </div>
-                <span className="font-bold text-indigo-700">+5%</span>
               </div>
             </div>
           </div>

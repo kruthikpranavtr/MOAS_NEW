@@ -322,7 +322,7 @@ export async function migrateLegacyDataToPostgres(dryRun = false): Promise<Migra
             app.appliedDate || null,
             app.status || "Applied",
             app.stage || "Initial Screening",
-            app.matchScore || 85,
+            app.matchScore ?? null,
             app.resumeName || null,
             app.notes || null,
           ]

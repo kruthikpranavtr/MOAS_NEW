@@ -20,7 +20,7 @@ export function mapRowToCompany(row: any): CompanyRecord {
     industry: row.industry || "Technology",
     location: row.location || "",
     size: row.size || row.company_size || undefined,
-    rating: parseFloat(row.rating || "4.5"),
+    rating: parseFloat(row.rating || "0"),
     reviewsCount: parseInt(row.reviews_count || "0", 10),
     description: row.description || undefined,
     logo: row.logo_url || undefined,

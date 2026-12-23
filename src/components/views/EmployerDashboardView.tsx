@@ -106,7 +106,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
     candidateEmail: a.candidateEmail || "applicant@moas.internal",
     status: a.status || "Applied",
     appliedDate: a.appliedDate || "Recently",
-    matchScore: a.matchScore || 92,
+    matchScore: a.matchScore,
     resumeUrl: a.resumeUrl,
     recruiterNotes: a.recruiterNotes,
     companyName: a.company,
@@ -230,7 +230,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
         candidateEmail: a.candidateEmail || "applicant@moas.internal",
         status: a.status || "Applied",
         appliedDate: a.appliedDate || "Recently",
-        matchScore: a.matchScore || 92,
+        matchScore: a.matchScore,
         resumeUrl: a.resumeUrl,
         recruiterNotes: a.recruiterNotes,
         companyName: a.company,
@@ -815,7 +815,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                       <div className="text-right shrink-0">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
                           <Sparkles className="w-3.5 h-3.5" />
-                          {applicant.matchScore || 92}% Fit
+                          {applicant.matchScore === undefined || applicant.matchScore === null ? "No score" : `${applicant.matchScore}% skill match`}
                         </span>
                       </div>
                     </div>
