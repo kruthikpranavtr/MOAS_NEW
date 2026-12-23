@@ -44,7 +44,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
       <div className="bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-lg p-6 sm:p-8 space-y-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-amber-50 text-amber-700">
+            <span className="p-2 rounded-xl bg-cyan-50 text-cyan-700">
               <Bell className="w-5 h-5" />
             </span>
             <h3 className="text-base font-bold text-slate-900">Create Job Alert</h3>
@@ -68,7 +68,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Machine Learning Engineer"
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -81,7 +81,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Bangalore, Remote"
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -127,7 +127,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
                   name="freq"
                   checked={frequency === "Daily"}
                   onChange={() => setFrequency("Daily")}
-                  className="w-4 h-4 text-teal-600 focus:ring-teal-500"
+                  className="w-4 h-4 text-indigo-600 focus:ring-indigo-500"
                 />
                 <span>Daily Digest</span>
               </label>
@@ -137,7 +137,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
                   name="freq"
                   checked={frequency === "Weekly"}
                   onChange={() => setFrequency("Weekly")}
-                  className="w-4 h-4 text-teal-600 focus:ring-teal-500"
+                  className="w-4 h-4 text-indigo-600 focus:ring-indigo-500"
                 />
                 <span>Weekly Summary</span>
               </label>
@@ -154,7 +154,7 @@ export const CreateAlertModal: React.FC<CreateAlertModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
+              className="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer"
             >
               Create Alert
             </button>

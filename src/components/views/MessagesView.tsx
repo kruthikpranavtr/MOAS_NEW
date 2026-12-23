@@ -613,10 +613,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
         <div className="p-4 border-b border-slate-200/80 space-y-3 bg-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-teal-700" />
+              <MessageSquare className="w-4 h-4 text-indigo-700" />
               <h2 className="text-base font-bold text-slate-900">Messages & AI</h2>
             </div>
-            <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100">
+            <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">
               {conversations.reduce((acc, c) => acc + c.unreadCount, 0)} Active
             </span>
           </div>
@@ -626,7 +626,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
               onClick={() => setActiveTab("All")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 activeTab === "All"
-                  ? "bg-teal-700 text-white"
+                  ? "bg-indigo-700 text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -636,7 +636,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
               onClick={() => setActiveTab("Unread")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                 activeTab === "Unread"
-                  ? "bg-teal-700 text-white"
+                  ? "bg-indigo-700 text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -654,17 +654,17 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 key={conv.id}
                 onClick={() => setSelectedConvId(conv.id)}
                 className={`p-4 transition-colors cursor-pointer flex gap-3 items-start ${
-                  isSelected ? "bg-teal-50/70 border-l-4 border-teal-600" : "hover:bg-white"
+                  isSelected ? "bg-indigo-50/70 border-l-4 border-indigo-600" : "hover:bg-white"
                 }`}
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-100/80 text-teal-800 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs border border-teal-200/50">
-                  <Bot className="w-5 h-5 text-teal-700" />
+                <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-800 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs border border-indigo-200/50">
+                  <Bot className="w-5 h-5 text-indigo-700" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5">
                       <span>{conv.company}</span>
-                      <span className="px-1.5 py-0.2 bg-teal-100 text-teal-800 text-[10px] font-bold rounded">
+                      <span className="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 text-[10px] font-bold rounded">
                         AI
                       </span>
                     </h4>
@@ -672,7 +672,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       {conv.lastMessageTime}
                     </span>
                   </div>
-                  <p className="text-[11px] font-semibold text-teal-800 truncate mt-0.5">
+                  <p className="text-[11px] font-semibold text-indigo-800 truncate mt-0.5">
                     {conv.recruiterName}
                   </p>
                   <p className="text-xs text-slate-500 truncate mt-1">
@@ -680,7 +680,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   </p>
                 </div>
                 {conv.unreadCount > 0 && (
-                  <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
                     {conv.unreadCount}
                   </span>
                 )}
@@ -697,8 +697,8 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             {/* Chat Top Header */}
             <div className="p-4 border-b border-slate-200/80 flex items-center justify-between bg-white">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-teal-100/80 text-teal-800 flex items-center justify-center shrink-0 shadow-2xs border border-teal-200/50">
-                  <Bot className="w-5 h-5 text-teal-700" />
+                <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-800 flex items-center justify-center shrink-0 shadow-2xs border border-indigo-200/50">
+                  <Bot className="w-5 h-5 text-indigo-700" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -721,7 +721,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       setTranslatedMessages({});
                       showToast("Conversation cleared");
                     }}
-                    className="text-xs font-semibold text-slate-500 hover:text-teal-700 flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+                    className="text-xs font-semibold text-slate-500 hover:text-indigo-700 flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
                     title="Clear conversation and reset context"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -740,13 +740,13 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     onClick={() => setAiMode("llm")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       aiMode === "llm"
-                        ? "bg-white text-teal-800 shadow-2xs"
+                        ? "bg-white text-indigo-800 shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                     <span>LLM Chat</span>
-                    <span className="text-[10px] px-1.5 py-0.2 bg-teal-100 text-teal-800 rounded-md font-extrabold">
+                    <span className="text-[10px] px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded-md font-extrabold">
                       Gemini 3.8
                     </span>
                   </button>
@@ -756,7 +756,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     onClick={() => setAiMode("rag")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       aiMode === "rag"
-                        ? "bg-white text-teal-800 shadow-2xs"
+                        ? "bg-white text-indigo-800 shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
@@ -772,20 +772,20 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     onClick={() => setAiMode("agent")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                       aiMode === "agent"
-                        ? "bg-white text-teal-800 shadow-2xs"
+                        ? "bg-white text-indigo-800 shadow-2xs"
                         : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
-                    <Bot className="w-3.5 h-3.5 text-teal-700" />
+                    <Bot className="w-3.5 h-3.5 text-indigo-700" />
                     <span>Agentic Copilot</span>
-                    <span className="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded-md font-extrabold">
+                    <span className="text-[10px] px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded-md font-extrabold">
                       Autonomous
                     </span>
                   </button>
                 </div>
 
                 <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                  <Zap className="w-3.5 h-3.5 text-amber-500" />
+                  <Zap className="w-3.5 h-3.5 text-cyan-500" />
                   <span>
                     {aiMode === "llm" && "Real-time Multilingual Reasoning"}
                     {aiMode === "rag" && "Grounded Retrieval over Job Knowledge"}
@@ -796,16 +796,16 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             )}
 
             {/* MULTILINGUAL CHATBOT BAR: Prominent Language Selector (Active in LLM & RAG) */}
-            <div className="px-4 py-2.5 bg-gradient-to-r from-teal-50/90 via-slate-50 to-teal-50/70 border-b border-teal-100/80 flex flex-col gap-2">
+            <div className="px-4 py-2.5 bg-gradient-to-r from-indigo-50/90 via-slate-50 to-indigo-50/70 border-b border-indigo-100/80 flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-lg bg-teal-700 text-white shadow-2xs">
+                  <div className="p-1 rounded-lg bg-indigo-700 text-white shadow-2xs">
                     <Globe className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-xs font-bold text-slate-800">
                     Chatbot Language:
                   </span>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-teal-200 rounded-xl shadow-2xs text-xs font-semibold text-teal-900">
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-indigo-200 rounded-xl shadow-2xs text-xs font-semibold text-indigo-900">
                     <span>{activeLanguageOption.flag}</span>
                     <span>{activeLanguageOption.nativeName}</span>
                     <span className="text-[11px] text-slate-500">({activeLanguageOption.name})</span>
@@ -817,9 +817,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-                    className="px-2.5 py-1 rounded-xl bg-white hover:bg-teal-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-teal-900 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="px-2.5 py-1 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-indigo-900 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
-                    <Languages className="w-3.5 h-3.5 text-teal-700" />
+                    <Languages className="w-3.5 h-3.5 text-indigo-700" />
                     <span>All Languages</span>
                     <ChevronDown className="w-3 h-3 text-slate-400" />
                   </button>
@@ -834,7 +834,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             value={langSearch}
                             onChange={(e) => setLangSearch(e.target.value)}
                             placeholder="Search language..."
-                            className="w-full pl-7 pr-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-teal-500"
+                            className="w-full pl-7 pr-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
                             autoFocus
                           />
                         </div>
@@ -848,7 +848,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             onClick={() => handleSelectLanguage(lang.code)}
                             className={`w-full px-2.5 py-1.5 rounded-lg text-left flex items-center justify-between transition-colors cursor-pointer ${
                               lang.code === chatLanguage
-                                ? "bg-teal-50 text-teal-800 font-bold"
+                                ? "bg-indigo-50 text-indigo-800 font-bold"
                                 : "text-slate-700 hover:bg-slate-50"
                             }`}
                           >
@@ -857,7 +857,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               <span>{lang.nativeName}</span>
                               <span className="text-[10px] text-slate-400">({lang.name})</span>
                             </span>
-                            {lang.code === chatLanguage && <Check className="w-3.5 h-3.5 text-teal-700" />}
+                            {lang.code === chatLanguage && <Check className="w-3.5 h-3.5 text-indigo-700" />}
                           </button>
                         ))}
                       </div>
@@ -878,7 +878,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       onClick={() => handleSelectLanguage(lang.code)}
                       className={`px-2.5 py-1 rounded-xl text-xs font-semibold shrink-0 transition-all flex items-center gap-1 cursor-pointer ${
                         isSelected
-                          ? "bg-teal-700 text-white shadow-2xs font-bold"
+                          ? "bg-indigo-700 text-white shadow-2xs font-bold"
                           : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80"
                       }`}
                     >
@@ -908,7 +908,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         <div
                           className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs sm:text-sm whitespace-pre-wrap leading-relaxed shadow-2xs ${
                             isMe
-                              ? "bg-teal-700 text-white rounded-br-xs"
+                              ? "bg-indigo-700 text-white rounded-br-xs"
                               : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
                           }`}
                         >
@@ -916,7 +916,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
                           {/* Translation Tag if active */}
                           {isTranslated && (
-                            <div className="mt-2 pt-2 border-t border-slate-100/30 flex items-center gap-1.5 text-[10px] font-semibold text-teal-600">
+                            <div className="mt-2 pt-2 border-t border-slate-100/30 flex items-center gap-1.5 text-[10px] font-semibold text-indigo-600">
                               <Globe className="w-3 h-3" />
                               <span>Translated to {activeLanguageOption.name}</span>
                               <button
@@ -936,13 +936,13 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           {/* Read aloud / TTS button */}
                           <button
                             onClick={() => handleSpeak(msg.id, displayText)}
-                            className={`hover:text-teal-700 p-1 rounded-md transition-colors cursor-pointer ${
-                              speakingMsgId === msg.id ? "text-teal-600 bg-teal-50" : ""
+                            className={`hover:text-indigo-700 p-1 rounded-md transition-colors cursor-pointer ${
+                              speakingMsgId === msg.id ? "text-indigo-600 bg-indigo-50" : ""
                             }`}
                             title={speakingMsgId === msg.id ? "Stop voice" : "Read aloud in active language"}
                           >
                             {speakingMsgId === msg.id ? (
-                              <VolumeX className="w-3.5 h-3.5 text-teal-600 animate-pulse" />
+                              <VolumeX className="w-3.5 h-3.5 text-indigo-600 animate-pulse" />
                             ) : (
                               <Volume2 className="w-3.5 h-3.5" />
                             )}
@@ -952,7 +952,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           <button
                             onClick={() => handleTranslateMessage(msg.id, msg.text)}
                             disabled={translatingMessageId === msg.id}
-                            className="hover:text-teal-700 p-1 rounded-md transition-colors cursor-pointer flex items-center gap-1 text-[10px]"
+                            className="hover:text-indigo-700 p-1 rounded-md transition-colors cursor-pointer flex items-center gap-1 text-[10px]"
                             title="Translate message"
                           >
                             <Globe className="w-3.5 h-3.5" />
@@ -968,7 +968,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           {/* Copy button */}
                           <button
                             onClick={() => handleCopy(displayText)}
-                            className="hover:text-teal-700 p-1 rounded-md transition-colors cursor-pointer"
+                            className="hover:text-indigo-700 p-1 rounded-md transition-colors cursor-pointer"
                             title="Copy text"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -982,14 +982,14 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   {isBotTyping && (
                     <div className="flex flex-col items-start">
                       <div className="rounded-2xl px-4 py-3 bg-white border border-slate-200/80 rounded-bl-xs flex items-center gap-2.5 shadow-2xs">
-                        <Sparkles className="w-4 h-4 text-teal-600 animate-spin" />
+                        <Sparkles className="w-4 h-4 text-indigo-600 animate-spin" />
                         <span className="text-xs text-slate-600 font-medium">
                           MOAS AI is crafting response in {activeLanguageOption.name} ({activeLanguageOption.nativeName})...
                         </span>
                         <div className="flex items-center gap-1 ml-1">
-                          <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce" />
-                          <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce delay-100" />
-                          <span className="w-1.5 h-1.5 bg-teal-600 rounded-full animate-bounce delay-200" />
+                          <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce" />
+                          <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce delay-100" />
+                          <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce delay-200" />
                         </div>
                       </div>
                     </div>
@@ -999,13 +999,13 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 </div>
 
                 {/* Quick Action Chips in Active Language */}
-                <div className="p-3 bg-teal-50/50 border-t border-slate-100">
+                <div className="p-3 bg-indigo-50/50 border-t border-slate-100">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-teal-900">
-                      <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-900">
+                      <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                       <span>Suggested Prompts ({activeLanguageOption.nativeName}):</span>
                     </div>
-                    <span className="text-[10px] text-teal-700 font-medium flex items-center gap-1">
+                    <span className="text-[10px] text-indigo-700 font-medium flex items-center gap-1">
                       <Globe className="w-3 h-3" /> Auto-adapts to language
                     </span>
                   </div>
@@ -1014,7 +1014,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       <button
                         key={i}
                         onClick={() => handleSendPrompt(prompt)}
-                        className="text-left text-[11px] bg-white hover:bg-teal-100/70 border border-teal-200/80 text-slate-700 hover:text-teal-900 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-2xs font-medium"
+                        className="text-left text-[11px] bg-white hover:bg-indigo-100/70 border border-indigo-200/80 text-slate-700 hover:text-indigo-900 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-2xs font-medium"
                       >
                         {prompt}
                       </button>
@@ -1046,13 +1046,13 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder={`Ask in ${activeLanguageOption.name} (${activeLanguageOption.nativeName}) or any language...`}
-                    className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
 
                   <button
                     type="submit"
                     disabled={!inputText.trim() || isBotTyping}
-                    className="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white rounded-xl shadow-sm transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+                    className="px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white rounded-xl shadow-sm transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold"
                   >
                     <Send className="w-4 h-4" />
                     <span>Send</span>
@@ -1252,12 +1252,12 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 <div className="p-4 bg-white border-b border-slate-200/80 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Bot className="w-4 h-4 text-teal-700" />
+                      <Bot className="w-4 h-4 text-indigo-700" />
                       <h4 className="text-xs font-bold text-slate-900">
                         Autonomous Career Copilot
                       </h4>
                     </div>
-                    <span className="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-200">
+                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
                       Multi-Step Autonomous Agent
                     </span>
                   </div>
@@ -1268,7 +1268,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       onChange={(e) => setAgentGoal(e.target.value)}
                       rows={2}
                       placeholder="Specify your career goal for the autonomous agent..."
-                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+                      className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                     />
 
                     <div className="flex items-center justify-between gap-2">
@@ -1286,7 +1286,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               setAgentGoal(g);
                               handleRunAgenticCopilot(g);
                             }}
-                            className="px-2 py-0.5 bg-slate-100 hover:bg-cyan-50 hover:text-cyan-800 border border-slate-200 rounded-lg text-[10px] font-medium text-slate-600 shrink-0 transition-colors cursor-pointer"
+                            className="px-2 py-0.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-800 border border-slate-200 rounded-lg text-[10px] font-medium text-slate-600 shrink-0 transition-colors cursor-pointer"
                           >
                             {g}
                           </button>
@@ -1297,7 +1297,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         type="button"
                         onClick={() => handleRunAgenticCopilot()}
                         disabled={isAgentRunning || !agentGoal.trim()}
-                        className="px-4 py-2 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                        className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                       >
                         {isAgentRunning ? (
                           <>
@@ -1319,7 +1319,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {isAgentRunning ? (
                     <div className="p-8 text-center space-y-3">
-                      <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto animate-pulse border border-teal-100">
+                      <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mx-auto animate-pulse border border-indigo-100">
                         <Bot className="w-6 h-6 animate-spin" />
                       </div>
                       <h4 className="text-sm font-bold text-slate-800">
@@ -1332,10 +1332,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   ) : agentResult ? (
                     <div className="space-y-4">
                       {/* Agent Final Synthesis */}
-                      <div className="p-4 bg-white rounded-2xl border border-teal-100 shadow-2xs space-y-2">
+                      <div className="p-4 bg-white rounded-2xl border border-indigo-100 shadow-2xs space-y-2">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-bold text-teal-900 uppercase tracking-wider flex items-center gap-1.5">
-                            <CheckCircle className="w-4 h-4 text-teal-600" />
+                          <h4 className="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
+                            <CheckCircle className="w-4 h-4 text-indigo-600" />
                             <span>Agent Synthesis & Strategy</span>
                           </h4>
                           <span className="text-[10px] text-slate-400 font-semibold">
@@ -1366,7 +1366,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                 </div>
                                 <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
                                   <span className="text-[10px] text-slate-400 font-semibold block">Market Demand</span>
-                                  <span className="text-xs font-bold text-teal-700">
+                                  <span className="text-xs font-bold text-indigo-700">
                                     {agentResult.actionableArtifacts.marketInsights.demandLevel}
                                   </span>
                                 </div>
@@ -1385,7 +1385,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
                               <div className="flex items-center justify-between">
                                 <h5 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                  <FileText className="w-4 h-4 text-teal-600" />
+                                  <FileText className="w-4 h-4 text-indigo-600" />
                                   <span>Agent-Synthesized Recruiter Pitch</span>
                                 </h5>
                                 <button
@@ -1443,7 +1443,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             >
                               <div className="flex items-center justify-between">
                                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                                  <span className="w-4 h-4 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold flex items-center justify-center">
+                                  <span className="w-4 h-4 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold flex items-center justify-center">
                                     {step.stepNumber}
                                   </span>
                                   <span>{step.title}</span>
@@ -1493,14 +1493,14 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
           <div className="space-y-3">
             {/* Tier 1: LLM Engine */}
             <div className={`p-3.5 rounded-2xl border transition-all ${
-              aiMode === "llm" ? "bg-teal-50/70 border-teal-300 shadow-2xs" : "bg-white border-slate-200/80"
+              aiMode === "llm" ? "bg-indigo-50/70 border-indigo-300 shadow-2xs" : "bg-white border-slate-200/80"
             }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-teal-600" />
+                  <Sparkles className="w-4 h-4 text-indigo-600" />
                   <h4 className="text-xs font-bold text-slate-900">LLM Reasoning</h4>
                 </div>
-                <span className="px-1.5 py-0.2 bg-teal-100 text-teal-800 text-[10px] font-bold rounded">
+                <span className="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 text-[10px] font-bold rounded">
                   Active
                 </span>
               </div>
@@ -1529,14 +1529,14 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
             {/* Tier 3: Agentic Copilot */}
             <div className={`p-3.5 rounded-2xl border transition-all ${
-              aiMode === "agent" ? "bg-cyan-50/70 border-cyan-300 shadow-2xs" : "bg-white border-slate-200/80"
+              aiMode === "agent" ? "bg-indigo-50/70 border-indigo-300 shadow-2xs" : "bg-white border-slate-200/80"
             }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Bot className="w-4 h-4 text-teal-700" />
+                  <Bot className="w-4 h-4 text-indigo-700" />
                   <h4 className="text-xs font-bold text-slate-900">Agentic Orchestrator</h4>
                 </div>
-                <span className="px-1.5 py-0.2 bg-cyan-100 text-cyan-800 text-[10px] font-bold rounded">
+                <span className="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 text-[10px] font-bold rounded">
                   Autonomous
                 </span>
               </div>
@@ -1551,7 +1551,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Active Language:</span>
-                <span className="font-semibold text-teal-800 flex items-center gap-1">
+                <span className="font-semibold text-indigo-800 flex items-center gap-1">
                   <span>{activeLanguageOption.flag}</span>
                   <span>{activeLanguageOption.nativeName}</span>
                 </span>
@@ -1581,10 +1581,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
               <>
                 <button
                   onClick={() => onNavigate("find-jobs")}
-                  className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:text-teal-900 hover:bg-white rounded-xl border border-slate-200/70 transition-all flex items-center justify-between cursor-pointer"
+                  className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:text-indigo-900 hover:bg-white rounded-xl border border-slate-200/70 transition-all flex items-center justify-between cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-teal-600" />
+                    <Briefcase className="w-4 h-4 text-indigo-600" />
                     Browse Fresh Jobs
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -1592,7 +1592,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
                 <button
                   onClick={() => onNavigate("post-job")}
-                  className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:text-teal-900 hover:bg-white rounded-xl border border-slate-200/70 transition-all flex items-center justify-between cursor-pointer"
+                  className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:text-indigo-900 hover:bg-white rounded-xl border border-slate-200/70 transition-all flex items-center justify-between cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-emerald-600" />
@@ -1606,9 +1606,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
         </div>
 
         {/* Security and Privacy badge */}
-        <div className="p-3 bg-teal-50/60 rounded-2xl border border-teal-100 text-[11px] text-teal-900 space-y-1">
+        <div className="p-3 bg-indigo-50/60 rounded-2xl border border-indigo-100 text-[11px] text-indigo-900 space-y-1">
           <p className="font-bold flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-teal-700" />
+            <Zap className="w-3.5 h-3.5 text-indigo-700" />
             Multilingual & Private
           </p>
           <p className="text-slate-600 leading-normal">

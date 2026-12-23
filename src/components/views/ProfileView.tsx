@@ -494,8 +494,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {/* Hero Profile Header Card */}
       <div className="bg-white border border-slate-200/90 rounded-3xl shadow-sm overflow-hidden">
         {/* Banner Cover with Quote */}
-        <div className="h-36 sm:h-44 bg-gradient-to-r from-[#0F2E4D] via-[#133C64] to-[#0D9488] p-6 flex items-start justify-end relative">
-          <p className="text-xs sm:text-sm text-teal-200 italic font-medium max-w-sm text-right drop-shadow-xs">
+        <div className="h-36 sm:h-44 bg-gradient-to-r from-[#290f4d] via-[#351364] to-[#0d1194] p-6 flex items-start justify-end relative">
+          <p className="text-xs sm:text-sm text-indigo-200 italic font-medium max-w-sm text-right drop-shadow-xs">
             "{user.quote || "Empowering algorithmic careers and high-impact engineering."}"
           </p>
         </div>
@@ -514,7 +514,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
                 <button
                   onClick={() => setIsPhotoModalOpen(true)}
-                  className="absolute -bottom-1 -right-1 p-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl shadow-md cursor-pointer transition-transform hover:scale-105"
+                  className="absolute -bottom-1 -right-1 p-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl shadow-md cursor-pointer transition-transform hover:scale-105"
                   title="Change avatar photo (Library or Live Cam)"
                 >
                   <Camera className="w-4 h-4" />
@@ -524,8 +524,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <div className="mb-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{user.name}</h1>
-                  <span className="font-mono text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
+                  <span className="font-mono text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
                     ID: {user.id || "MOAS-ID-84920"}
                   </span>
                   <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200">
@@ -533,7 +533,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     PostgreSQL Persistence
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-teal-800 font-semibold">{user.role}</p>
+                <p className="text-xs sm:text-sm text-indigo-800 font-semibold">{user.role}</p>
               </div>
             </div>
 
@@ -545,13 +545,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 className="px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 title="Synchronize profile state with PostgreSQL"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-teal-600" : ""}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-indigo-600" : ""}`} />
                 <span>{isSyncing ? "Syncing..." : "Sync Storage"}</span>
               </button>
 
               <button
                 onClick={() => setIsEditing(!isEditing)}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <Edit className="w-3.5 h-3.5" />
                 <span>{isEditing ? "Cancel Edit" : "Edit Profile"}</span>
@@ -588,7 +588,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <form onSubmit={handleSave} className="mt-6 p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4 animate-in fade-in">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <Edit className="w-3.5 h-3.5 text-teal-700" />
+                  <Edit className="w-3.5 h-3.5 text-indigo-700" />
                   Edit Profile & Candidate Information
                 </h3>
                 <span className="text-[11px] text-slate-500">
@@ -615,9 +615,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPhotoModalOpen(true)}
-                  className="px-3.5 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
-                  <Camera className="w-3.5 h-3.5 text-teal-700" />
+                  <Camera className="w-3.5 h-3.5 text-indigo-700" />
                   <span>Change Photo</span>
                 </button>
               </div>
@@ -630,7 +630,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -640,7 +640,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     required
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -650,7 +650,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -659,7 +659,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -668,7 +668,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -676,7 +676,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <select
                     value={experienceLevel}
                     onChange={(e) => setExperienceLevel(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   >
                     <option>Fresher (0 - 1 Yr)</option>
                     <option>1 – 3 Yrs</option>
@@ -692,7 +692,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     value={desiredSalary}
                     onChange={(e) => setDesiredSalary(e.target.value)}
                     placeholder="e.g. $130,000 - $180,000 / yr"
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div>
@@ -702,7 +702,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     value={preferredLocation}
                     onChange={(e) => setPreferredLocation(e.target.value)}
                     placeholder="e.g. Remote / Bangalore / SF"
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -711,7 +711,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     type="text"
                     value={quote}
                     onChange={(e) => setQuote(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -720,7 +720,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     rows={3}
                     value={aboutMe}
                     onChange={(e) => setAboutMe(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-indigo-600"
                   />
                 </div>
               </div>
@@ -736,7 +736,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-75"
+                  className="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5 disabled:opacity-75"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSaving ? "Saving to Storage..." : "Save All Changes"}</span>
@@ -751,14 +751,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           onClick={() => onNavigate("my-applications")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-teal-500 transition-colors"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-indigo-500 transition-colors"
         >
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Applications</span>
           <p className="text-2xl font-extrabold text-slate-900 mt-2">{applications.length}</p>
         </div>
         <div
           onClick={() => onNavigate("saved-jobs")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-teal-500 transition-colors"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-indigo-500 transition-colors"
         >
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Saved Jobs</span>
           <p className="text-2xl font-extrabold text-slate-900 mt-2">{savedJobs.length}</p>
@@ -785,7 +785,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
         <div
           onClick={() => onNavigate("job-alerts")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-teal-500 transition-colors"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs cursor-pointer hover:border-indigo-500 transition-colors"
         >
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Job Alerts</span>
           <p className="text-2xl font-extrabold text-slate-900 mt-2">{alertsCount}</p>
@@ -801,7 +801,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <h3 className="text-sm font-bold text-slate-900">About Candidate & Professional Summary</h3>
               <button
                 onClick={() => setIsEditing(true)}
-                className="text-xs text-teal-700 hover:text-teal-800 font-semibold cursor-pointer flex items-center gap-1"
+                className="text-xs text-indigo-700 hover:text-indigo-800 font-semibold cursor-pointer flex items-center gap-1"
               >
                 <Edit className="w-3 h-3" /> Edit Bio
               </button>
@@ -820,7 +820,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               {(user.skills || []).map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1 bg-teal-50 border border-teal-200/80 text-teal-800 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1 bg-indigo-50 border border-indigo-200/80 text-indigo-800 rounded-xl text-xs font-semibold flex items-center gap-1.5"
                 >
                   {skill}
                   <button
@@ -843,12 +843,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={newSkill}
                 onChange={(e) => setNewSkill(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddSkill())}
-                className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
               />
               <button
                 type="button"
                 onClick={handleAddSkill}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
@@ -860,12 +860,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-teal-700" />
+                <GraduationCap className="w-4 h-4 text-indigo-700" />
                 <h3 className="text-sm font-bold text-slate-900">Educational Qualifications</h3>
               </div>
               <button
                 onClick={() => setShowAddEdu(true)}
-                className="text-xs text-teal-700 hover:text-teal-800 font-bold flex items-center gap-1 cursor-pointer"
+                className="text-xs text-indigo-700 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Qualification
               </button>
@@ -882,7 +882,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   >
                     <div>
                       <h4 className="text-xs font-bold text-slate-900">{edu.degree}</h4>
-                      <p className="text-[11px] text-teal-800 font-medium">{edu.institution}</p>
+                      <p className="text-[11px] text-indigo-800 font-medium">{edu.institution}</p>
                       {edu.year && <p className="text-[10px] text-slate-400">Class of {edu.year}</p>}
                     </div>
                     <button
@@ -899,8 +899,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Inline Add Education Form */}
             {showAddEdu && (
-              <div className="p-4 bg-teal-50/50 border border-teal-100 rounded-2xl space-y-3 animate-in fade-in">
-                <h4 className="text-xs font-bold text-teal-950">Add Degree or Certification</h4>
+              <div className="p-4 bg-indigo-50/50 border border-indigo-100 rounded-2xl space-y-3 animate-in fade-in">
+                <h4 className="text-xs font-bold text-indigo-950">Add Degree or Certification</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <input
                     type="text"
@@ -942,7 +942,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={handleAddEducation}
-                    className="px-3 py-1.5 text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white rounded-lg cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white rounded-lg cursor-pointer"
                   >
                     Save Qualification
                   </button>
@@ -955,12 +955,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-teal-700" />
+                <Briefcase className="w-4 h-4 text-indigo-700" />
                 <h3 className="text-sm font-bold text-slate-900">Work Experience History</h3>
               </div>
               <button
                 onClick={() => setShowAddWork(true)}
-                className="text-xs text-teal-700 hover:text-teal-800 font-bold flex items-center gap-1 cursor-pointer"
+                className="text-xs text-indigo-700 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Experience
               </button>
@@ -977,7 +977,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   >
                     <div className="space-y-1">
                       <h4 className="text-xs font-bold text-slate-900">{w.title}</h4>
-                      <p className="text-[11px] text-teal-800 font-semibold">{w.company}</p>
+                      <p className="text-[11px] text-indigo-800 font-semibold">{w.company}</p>
                       <p className="text-[10px] text-slate-400">
                         {w.startDate} — {w.endDate || "Present"}
                       </p>
@@ -997,8 +997,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Inline Add Work Experience Form */}
             {showAddWork && (
-              <div className="p-4 bg-teal-50/50 border border-teal-100 rounded-2xl space-y-3 animate-in fade-in">
-                <h4 className="text-xs font-bold text-teal-950">Add Position / Experience</h4>
+              <div className="p-4 bg-indigo-50/50 border border-indigo-100 rounded-2xl space-y-3 animate-in fade-in">
+                <h4 className="text-xs font-bold text-indigo-950">Add Position / Experience</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <input
                     type="text"
@@ -1049,7 +1049,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={handleAddWorkExperience}
-                    className="px-3 py-1.5 text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white rounded-lg cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white rounded-lg cursor-pointer"
                   >
                     Save Experience
                   </button>
@@ -1062,19 +1062,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <FolderGit2 className="w-4 h-4 text-teal-700" />
+                <FolderGit2 className="w-4 h-4 text-indigo-700" />
                 <h3 className="text-sm font-bold text-slate-900">Projects & Certifications</h3>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowAddProj(true)}
-                  className="text-xs text-teal-700 hover:text-teal-800 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-indigo-700 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Project
                 </button>
                 <button
                   onClick={() => setShowAddCert(true)}
-                  className="text-xs text-teal-700 hover:text-teal-800 font-bold flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-indigo-700 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Cert
                 </button>
@@ -1093,7 +1093,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       {p.technologies && p.technologies.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-1">
                           {p.technologies.map((t) => (
-                            <span key={t} className="px-1.5 py-0.5 bg-white text-[10px] text-teal-800 rounded border border-slate-200">
+                            <span key={t} className="px-1.5 py-0.5 bg-white text-[10px] text-indigo-800 rounded border border-slate-200">
                               {t}
                             </span>
                           ))}
@@ -1125,7 +1125,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Inline Add Project */}
             {showAddProj && (
-              <div className="p-3 bg-teal-50/50 rounded-xl space-y-2 text-xs">
+              <div className="p-3 bg-indigo-50/50 rounded-xl space-y-2 text-xs">
                 <input
                   type="text"
                   placeholder="Project Title"
@@ -1149,14 +1149,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 />
                 <div className="flex justify-end gap-2">
                   <button onClick={() => setShowAddProj(false)} className="px-3 py-1 text-slate-500">Cancel</button>
-                  <button onClick={handleAddProject} className="px-3 py-1 bg-teal-700 text-white rounded font-bold">Save Project</button>
+                  <button onClick={handleAddProject} className="px-3 py-1 bg-indigo-700 text-white rounded font-bold">Save Project</button>
                 </div>
               </div>
             )}
 
             {/* Inline Add Cert */}
             {showAddCert && (
-              <div className="p-3 bg-teal-50/50 rounded-xl space-y-2 text-xs">
+              <div className="p-3 bg-indigo-50/50 rounded-xl space-y-2 text-xs">
                 <input
                   type="text"
                   placeholder="Certification Name"
@@ -1173,7 +1173,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 />
                 <div className="flex justify-end gap-2">
                   <button onClick={() => setShowAddCert(false)} className="px-3 py-1 text-slate-500">Cancel</button>
-                  <button onClick={handleAddCert} className="px-3 py-1 bg-teal-700 text-white rounded font-bold">Save Certificate</button>
+                  <button onClick={handleAddCert} className="px-3 py-1 bg-indigo-700 text-white rounded font-bold">Save Certificate</button>
                 </div>
               </div>
             )}
@@ -1183,7 +1183,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-teal-700" />
+                <Compass className="w-4 h-4 text-indigo-700" />
                 <h3 className="text-sm font-bold text-slate-900">Preferred Roles & Target Categories</h3>
               </div>
             </div>
@@ -1213,12 +1213,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddCategory())}
-                className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
               />
               <button
                 type="button"
                 onClick={handleAddCategory}
-                className="px-3.5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold"
+                className="px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold"
               >
                 Add
               </button>
@@ -1229,17 +1229,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* Right Column: Database Storage Status & Real Profile Completeness */}
         <div className="lg:col-span-5 space-y-6">
           {/* Permanent PostgreSQL Storage Card */}
-          <div className="p-6 bg-gradient-to-br from-[#0F2E4D] to-[#133C64] text-white rounded-3xl shadow-md space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-teal-800/80">
+          <div className="p-6 bg-gradient-to-br from-[#290f4d] to-[#351364] text-white rounded-3xl shadow-md space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-indigo-800/80">
               <div className="flex items-center gap-2">
-                <Database className="w-5 h-5 text-teal-400" />
+                <Database className="w-5 h-5 text-indigo-400" />
                 <div>
                   <h3 className="text-sm font-bold text-white">PostgreSQL Persistence Engine</h3>
-                  <p className="text-[11px] text-teal-200">Normalized Schema & Private File Vault</p>
+                  <p className="text-[11px] text-indigo-200">Normalized Schema & Private File Vault</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+              <span className="text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
                 Active
               </span>
             </div>
@@ -1247,13 +1247,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <div className="space-y-2.5 text-xs text-slate-200">
               <div className="flex items-center justify-between py-1 border-b border-white/5">
                 <span className="text-slate-300">Database Engine:</span>
-                <span className="font-mono text-[11px] text-teal-200 bg-white/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-[11px] text-indigo-200 bg-white/10 px-2 py-0.5 rounded">
                   PostgreSQL 16 (Normalized)
                 </span>
               </div>
               <div className="flex items-center justify-between py-1 border-b border-white/5">
                 <span className="text-slate-300">Candidate Permanent ID:</span>
-                <span className="font-mono font-bold text-teal-300">{user.id}</span>
+                <span className="font-mono font-bold text-indigo-300">{user.id}</span>
               </div>
               <div className="flex items-center justify-between py-1 border-b border-white/5">
                 <span className="text-slate-300">Saved Resumes:</span>
@@ -1271,14 +1271,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
               <div className="flex items-center justify-between py-1">
                 <span className="text-slate-300">Last Synced:</span>
-                <span className="text-teal-300 font-semibold">{lastSyncedTime}</span>
+                <span className="text-indigo-300 font-semibold">{lastSyncedTime}</span>
               </div>
             </div>
 
             <button
               onClick={handleManualSync}
               disabled={isSyncing}
-              className="w-full py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
+              className="w-full py-2.5 bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
               <span>{isSyncing ? "Synchronizing..." : "Synchronize All Changes Now"}</span>
@@ -1310,7 +1310,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 {user.name && user.email ? (
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                 )}
                 <span>Basic Profile Information</span>
               </div>
@@ -1318,7 +1318,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 {(user.resumes?.length || 0) > 0 ? (
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                 )}
                 <span>Primary Resume Uploaded</span>
               </div>
@@ -1326,7 +1326,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 {(user.skills?.length || 0) >= 3 ? (
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                 )}
                 <span>At least 3 Technical Skills Tagged</span>
               </div>
@@ -1334,7 +1334,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 {educationList.length > 0 ? (
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                 )}
                 <span>Educational Qualifications Added</span>
               </div>
@@ -1342,7 +1342,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 {workList.length > 0 ? (
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 ) : (
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
                 )}
                 <span>Work Experience Recorded</span>
               </div>
@@ -1350,12 +1350,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             {/* Missing sections alert banner */}
             {missingSections.length > 0 && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
-                <p className="text-[11px] font-bold text-amber-900 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+              <div className="p-3 bg-cyan-50 border border-cyan-200 rounded-xl space-y-1">
+                <p className="text-[11px] font-bold text-cyan-900 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5 text-cyan-600" />
                   Missing Profile Sections:
                 </p>
-                <ul className="text-[11px] text-amber-800 list-disc list-inside">
+                <ul className="text-[11px] text-cyan-800 list-disc list-inside">
                   {missingSections.map((sec, idx) => (
                     <li key={idx}>{sec}</li>
                   ))}
@@ -1365,7 +1365,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             <button
               onClick={() => onNavigate("resume-cv")}
-              className="w-full py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="w-full py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 rounded-xl text-xs font-bold transition-colors cursor-pointer"
             >
               Manage Resumes & CV
             </button>

@@ -164,9 +164,9 @@ export const DatabaseStatusBadge: React.FC<DatabaseStatusBadgeProps> = ({ onData
             {stats?.postgres && (
               <div className="flex justify-between items-center py-1 border-b border-slate-50">
                 <span className="text-slate-500 flex items-center gap-1.5">
-                  <Server className="w-3.5 h-3.5 text-indigo-500" /> PostgreSQL Engine
+                  <Server className="w-3.5 h-3.5 text-purple-500" /> PostgreSQL Engine
                 </span>
-                <span className="font-mono font-medium text-indigo-700 text-[11px]">
+                <span className="font-mono font-medium text-purple-700 text-[11px]">
                   PostgreSQL 18.x (Active)
                 </span>
               </div>
@@ -224,7 +224,7 @@ export const DatabaseStatusBadge: React.FC<DatabaseStatusBadgeProps> = ({ onData
             <button
               onClick={handleReseed}
               disabled={isLoading}
-              className="text-[11px] font-semibold text-teal-700 hover:text-teal-800 hover:underline cursor-pointer"
+              className="text-[11px] font-semibold text-indigo-700 hover:text-indigo-800 hover:underline cursor-pointer"
             >
               Seed ML Jobs & Sync
             </button>

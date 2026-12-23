@@ -50,12 +50,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [selectedNode, setSelectedNode] = useState<string>("engine");
 
   const [categories, setCategories] = useState<Array<{ title: string; count: string; icon: any; color: string }>>([
-    { title: "Software Engineering", count: "Loading...", icon: Cpu, color: "text-teal-700 bg-teal-50 border-teal-200" },
+    { title: "Software Engineering", count: "Loading...", icon: Cpu, color: "text-indigo-700 bg-indigo-50 border-indigo-200" },
     { title: "Data & Machine Learning", count: "Loading...", icon: Sparkles, color: "text-purple-700 bg-purple-50 border-purple-200" },
     { title: "Cloud Architecture", count: "Loading...", icon: Building2, color: "text-emerald-700 bg-emerald-50 border-emerald-200" },
-    { title: "Product & Design", count: "Loading...", icon: Layers, color: "text-indigo-700 bg-indigo-50 border-indigo-200" },
-    { title: "Skilled Trade & Services", count: "Loading...", icon: Radio, color: "text-amber-700 bg-amber-50 border-amber-200" },
-    { title: "Algorithmic Trading", count: "Loading...", icon: Database, color: "text-blue-700 bg-blue-50 border-blue-200" },
+    { title: "Product & Design", count: "Loading...", icon: Layers, color: "text-purple-700 bg-purple-50 border-purple-200" },
+    { title: "Skilled Trade & Services", count: "Loading...", icon: Radio, color: "text-cyan-700 bg-cyan-50 border-cyan-200" },
+    { title: "Algorithmic Trading", count: "Loading...", icon: Database, color: "text-purple-700 bg-purple-50 border-purple-200" },
   ]);
 
   // Fetch live category counts directly from PostgreSQL (Task 9)
@@ -153,14 +153,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   width="35"
                   height="35"
                   fill="none"
-                  stroke="rgba(15,23,42,0.06)"
+                  stroke="rgba(26,15,42,0.06)"
                   strokeWidth="0.7"
                   strokeDasharray="2 2"
                 />
               </pattern>
               <radialGradient id="hero-glow" cx="50%" cy="0%" r="70%">
-                <stop offset="0%" stopColor="#0d9488" stopOpacity="0.08" />
-                <stop offset="60%" stopColor="#6366f1" stopOpacity="0.03" />
+                <stop offset="0%" stopColor="#0d1194" stopOpacity="0.08" />
+                <stop offset="60%" stopColor="#9e63f1" stopOpacity="0.03" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
               </radialGradient>
             </defs>
@@ -168,26 +168,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <rect width="100%" height="100%" fill="url(#hero-blueprint-grid)" />
           </svg>
           {/* Subtle Ambient Radial Lighting */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-56 bg-teal-500/5 blur-3xl pointer-events-none rounded-full" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-56 bg-indigo-500/5 blur-3xl pointer-events-none rounded-full" />
         </div>
 
         {/* Hero Header & Title */}
         <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-mono mb-5 border border-teal-200/90 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-mono mb-5 border border-indigo-200/90 shadow-2xs">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
             </span>
             <span>AI Architecture & Algorithmic Opportunities</span>
             <span className="text-slate-300">|</span>
-            <span className="text-teal-700 font-semibold">v2.4 Live</span>
+            <span className="text-indigo-700 font-semibold">v2.4 Live</span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-slate-900">
             Design Your Career Architecture.{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-teal-700 via-indigo-700 to-teal-600">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 via-purple-700 to-indigo-600">
               Accelerated by Machine Learning.
             </span>
           </h1>
@@ -212,7 +212,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={() => setActiveDiagramTab(tab.id as any)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                     isActive
-                      ? "bg-teal-700 text-white border-teal-800 shadow-xs font-semibold"
+                      ? "bg-indigo-700 text-white border-indigo-800 shadow-xs font-semibold"
                       : "bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                   }`}
                 >
@@ -229,7 +229,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="mt-6 w-full max-w-3xl glass-panel p-2 sm:p-2.5 rounded-2xl flex flex-col md:flex-row items-center gap-2 border border-slate-200/90 shadow-md bg-white/95"
           >
             <div className="flex-1 flex items-center gap-2.5 w-full px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
-              <Search className="w-4 h-4 text-teal-600 shrink-0" />
+              <Search className="w-4 h-4 text-indigo-600 shrink-0" />
               <input
                 type="text"
                 value={keyword}
@@ -240,7 +240,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div className="flex-1 flex items-center gap-2.5 w-full px-3 py-2 border-b md:border-b-0 md:border-r border-slate-200">
-              <MapPin className="w-4 h-4 text-teal-600 shrink-0" />
+              <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
               <input
                 type="text"
                 value={location}
@@ -266,7 +266,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
             <button
               type="submit"
-              className="w-full md:w-auto px-6 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 font-mono"
+              className="w-full md:w-auto px-6 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow-sm transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 font-mono"
             >
               <span>Execute Match</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Diagram Workspace Top Control Bar */}
           <div className="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-teal-600 animate-pulse" />
+              <div className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse" />
               <span className="font-semibold text-slate-800">MOAS System Architecture</span>
               <span className="px-1.5 py-0.5 rounded bg-slate-200/60 border border-slate-200 text-[10px] text-slate-600">
                 Live Interactive Canvas
@@ -297,17 +297,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </button>
               <button
                 onClick={() => onNavigate("find-jobs")}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] transition-colors cursor-pointer font-semibold"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] transition-colors cursor-pointer font-semibold"
                 title="Explore Opportunities"
               >
-                <Maximize2 className="w-3 h-3 text-teal-700" />
+                <Maximize2 className="w-3 h-3 text-indigo-700" />
                 <span>Fullscreen</span>
               </button>
             </div>
           </div>
 
           {/* Diagram Visual Nodes Canvas */}
-          <div className="p-6 sm:p-8 bg-[#F8FAFC] relative overflow-hidden">
+          <div className="p-6 sm:p-8 bg-[#faf8fc] relative overflow-hidden">
             {/* Grid Pattern inside Canvas */}
             <div className="absolute inset-0 bg-blueprint-dashed opacity-60 pointer-events-none" />
 
@@ -318,17 +318,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={() => setSelectedNode("candidate")}
                 className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                   selectedNode === "candidate"
-                    ? "bg-teal-50/90 border-teal-500 shadow-sm"
-                    : "bg-white border-slate-200 hover:border-teal-400 hover:bg-slate-50"
+                    ? "bg-indigo-50/90 border-indigo-500 shadow-sm"
+                    : "bg-white border-slate-200 hover:border-indigo-400 hover:bg-slate-50"
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] font-mono text-teal-700 mb-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-indigo-700 mb-1">
                   <span>INPUT SPEC</span>
                   <span>01</span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900">Candidate Spec</h4>
                 <p className="text-[10px] text-slate-500 mt-1 font-mono">Skills, Resume & Auth</p>
-                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-teal-100 text-teal-800">
+                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-100 text-indigo-800">
                   Ready
                 </span>
               </div>
@@ -358,17 +358,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={() => setSelectedNode("engine")}
                 className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                   selectedNode === "engine"
-                    ? "bg-indigo-50/90 border-indigo-500 shadow-sm"
-                    : "bg-white border-slate-200 hover:border-indigo-400 hover:bg-slate-50"
+                    ? "bg-purple-50/90 border-purple-500 shadow-sm"
+                    : "bg-white border-slate-200 hover:border-purple-400 hover:bg-slate-50"
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] font-mono text-indigo-700 mb-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-purple-700 mb-1">
                   <span>MATCH ENGINE</span>
                   <span>03</span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900">PostgreSQL / PGlite</h4>
                 <p className="text-[10px] text-slate-500 mt-1 font-mono">Algorithmic Scoring</p>
-                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-100 text-indigo-800">
+                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-purple-100 text-purple-800">
                   98.4% Precision
                 </span>
               </div>
@@ -398,17 +398,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={() => setSelectedNode("dispatch")}
                 className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                   selectedNode === "dispatch"
-                    ? "bg-amber-50/90 border-amber-500 shadow-sm"
-                    : "bg-white border-slate-200 hover:border-amber-400 hover:bg-slate-50"
+                    ? "bg-cyan-50/90 border-cyan-500 shadow-sm"
+                    : "bg-white border-slate-200 hover:border-cyan-400 hover:bg-slate-50"
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] font-mono text-amber-700 mb-1">
+                <div className="flex items-center justify-between text-[10px] font-mono text-cyan-700 mb-1">
                   <span>DISPATCH</span>
                   <span>05</span>
                 </div>
                 <h4 className="text-xs font-bold text-slate-900">Direct Handshake</h4>
                 <p className="text-[10px] text-slate-500 mt-1 font-mono">Verified Employers</p>
-                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-amber-100 text-amber-800">
+                <span className="inline-block mt-2 px-1.5 py-0.5 rounded text-[9px] font-mono bg-cyan-100 text-cyan-800">
                   Instant Handshake
                 </span>
               </div>
@@ -417,7 +417,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {/* Node Inspection Details Banner */}
             <div className="mt-5 p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs shadow-2xs">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-teal-600" />
+                <span className="w-2 h-2 rounded-full bg-indigo-600" />
                 <span className="font-mono text-slate-700">
                   {selectedNode === "candidate" && "Component: Candidate profile ingest with ATS optimization & verifiable mobile credential."}
                   {selectedNode === "parser" && "Component: Gemini 3.8 Flash multi-turn reasoning with fallback algorithmic engine."}
@@ -426,7 +426,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   {selectedNode === "dispatch" && "Component: Automated interview booking & live employer dashboard notification sync."}
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-teal-700 font-semibold underline cursor-pointer" onClick={() => onNavigate("find-jobs")}>
+              <span className="text-[11px] font-mono text-indigo-700 font-semibold underline cursor-pointer" onClick={() => onNavigate("find-jobs")}>
                 View Pipeline →
               </span>
             </div>
@@ -439,12 +439,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* Candidate Portal */}
         <div className="glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between group">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center mb-4">
               <Briefcase className="w-6 h-6" />
             </div>
             <div className="flex items-center gap-2">
               <h3 className="text-xl font-bold text-slate-900">Candidate Architecture Studio</h3>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-teal-100 text-teal-800 border border-teal-200">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-100 text-indigo-800 border border-indigo-200">
                 For Job Seekers
               </span>
             </div>
@@ -465,7 +465,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
           <button
             onClick={() => onNavigate("find-jobs")}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal-700 group-hover:text-teal-800 cursor-pointer font-mono"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-indigo-700 group-hover:text-indigo-800 cursor-pointer font-mono"
           >
             <span>Browse Architecture Roles</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -475,12 +475,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* Employer Portal */}
         <div className="glass-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between group">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 text-purple-700 flex items-center justify-center mb-4">
               <Users className="w-6 h-6" />
             </div>
             <div className="flex items-center gap-2">
               <h3 className="text-xl font-bold text-slate-900">Talent Infrastructure & Hiring</h3>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-100 text-indigo-800 border border-indigo-200">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-100 text-purple-800 border border-purple-200">
                 For Employers
               </span>
             </div>
@@ -501,7 +501,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
           <button
             onClick={() => onNavigate("post-job")}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-indigo-700 group-hover:text-indigo-800 cursor-pointer font-mono"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-purple-700 group-hover:text-purple-800 cursor-pointer font-mono"
           >
             <span>Publish Engineering Role</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -518,7 +518,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
           <button
             onClick={() => onNavigate("find-jobs")}
-            className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer font-mono"
+            className="text-xs font-semibold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 cursor-pointer font-mono"
           >
             <span>Explore All</span>
             <ChevronRight className="w-4 h-4" />
@@ -532,12 +532,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div
                 key={i}
                 onClick={() => onNavigate("find-jobs")}
-                className="p-4 glass-card rounded-2xl cursor-pointer text-center group hover:border-teal-500/50 transition-all"
+                className="p-4 glass-card rounded-2xl cursor-pointer text-center group hover:border-indigo-500/50 transition-all"
               >
                 <div className={`w-10 h-10 mx-auto rounded-xl flex items-center justify-center mb-2.5 border ${cat.color}`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
+                <h4 className="text-xs font-bold text-slate-800 group-hover:text-indigo-700 transition-colors">
                   {cat.title}
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-1 font-mono">{cat.count}</p>
@@ -556,7 +556,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
           <button
             onClick={() => onNavigate("find-jobs")}
-            className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer font-mono"
+            className="text-xs font-semibold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 cursor-pointer font-mono"
           >
             <span>See All Listings</span>
             <ChevronRight className="w-4 h-4" />
@@ -565,7 +565,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {jobs.length === 0 ? (
           <div className="p-10 glass-panel rounded-3xl text-center">
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center mx-auto mb-3">
               <Briefcase className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-slate-900">Platform Ready • Clean Ingest Pipeline</h3>
@@ -575,7 +575,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="mt-5 flex items-center justify-center gap-3">
               <button
                 onClick={() => onNavigate("post-job")}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer font-mono"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer font-mono"
               >
                 Post a Job
               </button>
@@ -604,7 +604,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         className="w-11 h-11 rounded-xl p-1 border border-slate-200 object-contain bg-slate-50"
                       />
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
+                        <h4 className="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
                           {job.title}
                         </h4>
                         <p className="text-xs font-mono text-slate-500">{job.company}</p>
@@ -614,7 +614,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       onClick={() => onToggleSaveJob(job.id)}
                       className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                         job.isSaved
-                          ? "bg-teal-50 border-teal-200 text-teal-700"
+                          ? "bg-indigo-50 border-indigo-200 text-indigo-700"
                           : "border-slate-200 text-slate-400 hover:text-slate-600"
                       }`}
                       title={job.isSaved ? "Saved" : "Save Job"}
@@ -627,7 +627,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <span className="px-2 py-0.5 bg-slate-100 border border-slate-200 text-slate-700 rounded">
                       {job.location}
                     </span>
-                    <span className="px-2 py-0.5 bg-teal-50 border border-teal-200 text-teal-800 rounded">
+                    <span className="px-2 py-0.5 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded">
                       {job.employmentType}
                     </span>
                     <span className="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded">
@@ -644,7 +644,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <span className="text-[10px] text-slate-400 font-mono">{job.postedTime}</span>
                   <button
                     onClick={() => onSelectJob(job)}
-                    className="px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer font-mono"
+                    className="px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer font-mono"
                   >
                     Apply Now
                   </button>
@@ -659,12 +659,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="py-6 px-6 sm:px-8 glass-panel rounded-3xl bg-slate-50/90 border border-slate-200">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="flex flex-col items-center">
-            <Shield className="w-6 h-6 text-teal-700 mb-2" />
+            <Shield className="w-6 h-6 text-indigo-700 mb-2" />
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">Carrier Verified</h4>
             <p className="text-[11px] text-slate-500 mt-0.5">Real-time SMS OTP authentication</p>
           </div>
           <div className="flex flex-col items-center">
-            <Zap className="w-6 h-6 text-indigo-700 mb-2" />
+            <Zap className="w-6 h-6 text-purple-700 mb-2" />
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">Low-Latency Match</h4>
             <p className="text-[11px] text-slate-500 mt-0.5">&lt;45ms vector search precision</p>
           </div>
@@ -682,14 +682,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Newsletter Architectural Digest Banner */}
-      <section className="p-8 sm:p-10 rounded-3xl border border-teal-200/90 bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-teal-500/10 blur-3xl pointer-events-none rounded-full" />
+      <section className="p-8 sm:p-10 rounded-3xl border border-indigo-200/90 bg-gradient-to-r from-indigo-800 via-indigo-900 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 blur-3xl pointer-events-none rounded-full" />
         <div className="max-w-md relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-teal-400/20 border border-teal-300/30 text-teal-200 text-[10px] font-mono mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-400/20 border border-indigo-300/30 text-indigo-200 text-[10px] font-mono mb-2">
             <span>WEEKLY SPEC DIGEST</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold">Get Architectural Job Alerts</h3>
-          <p className="text-xs sm:text-sm text-teal-100 mt-1 leading-relaxed">
+          <p className="text-xs sm:text-sm text-indigo-100 mt-1 leading-relaxed">
             Receive automated digests of roles aligned with your system design & algorithmic profile.
           </p>
         </div>
@@ -707,11 +707,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onChange={(e) => setAlertEmail(e.target.value)}
               placeholder="Enter developer email..."
               required
-              className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-teal-200 text-xs focus:outline-none focus:bg-white/20 w-full md:w-64 font-sans"
+              className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-200 text-xs focus:outline-none focus:bg-white/20 w-full md:w-64 font-sans"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs rounded-xl transition-colors shrink-0 cursor-pointer font-mono"
+              className="px-5 py-2.5 bg-indigo-400 hover:bg-indigo-300 text-slate-950 font-bold text-xs rounded-xl transition-colors shrink-0 cursor-pointer font-mono"
             >
               Subscribe
             </button>

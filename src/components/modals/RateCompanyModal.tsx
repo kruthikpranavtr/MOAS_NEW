@@ -156,13 +156,13 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
             type="button"
             id={`${idPrefix}-star-${star}`}
             onClick={() => onChange(star)}
-            className="p-1 text-slate-300 hover:text-amber-500 focus:outline-hidden transition-colors cursor-pointer"
+            className="p-1 text-slate-300 hover:text-cyan-500 focus:outline-hidden transition-colors cursor-pointer"
             aria-label={`${star} star`}
           >
             <Star
               className={`w-4 h-4 ${
                 star <= value
-                  ? "fill-amber-400 text-amber-400"
+                  ? "fill-cyan-400 text-cyan-400"
                   : "fill-transparent text-slate-300"
               }`}
             />
@@ -179,8 +179,8 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
-              <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
+            <div className="w-10 h-10 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600">
+              <Star className="w-5 h-5 fill-cyan-500 text-cyan-500" />
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 leading-tight">
@@ -231,7 +231,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder="e.g. Google DeepMind, Stripe, NVIDIA..."
                 required
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-amber-500 transition-colors"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-cyan-500 transition-colors"
               />
               <datalist id="company-name-suggestions">
                 {availableCompanies.map((c) => (
@@ -244,8 +244,8 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
           </div>
 
           {/* Overall Star Rating */}
-          <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100/80 space-y-2 text-center">
-            <div className="text-xs font-bold text-amber-950 uppercase tracking-wider">
+          <div className="p-4 rounded-2xl bg-cyan-50/50 border border-cyan-100/80 space-y-2 text-center">
+            <div className="text-xs font-bold text-cyan-950 uppercase tracking-wider">
               Overall Company Rating
             </div>
             <div className="flex items-center justify-center gap-2">
@@ -264,7 +264,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
                     <Star
                       className={`w-7 h-7 ${
                         active
-                          ? "fill-amber-400 text-amber-400 drop-shadow-xs"
+                          ? "fill-cyan-400 text-cyan-400 drop-shadow-xs"
                           : "fill-slate-200 text-slate-300"
                       }`}
                     />
@@ -272,7 +272,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
                 );
               })}
             </div>
-            <div className="text-xs font-bold text-amber-800">
+            <div className="text-xs font-bold text-cyan-800">
               {getRatingLabel(hoverRating !== null ? hoverRating : rating)}
             </div>
           </div>
@@ -298,7 +298,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
               onChange={(e) => setReviewTitle(e.target.value)}
               placeholder="e.g. Exceptional research freedom and supportive engineering team"
               required
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-amber-500 transition-colors"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-cyan-500 transition-colors"
             />
           </div>
 
@@ -312,7 +312,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
               onChange={(e) => setReviewText(e.target.value)}
               placeholder="Share insights on leadership, work pacing, team dynamics, interview experience, or project tech stacks..."
               required
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-amber-500 transition-colors resize-none"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-cyan-500 transition-colors resize-none"
             />
           </div>
 
@@ -343,7 +343,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
           {/* Recommend to a peer toggle */}
           <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200">
             <div className="flex items-center gap-2">
-              <ThumbsUp className={`w-4 h-4 ${recommendToFriend ? "text-amber-600" : "text-slate-400"}`} />
+              <ThumbsUp className={`w-4 h-4 ${recommendToFriend ? "text-cyan-600" : "text-slate-400"}`} />
               <span className="text-xs font-bold text-slate-800">Recommend to a Friend / Peer?</span>
             </div>
             <div className="flex items-center gap-2">
@@ -352,7 +352,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
                 onClick={() => setRecommendToFriend(true)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                   recommendToFriend
-                    ? "bg-amber-600 text-white shadow-xs"
+                    ? "bg-cyan-600 text-white shadow-xs"
                     : "bg-slate-200 text-slate-600 hover:bg-slate-300"
                 }`}
               >
@@ -386,7 +386,7 @@ export const RateCompanyModal: React.FC<RateCompanyModalProps> = ({
               type="submit"
               id="submit-company-rating-btn"
               disabled={isSubmitting}
-              className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-md shadow-amber-500/20 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-3.5 h-3.5" />
               {isSubmitting ? "Submitting Rating..." : "Submit Company Rating"}

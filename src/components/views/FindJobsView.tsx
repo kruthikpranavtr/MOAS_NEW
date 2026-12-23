@@ -249,7 +249,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               placeholder="Search by job title, skill, or company..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white text-slate-800"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-slate-800"
             />
           </div>
 
@@ -261,7 +261,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                 setSelectedCategory(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-700 cursor-pointer"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-700 cursor-pointer"
             >
               <option value="All">All Categories</option>
               {categoriesList.length > 0 ? (
@@ -290,7 +290,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                 setSelectedLocation(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-700 cursor-pointer"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-700 cursor-pointer"
             >
               <option value="All">All Locations</option>
               <option value="Bangalore">Bangalore</option>
@@ -307,7 +307,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
           <div className="md:col-span-2">
             <button
               type="submit"
-              className="w-full py-2.5 px-4 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 px-4 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               <span>Search</span>
@@ -327,7 +327,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                   setKeyword(tag);
                   setCurrentPage(1);
                 }}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-600 rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                className="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 rounded-lg text-xs font-medium transition-colors cursor-pointer"
               >
                 {tag}
               </button>
@@ -339,11 +339,11 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
               id="findjobs-top-companies-btn"
               type="button"
               onClick={onNavigateToTopCompanies}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Award className="w-3.5 h-3.5 text-amber-600" />
+              <Award className="w-3.5 h-3.5 text-cyan-600" />
               <span>Explore Top Rated Companies Leaderboard</span>
-              <ChevronRight className="w-3.5 h-3.5 text-amber-600" />
+              <ChevronRight className="w-3.5 h-3.5 text-cyan-600" />
             </button>
           )}
         </div>
@@ -356,13 +356,13 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
           <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Filter className="w-4 h-4 text-teal-700" />
+                <Filter className="w-4 h-4 text-indigo-700" />
                 <h3 className="text-sm font-bold text-slate-900">Filters</h3>
               </div>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -385,7 +385,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                         setSelectedWorkMode(mode);
                         setCurrentPage(1);
                       }}
-                      className="w-3.5 h-3.5 text-teal-600 focus:ring-teal-500"
+                      className="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500"
                     />
                     <span>{mode === "All" ? "All Modes" : mode}</span>
                   </label>
@@ -409,7 +409,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                         setSelectedJobType(type);
                         setCurrentPage(1);
                       }}
-                      className="w-3.5 h-3.5 text-teal-600 focus:ring-teal-500"
+                      className="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500"
                     />
                     <span>{type === "All" ? "All Job Types" : type}</span>
                   </label>
@@ -454,7 +454,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                         setSalaryFilter(range);
                         setCurrentPage(1);
                       }}
-                      className="w-3.5 h-3.5 text-teal-600 focus:ring-teal-500"
+                      className="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500"
                     />
                     <span>{range}</span>
                   </label>
@@ -492,10 +492,10 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                     setVerifiedOnly(e.target.checked);
                     setCurrentPage(1);
                   }}
-                  className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500"
+                  className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500"
                 />
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-teal-700" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-indigo-700" />
                   <span>Verified Employers Only</span>
                 </span>
               </label>
@@ -539,7 +539,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
           {/* Job List Cards */}
           {isLoading ? (
             <div className="py-20 text-center space-y-3 bg-white rounded-3xl border border-slate-200">
-              <div className="w-8 h-8 border-3 border-teal-700 border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-3 border-indigo-700 border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="text-xs font-semibold text-slate-600">Retrieving matched job listings from PostgreSQL...</p>
             </div>
           ) : liveJobs.length === 0 ? (
@@ -552,7 +552,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
               >
                 Reset All Filters
               </button>
@@ -562,7 +562,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
               {liveJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="p-5 bg-white border border-slate-200/90 rounded-3xl shadow-2xs hover:shadow-md hover:border-teal-400/60 transition-all flex flex-col justify-between gap-4 group"
+                  className="p-5 bg-white border border-slate-200/90 rounded-3xl shadow-2xs hover:shadow-md hover:border-indigo-400/60 transition-all flex flex-col justify-between gap-4 group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -575,14 +575,14 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                         <div>
                           <h3
                             onClick={() => onSelectJob(job)}
-                            className="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors cursor-pointer"
+                            className="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition-colors cursor-pointer"
                           >
                             {job.title}
                           </h3>
                           <div className="flex items-center gap-1.5 mt-0.5">
                             <span className="text-xs font-semibold text-slate-600">{job.company}</span>
                             {job.verified && (
-                              <ShieldCheck className="w-3.5 h-3.5 text-teal-600" title="Verified Employer" />
+                              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" title="Verified Employer" />
                             )}
                           </div>
                         </div>
@@ -594,7 +594,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                         onClick={() => onToggleSaveJob(job.id)}
                         className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                           job.isSaved
-                            ? "bg-teal-50 border-teal-300 text-teal-700"
+                            ? "bg-indigo-50 border-indigo-300 text-indigo-700"
                             : "border-slate-200 text-slate-400 hover:bg-slate-50 hover:text-slate-700"
                         }`}
                         title={job.isSaved ? "Saved Job" : "Bookmark Job"}
@@ -633,7 +633,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectJob(job)}
-                      className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1 cursor-pointer"
+                      className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1 cursor-pointer"
                     >
                       <span>View Details</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -678,7 +678,7 @@ export const FindJobsView: React.FC<FindJobsViewProps> = ({
                       onClick={() => setCurrentPage(pageNum)}
                       className={`w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isCurrent
-                          ? "bg-teal-700 text-white shadow-xs"
+                          ? "bg-indigo-700 text-white shadow-xs"
                           : "border border-slate-200 text-slate-700 hover:bg-slate-50"
                       }`}
                     >

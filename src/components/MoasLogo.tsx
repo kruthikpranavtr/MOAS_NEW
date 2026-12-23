@@ -13,9 +13,9 @@ export const MoasLogo: React.FC<MoasLogoProps> = ({
   showSubtitle = true,
   lightMode = false,
 }) => {
-  const navyColor = lightMode ? "#FFFFFF" : "#0F2E4D";
-  const tealColor = "#0D9488";
-  const lightTeal = "#14B8A6";
+  const navyColor = lightMode ? "#FFFFFF" : "#290f4d";
+  const tealColor = "#0d1194";
+  const lightTeal = "#1419b8";
 
   const sizeClasses = {
     sm: "h-8",
@@ -78,11 +78,11 @@ export const MoasLogo: React.FC<MoasLogoProps> = ({
           <g transform="translate(125, 43)">
             {/* Outer Teal Ring */}
             <circle cx="34" cy="0" r="33" fill={tealColor} />
-            <circle cx="34" cy="0" r="23" fill={lightMode ? "#0F172A" : "#FFFFFF"} />
+            <circle cx="34" cy="0" r="23" fill={lightMode ? "#1a0f2a" : "#FFFFFF"} />
 
             {/* Inner Teal Ring */}
             <circle cx="34" cy="0" r="16" fill={tealColor} />
-            <circle cx="34" cy="0" r="8" fill={lightMode ? "#0F172A" : "#FFFFFF"} />
+            <circle cx="34" cy="0" r="8" fill={lightMode ? "#1a0f2a" : "#FFFFFF"} />
 
             {/* Center Bullseye Dot */}
             <circle cx="34" cy="0" r="4.5" fill={tealColor} />
@@ -95,7 +95,7 @@ export const MoasLogo: React.FC<MoasLogoProps> = ({
                 y1="40"
                 x2="34"
                 y2="-44"
-                stroke={lightMode ? "#FFFFFF" : "#0F2E4D"}
+                stroke={lightMode ? "#FFFFFF" : "#290f4d"}
                 strokeWidth="4"
                 strokeLinecap="round"
               />

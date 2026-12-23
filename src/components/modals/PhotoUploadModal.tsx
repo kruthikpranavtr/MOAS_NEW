@@ -350,7 +350,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
               onClick={() => handleTabChange("library")}
               className={`py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === "library"
-                  ? "bg-white text-teal-800 shadow-sm"
+                  ? "bg-white text-indigo-800 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -362,7 +362,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
               onClick={() => handleTabChange("camera")}
               className={`py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === "camera"
-                  ? "bg-white text-teal-800 shadow-sm"
+                  ? "bg-white text-indigo-800 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -393,8 +393,8 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer ${
                   isDragging
-                    ? "border-teal-500 bg-teal-50/50"
-                    : "border-slate-200 hover:border-teal-400 bg-slate-50/70"
+                    ? "border-indigo-500 bg-indigo-50/50"
+                    : "border-slate-200 hover:border-indigo-400 bg-slate-50/70"
                 }`}
               >
                 <input
@@ -404,7 +404,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                   onChange={handleFileChange}
                   className="hidden"
                 />
-                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mx-auto mb-3 text-teal-700">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mx-auto mb-3 text-indigo-700">
                   <ImageIcon className="w-6 h-6" />
                 </div>
                 <p className="text-xs font-bold text-slate-800">
@@ -415,7 +415,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                 </p>
                 <button
                   type="button"
-                  className="mt-3 px-4 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs transition-colors pointer-events-none"
+                  className="mt-3 px-4 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs transition-colors pointer-events-none"
                 >
                   Choose From Device
                 </button>
@@ -425,7 +425,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-2.5">
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                     <span>Or Select from Curated Presets</span>
                   </label>
                 </div>
@@ -441,8 +441,8 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                       }}
                       className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer group ${
                         selectedPhoto === url && !selectedFile
-                          ? "border-teal-600 ring-2 ring-teal-500/30 scale-105"
-                          : "border-slate-200 hover:border-teal-300"
+                          ? "border-indigo-600 ring-2 ring-indigo-500/30 scale-105"
+                          : "border-slate-200 hover:border-indigo-300"
                       }`}
                     >
                       <img
@@ -452,7 +452,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                       {selectedPhoto === url && !selectedFile && (
-                        <div className="absolute inset-0 bg-teal-800/40 flex items-center justify-center text-white">
+                        <div className="absolute inset-0 bg-indigo-800/40 flex items-center justify-center text-white">
                           <Check className="w-4 h-4" />
                         </div>
                       )}
@@ -465,24 +465,24 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
             /* TAB 2: Live Camera */
             <div className="space-y-4">
               {cameraError ? (
-                <div className="p-5 bg-amber-50 border border-amber-200 rounded-2xl text-center space-y-3">
-                  <AlertCircle className="w-8 h-8 text-amber-600 mx-auto" />
+                <div className="p-5 bg-cyan-50 border border-cyan-200 rounded-2xl text-center space-y-3">
+                  <AlertCircle className="w-8 h-8 text-cyan-600 mx-auto" />
                   <div>
-                    <h4 className="text-xs font-bold text-amber-900">Camera Unavailable</h4>
-                    <p className="text-xs text-amber-700 mt-1 leading-relaxed">{cameraError}</p>
+                    <h4 className="text-xs font-bold text-cyan-900">Camera Unavailable</h4>
+                    <p className="text-xs text-cyan-700 mt-1 leading-relaxed">{cameraError}</p>
                   </div>
                   <div className="pt-2 flex items-center justify-center gap-2">
                     <button
                       type="button"
                       onClick={startCamera}
-                      className="px-3.5 py-1.5 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
                     >
                       Try Again
                     </button>
                     <button
                       type="button"
                       onClick={() => handleTabChange("library")}
-                      className="px-3.5 py-1.5 bg-white border border-amber-300 text-amber-800 rounded-xl text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer"
+                      className="px-3.5 py-1.5 bg-white border border-cyan-300 text-cyan-800 rounded-xl text-xs font-bold hover:bg-cyan-100 transition-colors cursor-pointer"
                     >
                       Use Library Instead
                     </button>
@@ -491,13 +491,13 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
               ) : capturedPhoto ? (
                 /* Captured Frame Preview */
                 <div className="text-center space-y-4">
-                  <div className="relative w-56 h-56 mx-auto rounded-3xl overflow-hidden border-4 border-teal-600 shadow-lg">
+                  <div className="relative w-56 h-56 mx-auto rounded-3xl overflow-hidden border-4 border-indigo-600 shadow-lg">
                     <img
                       src={capturedPhoto}
                       alt="Captured snapshot"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-teal-600 text-white text-[10px] font-bold rounded-full shadow-xs">
+                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-bold rounded-full shadow-xs">
                       Photo Captured
                     </div>
                   </div>
@@ -527,7 +527,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
 
                     {/* Circular Avatar Framing Guide */}
                     <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                      <div className="w-48 h-48 rounded-full border-2 border-dashed border-teal-400/70 shadow-[0_0_0_9999px_rgba(15,23,42,0.45)]" />
+                      <div className="w-48 h-48 rounded-full border-2 border-dashed border-indigo-400/70 shadow-[0_0_0_9999px_rgba(26,15,42,0.45)]" />
                     </div>
 
                     {/* Countdown Overlay */}
@@ -551,7 +551,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                     <button
                       type="button"
                       onClick={takeSnapshot}
-                      className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
                     >
                       <Camera className="w-4 h-4" />
                       <span>Snap Photo</span>
@@ -581,7 +581,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
                   referrerPolicy="no-referrer"
                   className="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-xs"
                 />
-                <span className="absolute -bottom-1 -right-1 p-0.5 bg-teal-600 text-white rounded-full">
+                <span className="absolute -bottom-1 -right-1 p-0.5 bg-indigo-600 text-white rounded-full">
                   <Check className="w-3 h-3" />
                 </span>
               </div>
@@ -624,7 +624,7 @@ export const PhotoUploadModal: React.FC<PhotoUploadModalProps> = ({
             type="button"
             onClick={handleApply}
             disabled={isUploading}
-            className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-75"
+            className="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-75"
           >
             {isUploading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />

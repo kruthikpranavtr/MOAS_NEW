@@ -124,18 +124,18 @@ export const LoginView: React.FC<LoginViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#faf8fc] flex flex-col justify-between">
       {/* Top Bar with Brand */}
       <header className="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <MoasLogo size="sm" showSubtitle={false} />
-          <span className="text-xs font-bold text-teal-800 tracking-wider hidden sm:inline uppercase">
+          <span className="text-xs font-bold text-indigo-800 tracking-wider hidden sm:inline uppercase">
             ML Opportunities & Algorithmic Services
           </span>
         </div>
         <button
           onClick={() => onNavigateRegister(identifier)}
-          className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-800 px-4 py-2 rounded-xl hover:bg-teal-50 border border-teal-200/80 transition-all cursor-pointer flex items-center gap-1.5"
+          className="text-xs sm:text-sm font-semibold text-indigo-700 hover:text-indigo-800 px-4 py-2 rounded-xl hover:bg-indigo-50 border border-indigo-200/80 transition-all cursor-pointer flex items-center gap-1.5"
         >
           <UserPlus className="w-3.5 h-3.5" />
           <span>Create Account</span>
@@ -146,22 +146,22 @@ export const LoginView: React.FC<LoginViewProps> = ({
       <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-1 flex items-center justify-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
           {/* Left Decorative Banner */}
-          <div className="lg:col-span-6 bg-gradient-to-br from-[#0F2E4D] via-[#133C64] to-[#0D9488] p-8 sm:p-12 text-white flex flex-col justify-center relative overflow-hidden">
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#290f4d] via-[#351364] to-[#0d1194] p-8 sm:p-12 text-white flex flex-col justify-center relative overflow-hidden">
             {/* Background geometric accents */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-teal-400/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-72 h-72 bg-navy-900/30 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10">
               <MoasLogo size="md" lightMode={true} showSubtitle={true} className="items-start" />
 
               <div className="mt-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/30 text-teal-200 text-xs font-semibold uppercase tracking-wider mb-4">
-                  <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-300/30 text-indigo-200 text-xs font-semibold uppercase tracking-wider mb-4">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
                   Intelligent Algorithmic Matching
                 </span>
                 <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
                   Find Opportunities. <br />
-                  <span className="text-teal-300">Build Your Future.</span>
+                  <span className="text-indigo-300">Build Your Future.</span>
                 </h1>
                 <p className="mt-4 text-sm text-slate-200 leading-relaxed max-w-md">
                   Sign in with your verified MOAS User ID or username to access algorithmic job matching, active applications, and direct recruiter messages.
@@ -174,8 +174,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center">
             <div className="max-w-md w-full mx-auto">
               <div className="text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold mb-3">
-                  <UserCheck className="w-3.5 h-3.5 text-teal-600" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold mb-3">
+                  <UserCheck className="w-3.5 h-3.5 text-indigo-600" />
                   <span>Secure Account Portal</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
@@ -194,7 +194,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       ? "bg-emerald-50 border-emerald-200 text-emerald-900"
                       : routingStatus.type === "wrongPassword"
                       ? "bg-rose-50 border-rose-200 text-rose-900"
-                      : "bg-amber-50 border-amber-200 text-amber-900"
+                      : "bg-cyan-50 border-cyan-200 text-cyan-900"
                   }`}
                 >
                   {routingStatus.type === "success" ? (
@@ -202,7 +202,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   ) : routingStatus.type === "wrongPassword" ? (
                     <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
                   )}
                   <div className="flex-1">
                     <span>{routingStatus.message}</span>
@@ -211,7 +211,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigateRegister(identifier)}
-                          className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
+                          className="px-3 py-1 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
                         >
                           <span>Create Account with "{identifier}"</span>
                           <ArrowRight className="w-3 h-3" />
@@ -240,7 +240,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       }}
                       required
                       placeholder="Enter your User ID, username, or email"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white text-slate-800 transition-all placeholder-slate-400 font-medium"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-slate-800 transition-all placeholder-slate-400 font-medium"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1 pl-1">
@@ -257,7 +257,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsForgotPasswordOpen(true)}
-                      className="text-xs font-semibold text-teal-700 hover:text-teal-800 cursor-pointer"
+                      className="text-xs font-semibold text-indigo-700 hover:text-indigo-800 cursor-pointer"
                     >
                       Forgot Password?
                     </button>
@@ -280,7 +280,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       className={`w-full pl-10 pr-11 py-3 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:bg-white text-slate-800 transition-all placeholder-slate-400 ${
                         routingStatus?.type === "wrongPassword"
                           ? "border-rose-400 focus:ring-rose-500 bg-rose-50/40"
-                          : "border-slate-200 focus:ring-teal-500"
+                          : "border-slate-200 focus:ring-indigo-500"
                       }`}
                     />
                     <button
@@ -311,7 +311,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+                      className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                     />
                     <span className="text-xs text-slate-600 font-medium">
                       Remember Me
@@ -323,7 +323,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 px-4 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                  className="w-full py-3 px-4 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                 >
                   {isLoading ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -343,7 +343,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateRegister(identifier)}
-                    className="font-bold text-teal-700 hover:text-teal-800 underline cursor-pointer"
+                    className="font-bold text-indigo-700 hover:text-indigo-800 underline cursor-pointer"
                   >
                     Create account with username & strong password
                   </button>

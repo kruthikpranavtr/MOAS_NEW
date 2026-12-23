@@ -75,17 +75,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       label: "Applied",
       count: appliedCount,
       pct: totalApplications > 0 ? Math.round((appliedCount / totalApplications) * 100) : 0,
-      color: "bg-blue-500",
-      textColor: "text-blue-600",
-      barBg: "bg-blue-500",
+      color: "bg-purple-500",
+      textColor: "text-purple-600",
+      barBg: "bg-purple-500",
     },
     {
       label: "Under Review",
       count: underReviewCount,
       pct: totalApplications > 0 ? Math.round((underReviewCount / totalApplications) * 100) : 0,
-      color: "bg-amber-500",
-      textColor: "text-amber-600",
-      barBg: "bg-amber-500",
+      color: "bg-cyan-500",
+      textColor: "text-cyan-600",
+      barBg: "bg-cyan-500",
     },
     {
       label: "Shortlisted",
@@ -99,9 +99,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       label: "Interview Scheduled",
       count: interviewCount,
       pct: totalApplications > 0 ? Math.round((interviewCount / totalApplications) * 100) : 0,
-      color: "bg-teal-500",
-      textColor: "text-teal-600",
-      barBg: "bg-teal-500",
+      color: "bg-indigo-500",
+      textColor: "text-indigo-600",
+      barBg: "bg-indigo-500",
     },
     {
       label: "Rejected",
@@ -185,16 +185,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Welcome Banner */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-teal-800 via-teal-900 to-[#0F2E4D] rounded-3xl text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-6 sm:p-8 bg-gradient-to-r from-indigo-800 via-indigo-900 to-[#290f4d] rounded-3xl text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-400/20 text-teal-200 rounded-full text-xs font-semibold mb-2 border border-teal-300/30">
-            <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-400/20 text-indigo-200 rounded-full text-xs font-semibold mb-2 border border-indigo-300/30">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
             <span>MOAS Candidate Dashboard</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome back, {user.name.split(" ")[0]}! 👋
           </h1>
-          <p className="text-xs sm:text-sm text-teal-100 mt-1 max-w-xl">
+          <p className="text-xs sm:text-sm text-indigo-100 mt-1 max-w-xl">
             {totalApplications === 0
               ? "Welcome to your MOAS portal. Browse verified tech roles, submit applications with 1-click, and track your interview pipeline in real-time."
               : `Here's your live career pipeline today: ${totalApplications} application${
@@ -208,14 +208,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
           <button
             onClick={() => onNavigate("find-jobs")}
-            className="px-4 py-2.5 bg-teal-700/80 hover:bg-teal-700 border border-teal-500/40 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-sm flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 bg-indigo-700/80 hover:bg-indigo-700 border border-indigo-500/40 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-sm flex items-center gap-2 cursor-pointer"
           >
             <Briefcase className="w-4 h-4" />
             <span>Browse Jobs</span>
           </button>
           <button
             onClick={() => onNavigate("post-job")}
-            className="px-5 py-2.5 bg-teal-400 hover:bg-teal-300 active:bg-teal-500 text-teal-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer"
+            className="px-5 py-2.5 bg-indigo-400 hover:bg-indigo-300 active:bg-indigo-500 text-indigo-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Post a Job</span>
@@ -228,13 +228,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Applications */}
         <div
           onClick={() => onNavigate("my-applications")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-teal-500/40 transition-all cursor-pointer group"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-indigo-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Applications
             </span>
-            <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center group-hover:scale-105 transition-transform">
               <FileText className="w-4.5 h-4.5" />
             </div>
           </div>
@@ -257,13 +257,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Saved Jobs */}
         <div
           onClick={() => onNavigate("saved-jobs")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-blue-500/40 transition-all cursor-pointer group"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-purple-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Saved Jobs
             </span>
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center group-hover:scale-105 transition-transform">
               <Bookmark className="w-4.5 h-4.5" />
             </div>
           </div>
@@ -272,7 +272,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {savedJobsCount}
             </span>
             {savedJobsCount > 0 ? (
-              <span className="text-xs font-semibold text-blue-600 flex items-center">
+              <span className="text-xs font-semibold text-purple-600 flex items-center">
                 <ArrowUpRight className="w-3.5 h-3.5" />
                 {savedJobsCount} Saved
               </span>
@@ -324,13 +324,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Job Alerts */}
         <div
           onClick={() => onNavigate("job-alerts")}
-          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-amber-500/40 transition-all cursor-pointer group"
+          className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-cyan-500/40 transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Job Alerts
             </span>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center group-hover:scale-105 transition-transform">
               <Bell className="w-4.5 h-4.5" />
             </div>
           </div>
@@ -350,7 +350,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {onQuickApplySample && (
         <div className="p-4 bg-slate-900 text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md border border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
               <Play className="w-4 h-4" />
             </div>
             <div>
@@ -366,13 +366,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => onQuickApplySample(1)}
-              className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
+              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
             >
               Test 1 Job (Shows 1)
             </button>
             <button
               onClick={() => onQuickApplySample(20)}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
+              className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
             >
               Test 20 Jobs (Shows 20)
             </button>
@@ -397,7 +397,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <h3 className="text-base font-bold text-slate-900">Application Overview</h3>
               <p className="text-xs text-slate-500">Distribution by pipeline phase</p>
             </div>
-            <span className="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200/60 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200/60 px-3 py-1 rounded-full">
               {totalApplications} Total
             </span>
           </div>
@@ -441,7 +441,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
             <button
               onClick={() => onNavigate("my-applications")}
-              className="text-xs font-bold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 cursor-pointer"
             >
               <span>View Full Tracker</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -471,14 +471,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   className={`flex items-center justify-between p-3 rounded-2xl transition-all ${
                     item.completed
                       ? "bg-slate-50/80 border border-slate-100"
-                      : "bg-teal-50/70 border border-teal-200/60"
+                      : "bg-indigo-50/70 border border-indigo-200/60"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     {item.completed ? (
                       <CheckCircle2 className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
                     ) : (
-                      <Clock className="w-4.5 h-4.5 text-teal-700 shrink-0" />
+                      <Clock className="w-4.5 h-4.5 text-indigo-700 shrink-0" />
                     )}
                     <div>
                       <span className="text-xs font-bold text-slate-800 block">
@@ -499,7 +499,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   ) : (
                     <button
                       onClick={item.onClick}
-                      className="text-xs font-bold text-teal-800 hover:text-teal-900 underline cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-teal-200 shadow-2xs"
+                      className="text-xs font-bold text-indigo-800 hover:text-indigo-900 underline cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-indigo-200 shadow-2xs"
                     >
                       {item.actionText}
                     </button>
@@ -517,7 +517,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
             <button
               onClick={() => onNavigate("resume-cv")}
-              className="text-xs font-bold text-teal-700 hover:text-teal-800 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-indigo-700 hover:text-indigo-800 flex items-center gap-1 cursor-pointer"
             >
               <span>Optimize Resume</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -542,7 +542,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {totalApplications > 0 && (
               <button
                 onClick={() => onNavigate("my-applications")}
-                className="text-xs font-bold text-teal-700 hover:text-teal-800 cursor-pointer"
+                className="text-xs font-bold text-indigo-700 hover:text-indigo-800 cursor-pointer"
               >
                 View All ({totalApplications})
               </button>
@@ -559,7 +559,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </p>
                 <button
                   onClick={() => onNavigate("find-jobs")}
-                  className="mt-3 px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                  className="mt-3 px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-xs"
                 >
                   Browse Available Jobs
                 </button>
@@ -592,12 +592,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         app.status === "Shortlisted"
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                           : app.status === "Under Review"
-                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          ? "bg-cyan-50 text-cyan-700 border border-cyan-200"
                           : app.status === "Interview Scheduled"
-                          ? "bg-teal-50 text-teal-700 border border-teal-200"
+                          ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
                           : app.status === "Rejected"
                           ? "bg-rose-50 text-rose-700 border border-rose-200"
-                          : "bg-blue-50 text-blue-700 border border-blue-200"
+                          : "bg-purple-50 text-purple-700 border border-purple-200"
                       }`}
                     >
                       {app.status}
@@ -613,7 +613,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             e.target.value as Application["status"]
                           )
                         }
-                        className="text-[10px] py-0.5 px-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 focus:outline-none focus:ring-1 focus:ring-teal-500 cursor-pointer"
+                        className="text-[10px] py-0.5 px-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                         title="Update application status to test pipeline analytics"
                       >
                         <option value="Applied">Move to Applied</option>
@@ -639,7 +639,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <button
               onClick={() => onNavigate("find-jobs")}
-              className="text-xs font-bold text-teal-700 hover:text-teal-800 cursor-pointer"
+              className="text-xs font-bold text-indigo-700 hover:text-indigo-800 cursor-pointer"
             >
               Explore All ({jobs.length})
             </button>
@@ -653,7 +653,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <p className="text-[11px] text-slate-400 mt-1">Employers can post verified jobs anytime.</p>
                 <button
                   onClick={() => onNavigate("post-job")}
-                  className="mt-3 px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-3 px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Post a Job
                 </button>
@@ -662,7 +662,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               jobs.slice(0, 4).map((job) => (
                 <div
                   key={job.id}
-                  className="p-3.5 bg-slate-50 hover:bg-teal-50/40 border border-slate-200/80 rounded-2xl transition-all flex items-center justify-between gap-3"
+                  className="p-3.5 bg-slate-50 hover:bg-indigo-50/40 border border-slate-200/80 rounded-2xl transition-all flex items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <img
@@ -682,13 +682,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => onToggleSaveJob(job.id)}
-                      className="p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-teal-600 bg-white cursor-pointer"
+                      className="p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-indigo-600 bg-white cursor-pointer"
                     >
                       <Bookmark className="w-3.5 h-3.5" fill={job.isSaved ? "currentColor" : "none"} />
                     </button>
                     <button
                       onClick={() => onSelectJob(job)}
-                      className="px-2.5 py-1 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-bold cursor-pointer"
+                      className="px-2.5 py-1 bg-indigo-700 hover:bg-indigo-800 text-white rounded-lg text-xs font-bold cursor-pointer"
                     >
                       Apply
                     </button>
@@ -739,7 +739,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
                   <GraduationCap className="w-4.5 h-4.5" />
                 </div>
                 <div>
@@ -766,7 +766,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   placeholder="e.g. B.Tech in Computer Science & Engineering"
                   value={eduDegree}
                   onChange={(e) => setEduDegree(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
@@ -780,7 +780,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   placeholder="e.g. National Institute of Technology"
                   value={eduInstitution}
                   onChange={(e) => setEduInstitution(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
@@ -793,7 +793,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   placeholder="e.g. 2024"
                   value={eduYear}
                   onChange={(e) => setEduYear(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
@@ -807,7 +807,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
                 >
                   Save & Complete Profile
                 </button>

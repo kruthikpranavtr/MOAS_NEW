@@ -71,7 +71,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
 
         <button
           onClick={() => onNavigate("find-jobs")}
-          className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+          className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
         >
           <span>Find More Roles</span>
           <ChevronRight className="w-4 h-4" />
@@ -82,7 +82,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
       {onQuickApplySample && (
         <div className="p-3.5 bg-slate-900 text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm border border-slate-800">
           <div className="flex items-center gap-2">
-            <Play className="w-4 h-4 text-teal-400 shrink-0" />
+            <Play className="w-4 h-4 text-indigo-400 shrink-0" />
             <span className="text-xs font-semibold text-slate-300">
               Live Application Testing:
             </span>
@@ -90,13 +90,13 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => onQuickApplySample(1)}
-              className="px-3 py-1 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+              className="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
             >
               Test 1 Job
             </button>
             <button
               onClick={() => onQuickApplySample(20)}
-              className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+              className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
             >
               Test 20 Jobs
             </button>
@@ -121,14 +121,14 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
               onClick={() => setActiveTab(tab.label)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer ${
                 isActive
-                  ? "bg-teal-700 text-white shadow-xs"
+                  ? "bg-indigo-700 text-white shadow-xs"
                   : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80"
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                  isActive ? "bg-teal-900 text-teal-100" : "bg-slate-100 text-slate-500"
+                  isActive ? "bg-indigo-900 text-indigo-100" : "bg-slate-100 text-slate-500"
                 }`}
               >
                 {tab.count}
@@ -166,7 +166,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
             {filteredApplications.map((app) => (
               <div
                 key={app.id}
-                className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-teal-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs hover:shadow-md hover:border-indigo-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-start gap-3.5">
                   <img
@@ -194,12 +194,12 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
                         app.status === "Shortlisted"
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                           : app.status === "Under Review"
-                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          ? "bg-cyan-50 text-cyan-700 border border-cyan-200"
                           : app.status === "Interview Scheduled"
-                          ? "bg-teal-50 text-teal-700 border border-teal-200"
+                          ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
                           : app.status === "Rejected"
                           ? "bg-rose-50 text-rose-700 border border-rose-200"
-                          : "bg-blue-50 text-blue-700 border border-blue-200"
+                          : "bg-purple-50 text-purple-700 border border-purple-200"
                       }`}
                     >
                       {app.status}
@@ -223,7 +223,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
                         onChange={(e) =>
                           onUpdateStatus(app.id, e.target.value as Application["status"])
                         }
-                        className="text-[11px] py-1 px-2 border border-slate-200 bg-slate-50 rounded-xl text-slate-700 focus:outline-none focus:ring-1 focus:ring-teal-500 cursor-pointer"
+                        className="text-[11px] py-1 px-2 border border-slate-200 bg-slate-50 rounded-xl text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                         title="Simulate recruitment phase advance"
                       >
                         <option value="Applied">Applied</option>
@@ -236,7 +236,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
 
                     <button
                       onClick={() => onSelectApplication(app)}
-                      className="px-3 py-1 bg-slate-100 hover:bg-teal-50 text-teal-800 border border-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                      className="px-3 py-1 bg-slate-100 hover:bg-indigo-50 text-indigo-800 border border-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                     >
                       View
                     </button>
@@ -252,7 +252,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
                 <p className="text-xs text-slate-500 mt-1">Explore verified job postings and submit your application.</p>
                 <button
                   onClick={() => onNavigate("find-jobs")}
-                  className="mt-4 px-4 py-2 bg-teal-700 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  className="mt-4 px-4 py-2 bg-indigo-700 text-white rounded-xl text-xs font-bold cursor-pointer"
                 >
                   Browse Jobs
                 </button>
@@ -265,7 +265,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
         <div className="lg:col-span-4 space-y-6">
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-              <Lightbulb className="w-4 h-4 text-amber-500" />
+              <Lightbulb className="w-4 h-4 text-cyan-500" />
               Application Pipeline Insights
             </h3>
 

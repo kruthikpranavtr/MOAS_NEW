@@ -398,8 +398,8 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
         );
       case "under_review":
         return (
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/40">
-            <Clock className="w-4 h-4 text-blue-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-400/40">
+            <Clock className="w-4 h-4 text-purple-400" />
             <span>Under Review</span>
           </div>
         );
@@ -419,8 +419,8 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
         );
       default:
         return (
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
-            <Clock className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+            <Clock className="w-4 h-4 text-cyan-400" />
             <span>Verification Pending</span>
           </div>
         );
@@ -430,13 +430,13 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
   return (
     <div className="space-y-6 pb-20">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="relative group shrink-0">
-              <div className="w-20 h-20 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 overflow-hidden shadow-inner">
+              <div className="w-20 h-20 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 overflow-hidden shadow-inner">
                 {logoUrl ? (
                   <img src={logoUrl} alt={companyName} className="w-full h-full object-cover" />
                 ) : (
@@ -464,25 +464,25 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 {getVerificationBadge()}
               </div>
               <p className="text-sm text-slate-300">
-                {designation} • <span className="font-semibold text-white">{empName}</span> • Recruiter ID: <span className="font-mono text-teal-300">@{user.username || "recruiter"}</span>
+                {designation} • <span className="font-semibold text-white">{empName}</span> • Recruiter ID: <span className="font-mono text-indigo-300">@{user.username || "recruiter"}</span>
               </p>
               <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-slate-400">
                 <span className="flex items-center gap-1">
-                  <Mail className="w-3.5 h-3.5 text-teal-400" />
+                  <Mail className="w-3.5 h-3.5 text-indigo-400" />
                   {businessEmail}
                 </span>
                 {phone && (
                   <>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-teal-400" />
+                      <Phone className="w-3.5 h-3.5 text-indigo-400" />
                       {phone}
                     </span>
                   </>
                 )}
                 <span>•</span>
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-teal-400" />
+                  <MapPin className="w-3.5 h-3.5 text-indigo-400" />
                   {headquarters}
                 </span>
               </div>
@@ -508,7 +508,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
             onClick={() => setActiveTab("company")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "company"
-                ? "bg-teal-500 text-slate-950 shadow-md font-extrabold"
+                ? "bg-indigo-500 text-slate-950 shadow-md font-extrabold"
                 : "text-slate-300 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -519,7 +519,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
             onClick={() => setActiveTab("profile")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "profile"
-                ? "bg-teal-500 text-slate-950 shadow-md font-extrabold"
+                ? "bg-indigo-500 text-slate-950 shadow-md font-extrabold"
                 : "text-slate-300 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -530,7 +530,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
             onClick={() => setActiveTab("team")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "team"
-                ? "bg-teal-500 text-slate-950 shadow-md font-extrabold"
+                ? "bg-indigo-500 text-slate-950 shadow-md font-extrabold"
                 : "text-slate-300 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -568,7 +568,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{isSaving ? "Saving..." : "Save Company Profile"}</span>
@@ -595,7 +595,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
 
               <div className="flex items-center gap-2">
                 <label className="px-3.5 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-2xs transition-colors">
-                  <Camera className="w-4 h-4 text-teal-600" />
+                  <Camera className="w-4 h-4 text-indigo-600" />
                   <span>Upload Logo</span>
                   <input
                     type="file"
@@ -618,14 +618,14 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
             </div>
 
             {/* Verification Status Banner */}
-            <div className="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <ShieldCheck className="w-5 h-5 text-teal-700 shrink-0" />
+                <ShieldCheck className="w-5 h-5 text-indigo-700 shrink-0" />
                 <div>
-                  <span className="text-xs font-bold text-teal-950 block">
+                  <span className="text-xs font-bold text-indigo-950 block">
                     Verification Status: {verificationStatus.toUpperCase()}
                   </span>
-                  <span className="text-[11px] text-teal-800">
+                  <span className="text-[11px] text-indigo-800">
                     {verificationNotes ||
                       "Verification is audited by platform compliance administrators before granting verified corporate badges."}
                   </span>
@@ -646,7 +646,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   onChange={(e) => setCompanyName(e.target.value)}
                   required
                   placeholder="e.g. DeepMind Robotics India"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -657,7 +657,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
                   placeholder="e.g. Robotics, Artificial Intelligence, Fintech"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -666,7 +666,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 <select
                   value={size}
                   onChange={(e) => setSize(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 >
                   <option value="1-10">1 – 10 employees (Early Stage)</option>
                   <option value="11-50">11 – 50 employees (Growth Startup)</option>
@@ -684,7 +684,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                   placeholder="https://company.ai"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -695,7 +695,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={headquarters}
                   onChange={(e) => setHeadquarters(e.target.value)}
                   placeholder="e.g. Bengaluru, Karnataka"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -706,7 +706,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                   placeholder="careers@company.ai"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -719,7 +719,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe your core product offerings, algorithmic problem spaces, and engineering mission..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden resize-none"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden resize-none"
               />
             </div>
 
@@ -731,7 +731,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 value={culture}
                 onChange={(e) => setCulture(e.target.value)}
                 placeholder="High autonomy, technical rigor, peer code reviews, continuous deployment..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden resize-none"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden resize-none"
               />
             </div>
 
@@ -767,7 +767,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 <button
                   type="button"
                   onClick={handleAddBenefit}
-                  className="px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold cursor-pointer"
                 >
                   Add
                 </button>
@@ -791,7 +791,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{isSaving ? "Saving..." : "Save Employer Profile"}</span>
@@ -806,7 +806,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={empName}
                   onChange={(e) => setEmpName(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -818,7 +818,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   onChange={(e) => setDesignation(e.target.value)}
                   required
                   placeholder="e.g. Chief Technology Officer, VP of Engineering"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -829,7 +829,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={businessEmail}
                   onChange={(e) => setBusinessEmail(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -840,7 +840,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -851,7 +851,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Bengaluru, India"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-teal-500 focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -873,7 +873,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   type="checkbox"
                   checked={emailAlerts}
                   onChange={(e) => setEmailAlerts(e.target.checked)}
-                  className="w-4 h-4 accent-teal-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                 />
               </div>
 
@@ -888,7 +888,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                   type="checkbox"
                   checked={dailyDigest}
                   onChange={(e) => setDailyDigest(e.target.checked)}
-                  className="w-4 h-4 accent-teal-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
                 />
               </div>
             </div>
@@ -903,7 +903,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
           <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs space-y-4">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-teal-700" />
+                <UserPlus className="w-5 h-5 text-indigo-700" />
                 <span>Invite Hiring Team Member or Recruiter</span>
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -925,7 +925,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 onChange={(e) => setInviteEmail(e.target.value)}
                 required
                 placeholder="recruiter@company.ai"
-                className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-teal-500"
+                className="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-indigo-500"
               />
               <select
                 value={inviteRole}
@@ -939,7 +939,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
               <button
                 type="submit"
                 disabled={isInviting || !companyId}
-                className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>{isInviting ? "Sending..." : "Send Invitation"}</span>
@@ -962,7 +962,7 @@ export const EmployerCompanyProfileView: React.FC<EmployerCompanyProfileViewProp
                 {members.map((m) => (
                   <div key={m.id} className="py-3 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-800 font-bold flex items-center justify-center text-xs">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-800 font-bold flex items-center justify-center text-xs">
                         {m.userName ? m.userName.charAt(0).toUpperCase() : "U"}
                       </div>
                       <div>

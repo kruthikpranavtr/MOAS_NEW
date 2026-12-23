@@ -490,8 +490,8 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
         );
       case "under_review":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">
-            <Clock className="w-4 h-4 text-blue-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+            <Clock className="w-4 h-4 text-purple-400" />
             <span>Verification Under Review</span>
           </span>
         );
@@ -505,14 +505,14 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
       case "suspended":
         return (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-500/20 text-slate-300 border border-slate-400/30">
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
+            <AlertTriangle className="w-4 h-4 text-cyan-400" />
             <span>Company Suspended</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-            <Clock className="w-4 h-4 text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+            <Clock className="w-4 h-4 text-cyan-400" />
             <span>Verification Pending</span>
           </span>
         );
@@ -535,12 +535,12 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
       )}
 
       {/* Employer Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 shadow-inner">
+            <div className="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0 shadow-inner">
               <Building2 className="w-8 h-8" />
             </div>
             <div>
@@ -553,18 +553,18 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
               </div>
               <p className="text-sm text-slate-300">
                 Talent Operations: <span className="font-semibold text-white">{contactPerson}</span> • Recruiter ID:{" "}
-                <span className="font-mono text-teal-300">@{user.username || "recruiter"}</span>
+                <span className="font-mono text-indigo-300">@{user.username || "recruiter"}</span>
               </p>
               <div className="flex items-center gap-3 mt-3 text-xs text-slate-400">
                 <span className="flex items-center gap-1">
-                  <Mail className="w-3.5 h-3.5 text-teal-400" />
+                  <Mail className="w-3.5 h-3.5 text-indigo-400" />
                   {user.companyEmail || user.email}
                 </span>
                 {user.phone && (
                   <>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5 text-teal-400" />
+                      <Phone className="w-3.5 h-3.5 text-indigo-400" />
                       {user.phone}
                     </span>
                   </>
@@ -576,7 +576,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => onNavigate("post-job")}
-              className="px-5 py-3 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Post a New Job</span>
@@ -585,7 +585,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
               onClick={() => setActiveTab("company")}
               className="px-4 py-3 bg-white/10 hover:bg-white/15 text-white rounded-xl font-bold text-sm transition-all flex items-center gap-2 border border-white/20 cursor-pointer"
             >
-              <Building2 className="w-4 h-4 text-teal-300" />
+              <Building2 className="w-4 h-4 text-indigo-300" />
               <span>Manage Company & Team</span>
             </button>
           </div>
@@ -618,31 +618,31 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
 
         {/* Metric 2 */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-shadow">
-          <div className="text-[11px] font-bold text-teal-600 uppercase tracking-wider mb-1">
+          <div className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider mb-1">
             Applications
           </div>
-          <div className="text-2xl font-extrabold text-teal-900">{metrics.totalApplications}</div>
-          <div className="text-[10px] text-teal-700 mt-1">
+          <div className="text-2xl font-extrabold text-indigo-900">{metrics.totalApplications}</div>
+          <div className="text-[10px] text-indigo-700 mt-1">
             {metrics.newApplications} new awaiting review
           </div>
         </div>
 
         {/* Metric 3 */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-shadow">
-          <div className="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1">
+          <div className="text-[11px] font-bold text-purple-600 uppercase tracking-wider mb-1">
             Under Review
           </div>
-          <div className="text-2xl font-extrabold text-blue-900">{metrics.underReviewApplications}</div>
-          <div className="text-[10px] text-blue-700 mt-1">In active screening</div>
+          <div className="text-2xl font-extrabold text-purple-900">{metrics.underReviewApplications}</div>
+          <div className="text-[10px] text-purple-700 mt-1">In active screening</div>
         </div>
 
         {/* Metric 4 */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs hover:shadow-xs transition-shadow">
-          <div className="text-[11px] font-bold text-amber-600 uppercase tracking-wider mb-1">
+          <div className="text-[11px] font-bold text-cyan-600 uppercase tracking-wider mb-1">
             Shortlisted
           </div>
-          <div className="text-2xl font-extrabold text-amber-900">{metrics.shortlistedCandidates}</div>
-          <div className="text-[10px] text-amber-700 mt-1">High algorithmic fit</div>
+          <div className="text-2xl font-extrabold text-cyan-900">{metrics.shortlistedCandidates}</div>
+          <div className="text-[10px] text-cyan-700 mt-1">High algorithmic fit</div>
         </div>
 
         {/* Metric 5 */}
@@ -674,7 +674,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           onClick={() => setActiveTab("pipeline")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === "pipeline"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -686,7 +686,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           onClick={() => setActiveTab("jobs")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === "jobs"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -698,7 +698,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           onClick={() => setActiveTab("analytics")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === "analytics"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -710,7 +710,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           onClick={() => setActiveTab("company")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
             activeTab === "company"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -733,7 +733,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                 value={applicantSearch}
                 onChange={(e) => setApplicantSearch(e.target.value)}
                 placeholder="Search applicants by name, role, or email..."
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-teal-500"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-indigo-500"
               />
             </div>
 
@@ -754,7 +754,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                   onClick={() => setApplicantFilter(pill.value)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     applicantFilter === pill.value
-                      ? "bg-teal-700 text-white shadow-2xs"
+                      ? "bg-indigo-700 text-white shadow-2xs"
                       : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                   }`}
                 >
@@ -767,7 +767,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           {/* Applicants List */}
           {filteredApplicants.length === 0 ? (
             <div className="bg-white rounded-3xl border border-slate-200/90 p-12 text-center shadow-xs space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 mx-auto">
                 <Users className="w-8 h-8" />
               </div>
               <div>
@@ -792,7 +792,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                 return (
                   <div
                     key={applicant.id}
-                    className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs hover:border-teal-300 hover:shadow-xs transition-all space-y-4"
+                    className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs hover:border-indigo-300 hover:shadow-xs transition-all space-y-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -813,7 +813,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-700 border border-teal-200">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
                           <Sparkles className="w-3.5 h-3.5" />
                           {applicant.matchScore || 92}% Fit
                         </span>
@@ -822,12 +822,12 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
 
                     {/* Recruiter Notes snippet if exists */}
                     {applicant.recruiterNotes && (
-                      <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-900 space-y-0.5">
+                      <div className="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200/70 text-xs text-cyan-900 space-y-0.5">
                         <div className="font-bold flex items-center gap-1 text-[11px]">
-                          <FileText className="w-3 h-3 text-amber-600" />
+                          <FileText className="w-3 h-3 text-cyan-600" />
                           <span>Internal Recruiter Notes:</span>
                         </div>
-                        <p className="text-[11px] leading-relaxed text-amber-950">
+                        <p className="text-[11px] leading-relaxed text-cyan-950">
                           {applicant.recruiterNotes}
                         </p>
                       </div>
@@ -848,12 +848,12 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
                       <div className="flex items-center gap-3">
                         <span className="flex items-center gap-1">
-                          <Mail className="w-3.5 h-3.5 text-teal-600" />
+                          <Mail className="w-3.5 h-3.5 text-indigo-600" />
                           {applicant.candidateEmail || "Protected"}
                         </span>
                         {applicant.candidatePhone && (
                           <span className="flex items-center gap-1">
-                            <Phone className="w-3.5 h-3.5 text-teal-600" />
+                            <Phone className="w-3.5 h-3.5 text-indigo-600" />
                             {applicant.candidatePhone}
                           </span>
                         )}
@@ -863,7 +863,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                         href={`/api/v1/employer/applications/${applicant.id}/resume`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-teal-700 hover:text-teal-800 font-bold text-xs"
+                        className="inline-flex items-center gap-1 text-indigo-700 hover:text-indigo-800 font-bold text-xs"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Resume</span>
@@ -877,7 +877,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                         <select
                           value={stage}
                           onChange={(e) => handleUpdateStage(applicant.id, e.target.value)}
-                          className="text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 focus:ring-1 focus:ring-teal-500 cursor-pointer"
+                          className="text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                         >
                           <option value="applied">Applied (New)</option>
                           <option value="under_review">Under Review</option>
@@ -919,7 +919,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate("messages")}
-                          className="p-1 text-slate-500 hover:text-teal-700 cursor-pointer"
+                          className="p-1 text-slate-500 hover:text-indigo-700 cursor-pointer"
                           title="Message Candidate"
                         >
                           <MessageSquare className="w-4 h-4" />
@@ -947,7 +947,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                 value={jobSearch}
                 onChange={(e) => setJobSearch(e.target.value)}
                 placeholder="Search company jobs by title or location..."
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-teal-500"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:bg-white focus:outline-hidden focus:border-indigo-500"
               />
             </div>
 
@@ -965,7 +965,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
 
               <button
                 onClick={() => onNavigate("post-job")}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-2xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create Job</span>
@@ -975,7 +975,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
 
           {filteredJobs.length === 0 ? (
             <div className="bg-white rounded-3xl border border-slate-200/90 p-12 text-center shadow-xs space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 mx-auto">
                 <Briefcase className="w-8 h-8" />
               </div>
               <div>
@@ -986,7 +986,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
               </div>
               <button
                 onClick={() => onNavigate("post-job")}
-                className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs inline-flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Post a Job Opening</span>
@@ -1000,7 +1000,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                 return (
                   <div
                     key={job.id}
-                    className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-teal-300 transition-all"
+                    className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-indigo-300 transition-all"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -1020,7 +1020,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                       <p className="text-xs text-slate-500">
                         {job.location} • {job.employmentType} • {job.workMode} • {job.salaryText}
                       </p>
-                      <p className="text-[11px] text-teal-700 font-semibold">
+                      <p className="text-[11px] text-indigo-700 font-semibold">
                         {appCount} {appCount === 1 ? "applicant" : "applicants"} in pipeline
                       </p>
                     </div>
@@ -1060,7 +1060,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                         onClick={() => {
                           if (onSelectJob) onSelectJob(job);
                         }}
-                        className="px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer"
                       >
                         View Listing
                       </button>
@@ -1086,10 +1086,10 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
               {[
                 { label: "1. Applied", count: metrics.totalApplications, color: "bg-slate-500" },
-                { label: "2. Under Review", count: metrics.underReviewApplications, color: "bg-blue-500" },
-                { label: "3. Shortlisted", count: metrics.shortlistedCandidates, color: "bg-amber-500" },
+                { label: "2. Under Review", count: metrics.underReviewApplications, color: "bg-purple-500" },
+                { label: "3. Shortlisted", count: metrics.shortlistedCandidates, color: "bg-cyan-500" },
                 { label: "4. Interview", count: metrics.interviewStageCandidates, color: "bg-purple-500" },
-                { label: "5. Offered", count: metrics.offeredCandidates, color: "bg-teal-500" },
+                { label: "5. Offered", count: metrics.offeredCandidates, color: "bg-indigo-500" },
                 { label: "6. Hired", count: metrics.hiredCandidates, color: "bg-emerald-600" },
               ].map((stage) => {
                 const pct =
@@ -1129,7 +1129,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
               <div className="divide-y divide-slate-100">
                 {metrics.recentActivity.map((act) => (
                   <div key={act.id} className="py-3 flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-700 shrink-0 mt-0.5">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div className="flex-1">
@@ -1170,7 +1170,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-teal-600" />
+                <FileText className="w-5 h-5 text-indigo-600" />
                 <h3 className="text-base font-bold text-slate-900">Internal Recruiter Notes</h3>
               </div>
               <button
@@ -1191,7 +1191,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
               onChange={(e) => setNotesInput(e.target.value)}
               rows={5}
               placeholder="Record candidate strengths, technical assessment results, algorithmic problem solving notes..."
-              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-teal-500 leading-relaxed font-sans"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-indigo-500 leading-relaxed font-sans"
             />
 
             <div className="flex items-center justify-end gap-2 pt-2">
@@ -1206,7 +1206,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                 type="button"
                 onClick={handleSaveNotes}
                 disabled={isSubmittingModal}
-                className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {isSubmittingModal ? "Saving..." : "Save Notes"}
               </button>

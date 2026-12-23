@@ -256,31 +256,31 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
   return (
     <div className="space-y-6 pb-16">
       {/* Permanent ID Verification Banner */}
-      <div className="p-4 bg-teal-50 border border-teal-200/90 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+      <div className="p-4 bg-indigo-50 border border-indigo-200/90 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-xs">
+          <div className="w-9 h-9 rounded-xl bg-indigo-700 text-white flex items-center justify-center shadow-xs">
             <ShieldCheck className="w-5 h-5 text-emerald-300" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-xs font-bold text-teal-950 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-indigo-950 uppercase tracking-wider">
                 Permanent Candidate ID:
               </h3>
-              <span className="font-mono font-bold text-xs bg-white text-teal-800 px-2 py-0.5 rounded-md border border-teal-200">
+              <span className="font-mono font-bold text-xs bg-white text-indigo-800 px-2 py-0.5 rounded-md border border-indigo-200">
                 {user.id || "MOAS-ID-84920"}
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">
                 <Check className="w-3 h-3" /> PostgreSQL Verified
               </span>
             </div>
-            <p className="text-[11px] text-teal-800 mt-0.5">
+            <p className="text-[11px] text-indigo-800 mt-0.5">
               All uploaded resumes and extracted skills are stored in private storage and PostgreSQL.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-teal-700 font-semibold bg-white/80 px-2.5 py-1 rounded-xl border border-teal-200">
+          <span className="text-xs text-indigo-700 font-semibold bg-white/80 px-2.5 py-1 rounded-xl border border-indigo-200">
             {resumes.length} {resumes.length === 1 ? "Resume" : "Resumes"} Stored
           </span>
         </div>
@@ -304,7 +304,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
       <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-teal-50 text-teal-700">
+            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700">
               <FileText className="w-5 h-5" />
             </span>
             <h1 className="text-xl font-bold text-slate-900">Resume & CV Management</h1>
@@ -317,7 +317,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
         <button
           onClick={handleAnalyzeWithAI}
           disabled={aiAnalyzing || resumes.length === 0}
-          className="px-4 py-2.5 bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
+          className="px-4 py-2.5 bg-gradient-to-r from-indigo-700 to-emerald-700 hover:from-indigo-800 hover:to-emerald-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
         >
           {aiAnalyzing ? (
             <RefreshCw className="w-4 h-4 animate-spin text-white" />
@@ -343,7 +343,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
 
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center font-bold text-sm">
+              <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 flex items-center justify-center font-bold text-sm">
                 {primaryResume?.type || "PDF"}
               </div>
               <div>
@@ -360,7 +360,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
             {primaryResume && (
               <button
                 onClick={() => handleDownload(primaryResume)}
-                className="p-2 text-teal-700 hover:bg-white rounded-xl border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
+                className="p-2 text-indigo-700 hover:bg-white rounded-xl border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
                 title="Download verified resume"
               >
                 <Download className="w-4 h-4" />
@@ -381,18 +381,18 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
             </div>
             <div className="p-3 bg-slate-50 rounded-xl text-center">
               <p className="text-[11px] text-slate-400">Total Versions</p>
-              <p className="text-sm font-bold text-teal-700 mt-0.5">{resumes.length} In Vault</p>
+              <p className="text-sm font-bold text-indigo-700 mt-0.5">{resumes.length} In Vault</p>
             </div>
           </div>
         </div>
 
         {/* ATS Score Meter Card */}
-        <div className="md:col-span-5 bg-gradient-to-br from-teal-900 to-[#0F2E4D] text-white p-6 rounded-3xl shadow-md flex flex-col justify-between space-y-4">
+        <div className="md:col-span-5 bg-gradient-to-br from-indigo-900 to-[#290f4d] text-white p-6 rounded-3xl shadow-md flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-teal-300 uppercase tracking-wider">
+            <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
               Algorithmic ATS Index
             </span>
-            <span className="p-1.5 bg-teal-800/80 rounded-lg text-teal-200">
+            <span className="p-1.5 bg-indigo-800/80 rounded-lg text-indigo-200">
               <TrendingUp className="w-4 h-4" />
             </span>
           </div>
@@ -405,11 +405,11 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
             </span>
           </div>
 
-          <p className="text-xs text-teal-100/80 leading-relaxed">
+          <p className="text-xs text-indigo-100/80 leading-relaxed">
             Your document passes standard algorithmic parser checks and machine-learning screening criteria.
           </p>
 
-          <div className="pt-3 border-t border-teal-800/50 flex items-center justify-between text-xs text-teal-200">
+          <div className="pt-3 border-t border-indigo-800/50 flex items-center justify-between text-xs text-indigo-200">
             <span>Verified Candidate:</span>
             <span className="font-bold text-white">{user.name}</span>
           </div>
@@ -418,15 +418,15 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
 
       {/* AI Analysis Results if available */}
       {aiResults && (
-        <div className="p-6 bg-white border border-teal-200 rounded-3xl shadow-sm space-y-4 animate-in fade-in">
+        <div className="p-6 bg-white border border-indigo-200 rounded-3xl shadow-sm space-y-4 animate-in fade-in">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-teal-600" />
+              <Sparkles className="w-5 h-5 text-indigo-600" />
               <h3 className="text-sm font-bold text-slate-900">
                 MOAS AI Algorithmic Resume Insights
               </h3>
             </div>
-            <span className="text-[10px] font-mono bg-teal-50 text-teal-700 px-2 py-0.5 rounded border border-teal-200">
+            <span className="text-[10px] font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded border border-indigo-200">
               {aiResults.source || "gemini-ai"}
             </span>
           </div>
@@ -449,15 +449,15 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
               </ul>
             </div>
 
-            <div className="p-4 bg-amber-50/60 border border-amber-100 rounded-2xl space-y-2">
-              <h4 className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
+            <div className="p-4 bg-cyan-50/60 border border-cyan-100 rounded-2xl space-y-2">
+              <h4 className="text-xs font-bold text-cyan-900 flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 text-cyan-600" />
                 Recommendations for 95+ Score
               </h4>
               <ul className="space-y-1 text-xs text-slate-600">
                 {aiResults.improvements?.map((imp: string, i: number) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-amber-600 font-bold">•</span>
+                    <span className="text-cyan-600 font-bold">•</span>
                     <span>{imp}</span>
                   </li>
                 ))}
@@ -472,7 +472,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                 {aiResults.missingSkills.map((kw: string, i: number) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs font-semibold"
+                    className="px-2.5 py-1 bg-cyan-50 border border-cyan-200 text-cyan-900 rounded-lg text-xs font-semibold"
                   >
                     +{kw}
                   </span>
@@ -510,7 +510,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                     className="p-4 bg-slate-50 hover:bg-slate-100/70 transition-colors rounded-2xl border border-slate-200/80 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-teal-700 font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
                         {res.type}
                       </div>
                       <div className="min-w-0">
@@ -531,14 +531,14 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                       ) : (
                         <button
                           onClick={() => handleSetPrimary(res.id)}
-                          className="text-[10px] font-bold text-teal-700 hover:text-teal-900 underline cursor-pointer"
+                          className="text-[10px] font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer"
                         >
                           Set Primary
                         </button>
                       )}
                       <button
                         onClick={() => handleDownload(res)}
-                        className="p-1.5 text-slate-500 hover:text-teal-700 rounded-lg hover:bg-white cursor-pointer"
+                        className="p-1.5 text-slate-500 hover:text-indigo-700 rounded-lg hover:bg-white cursor-pointer"
                         title="Download verified resume file"
                       >
                         <Download className="w-4 h-4" />
@@ -571,18 +571,18 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
               }}
               className={`block p-8 border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all ${
                 isDragging
-                  ? "border-teal-600 bg-teal-50 scale-[1.01]"
-                  : "border-teal-300 hover:border-teal-500 bg-teal-50/20 hover:bg-teal-50/40"
+                  ? "border-indigo-600 bg-indigo-50 scale-[1.01]"
+                  : "border-indigo-300 hover:border-indigo-500 bg-indigo-50/20 hover:bg-indigo-50/40"
               }`}
             >
               {isUploading ? (
                 <div className="space-y-2">
-                  <RefreshCw className="w-8 h-8 text-teal-600 mx-auto animate-spin" />
-                  <p className="text-xs font-bold text-teal-900">Validating & saving document...</p>
+                  <RefreshCw className="w-8 h-8 text-indigo-600 mx-auto animate-spin" />
+                  <p className="text-xs font-bold text-indigo-900">Validating & saving document...</p>
                 </div>
               ) : (
                 <>
-                  <Upload className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                  <Upload className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
                   <p className="text-xs font-bold text-slate-800">
                     Click or drag & drop to upload new resume or CV
                   </p>
@@ -634,7 +634,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-500">Active Documents:</span>
-                <span className="font-bold text-teal-700">{resumes.length} Verified</span>
+                <span className="font-bold text-indigo-700">{resumes.length} Verified</span>
               </div>
             </div>
 
@@ -648,7 +648,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Work Experience</h4>
                   <p className="text-slate-500 text-[11px]">Quantifiable performance metrics</p>
                 </div>
-                <span className="font-bold text-teal-700">+10%</span>
+                <span className="font-bold text-indigo-700">+10%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
@@ -656,7 +656,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Technical Skills</h4>
                   <p className="text-slate-500 text-[11px]">Matching top hiring criteria</p>
                 </div>
-                <span className="font-bold text-teal-700">+5%</span>
+                <span className="font-bold text-indigo-700">+5%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
@@ -664,7 +664,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Algorithmic Keywords</h4>
                   <p className="text-slate-500 text-[11px]">ML models, APIs, and frameworks</p>
                 </div>
-                <span className="font-bold text-teal-700">+5%</span>
+                <span className="font-bold text-indigo-700">+5%</span>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
@@ -672,7 +672,7 @@ export const ResumeCvView: React.FC<ResumeCvViewProps> = ({ user, onUpdateUser }
                   <h4 className="font-bold text-slate-900">Higher Education</h4>
                   <p className="text-slate-500 text-[11px]">Degrees and certifications</p>
                 </div>
-                <span className="font-bold text-teal-700">+5%</span>
+                <span className="font-bold text-indigo-700">+5%</span>
               </div>
             </div>
           </div>

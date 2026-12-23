@@ -172,9 +172,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {isAdmin ? (
               <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
             ) : isEmployer ? (
-              <Building2 className="w-3.5 h-3.5 text-teal-600" />
+              <Building2 className="w-3.5 h-3.5 text-indigo-600" />
             ) : (
-              <User className="w-3.5 h-3.5 text-teal-600" />
+              <User className="w-3.5 h-3.5 text-indigo-600" />
             )}
             <span>
               {isAdmin ? "Admin Console" : isEmployer ? "Employer Portal" : "Candidate Portal"}
@@ -185,8 +185,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               isAdmin
                 ? "bg-purple-100/70 text-purple-800 border-purple-200"
                 : isEmployer
-                ? "bg-teal-100/70 text-teal-800 border-teal-200"
-                : "bg-teal-100/70 text-teal-800 border-teal-200"
+                ? "bg-indigo-100/70 text-indigo-800 border-indigo-200"
+                : "bg-indigo-100/70 text-indigo-800 border-indigo-200"
             }`}
           >
             {isAdmin ? "Admin" : isEmployer ? "Hiring" : "Talent"}
@@ -204,20 +204,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => onNavigate(item.state)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer ${
                   isActive
-                    ? "bg-teal-50 text-teal-800 border border-teal-200/80 shadow-xs font-bold"
+                    ? "bg-indigo-50 text-indigo-800 border border-indigo-200/80 shadow-xs font-bold"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`w-5 h-5 ${
-                      isActive ? "text-teal-700" : "text-slate-400 group-hover:text-slate-600"
+                      isActive ? "text-indigo-700" : "text-slate-400 group-hover:text-slate-600"
                     }`}
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge !== undefined && (
-                  <span className="px-2 py-0.5 text-xs font-bold bg-teal-600 text-white rounded-full font-mono">
+                  <span className="px-2 py-0.5 text-xs font-bold bg-indigo-600 text-white rounded-full font-mono">
                     {item.badge}
                   </span>
                 )}
@@ -238,7 +238,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Need Help Card */}
       <div className="mt-6 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl text-center">
-        <div className="w-10 h-10 mx-auto rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mb-2 shadow-2xs">
+        <div className="w-10 h-10 mx-auto rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2 shadow-2xs">
           <Headphones className="w-5 h-5" />
         </div>
         <h4 className="text-xs font-bold text-slate-800">Architecture Support</h4>
@@ -249,7 +249,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </p>
         <button
           onClick={onOpenHelpModal}
-          className="mt-3 w-full py-1.5 px-3 bg-white hover:bg-slate-100 border border-slate-200 text-teal-700 rounded-xl text-xs font-bold transition-colors cursor-pointer font-mono"
+          className="mt-3 w-full py-1.5 px-3 bg-white hover:bg-slate-100 border border-slate-200 text-indigo-700 rounded-xl text-xs font-bold transition-colors cursor-pointer font-mono"
         >
           Open Support Center
         </button>

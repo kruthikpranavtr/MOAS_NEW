@@ -323,7 +323,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
       <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-teal-50 text-teal-700">
+            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700">
               <Briefcase className="w-5 h-5" />
             </span>
             <h1 className="text-xl font-bold text-slate-900">Post a Job on MOAS</h1>
@@ -338,7 +338,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
           type="button"
           onClick={handleGenerateWithAI}
           disabled={isGeneratingAI}
-          className="px-4 py-2 bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-75 self-start sm:self-auto"
+          className="px-4 py-2 bg-gradient-to-r from-indigo-700 to-emerald-700 hover:from-indigo-800 hover:to-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-75 self-start sm:self-auto"
         >
           <Sparkles className="w-4 h-4 text-emerald-300 animate-pulse" />
           <span>{isGeneratingAI ? "Generating with Gemini..." : "Suggest Specs with MOAS AI"}</span>
@@ -368,7 +368,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
         {/* Section 1: Core Details */}
         <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-5">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-            <Building className="w-4 h-4 text-teal-700" />
+            <Building className="w-4 h-4 text-indigo-700" />
             <span>1. Core Job & Company Identity</span>
           </h2>
 
@@ -384,7 +384,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="e.g. Senior Machine Learning Engineer"
                 required
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -401,7 +401,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                     const matched = employerCompanies.find((c) => c.id === e.target.value);
                     if (matched) setCompanyName(matched.name);
                   }}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
                 >
                   {employerCompanies.map((comp) => (
                     <option key={comp.id} value={comp.id}>
@@ -416,7 +416,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g. Acme AI Systems"
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               )}
             </div>
@@ -427,7 +427,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="Data & Machine Learning">Data & Machine Learning</option>
                 <option value="Software Engineering">Software Engineering</option>
@@ -445,7 +445,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               <select
                 value={employmentType}
                 onChange={(e) => setEmploymentType(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="Full Time">Full Time</option>
                 <option value="Part Time">Part Time</option>
@@ -461,7 +461,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               <select
                 value={workMode}
                 onChange={(e) => setWorkMode(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="Hybrid">Hybrid</option>
                 <option value="Remote">Remote</option>
@@ -477,7 +477,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 value={jobLocation}
                 onChange={(e) => setJobLocation(e.target.value)}
                 placeholder="e.g. Bangalore, India"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -489,7 +489,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value)}
                 placeholder="e.g. 3 – 5 Yrs"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -501,7 +501,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 min={1}
                 value={openingsCount}
                 onChange={(e) => setOpeningsCount(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -512,7 +512,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 type="date"
                 value={applicationDeadline}
                 onChange={(e) => setApplicationDeadline(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               />
             </div>
           </div>
@@ -521,7 +521,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
         {/* Section 2: Compensation & Benefits */}
         <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-5">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-            <DollarSign className="w-4 h-4 text-teal-700" />
+            <DollarSign className="w-4 h-4 text-indigo-700" />
             <span>2. Compensation & Benefits</span>
           </h2>
 
@@ -533,7 +533,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 value={minSalary}
                 onChange={(e) => setMinSalary(e.target.value)}
                 placeholder="24"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -544,7 +544,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                 value={maxSalary}
                 onChange={(e) => setMaxSalary(e.target.value)}
                 placeholder="38"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -553,7 +553,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               <select
                 value={salaryCurrency}
                 onChange={(e) => setSalaryCurrency(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="INR">INR (₹)</option>
                 <option value="USD">USD ($)</option>
@@ -567,7 +567,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               <select
                 value={salaryPeriod}
                 onChange={(e) => setSalaryPeriod(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="yearly">Yearly</option>
                 <option value="monthly">Monthly</option>
@@ -584,13 +584,13 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               {benefits.map((b, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 bg-teal-50 text-teal-800 border border-teal-200 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-semibold flex items-center gap-1.5"
                 >
                   <span>{b}</span>
                   <button
                     type="button"
                     onClick={() => removeItem(b, benefits, setBenefits)}
-                    className="text-teal-600 hover:text-teal-900 cursor-pointer"
+                    className="text-indigo-600 hover:text-indigo-900 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -609,7 +609,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   }
                 }}
                 placeholder="Add custom perk (e.g. Stock options)..."
-                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -625,7 +625,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
         {/* Section 3: Description, Responsibilities & Qualifications */}
         <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-5">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-            <FileText className="w-4 h-4 text-teal-700" />
+            <FileText className="w-4 h-4 text-indigo-700" />
             <span>3. Description, Responsibilities & Qualifications</span>
           </h2>
 
@@ -640,7 +640,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               onChange={(e) => setJobDescription(e.target.value)}
               placeholder="Provide a thorough overview of the team, mission, and day-to-day work..."
               required
-              className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -676,7 +676,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   }
                 }}
                 placeholder="Add a key responsibility..."
-                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -720,7 +720,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   }
                 }}
                 placeholder="Add required qualification..."
-                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -736,7 +736,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
         {/* Section 4: Technical Skills */}
         <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-5">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-            <Layers className="w-4 h-4 text-teal-700" />
+            <Layers className="w-4 h-4 text-indigo-700" />
             <span>4. Technical Skills Criteria</span>
           </h2>
 
@@ -772,7 +772,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   }
                 }}
                 placeholder="Add required skill (e.g. PyTorch)..."
-                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -791,13 +791,13 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               {preferredSkills.map((s, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 bg-amber-50 text-amber-900 border border-amber-200 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1 bg-cyan-50 text-cyan-900 border border-cyan-200 rounded-xl text-xs font-semibold flex items-center gap-1.5"
                 >
                   <span>{s}</span>
                   <button
                     type="button"
                     onClick={() => removeItem(s, preferredSkills, setPreferredSkills)}
-                    className="text-amber-700 hover:text-amber-950 cursor-pointer"
+                    className="text-cyan-700 hover:text-cyan-950 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -816,7 +816,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
                   }
                 }}
                 placeholder="Add preferred skill (e.g. CUDA)..."
-                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -850,7 +850,7 @@ export const PostJobView: React.FC<PostJobViewProps> = ({
               type="button"
               disabled={isSubmitting}
               onClick={() => handleSubmitJob("published")}
-              className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <CheckCircle className="w-4 h-4" />
               <span>{isSubmitting ? "Publishing..." : "Publish Job Opening"}</span>

@@ -58,7 +58,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
       <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-teal-50 text-teal-700">
+            <span className="p-2 rounded-xl bg-indigo-50 text-indigo-700">
               <Settings className="w-5 h-5" />
             </span>
             <h1 className="text-xl font-bold text-slate-900">{t("nav.settings", "Settings")}</h1>
@@ -84,7 +84,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             onClick={() => setActiveTab("account")}
             className={`w-full p-3.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer text-left ${
               activeTab === "account"
-                ? "bg-teal-700 text-white shadow-xs"
+                ? "bg-indigo-700 text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/80"
             }`}
           >
@@ -96,7 +96,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             onClick={() => setActiveTab("language")}
             className={`w-full p-3.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer text-left ${
               activeTab === "language"
-                ? "bg-teal-700 text-white shadow-xs"
+                ? "bg-indigo-700 text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/80"
             }`}
           >
@@ -108,7 +108,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             onClick={() => setActiveTab("notifications")}
             className={`w-full p-3.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer text-left ${
               activeTab === "notifications"
-                ? "bg-teal-700 text-white shadow-xs"
+                ? "bg-indigo-700 text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/80"
             }`}
           >
@@ -120,7 +120,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             onClick={() => setActiveTab("privacy")}
             className={`w-full p-3.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer text-left ${
               activeTab === "privacy"
-                ? "bg-teal-700 text-white shadow-xs"
+                ? "bg-indigo-700 text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/80"
             }`}
           >
@@ -132,7 +132,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             onClick={() => setActiveTab("billing")}
             className={`w-full p-3.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-3 cursor-pointer text-left ${
               activeTab === "billing"
-                ? "bg-teal-700 text-white shadow-xs"
+                ? "bg-indigo-700 text-white shadow-xs"
                 : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/80"
             }`}
           >
@@ -163,7 +163,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                         onClick={() => setLanguage(lang.code)}
                         className={`p-3 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-teal-50 border-teal-500 shadow-xs"
+                            ? "bg-indigo-50 border-indigo-500 shadow-xs"
                             : "bg-slate-50/70 border-slate-200/80 hover:bg-slate-100"
                         }`}
                       >
@@ -174,7 +174,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                             <p className="text-[11px] text-slate-500">{lang.name}</p>
                           </div>
                         </div>
-                        {isSelected && <Check className="w-4 h-4 text-teal-700" />}
+                        {isSelected && <Check className="w-4 h-4 text-indigo-700" />}
                       </button>
                     );
                   })}
@@ -196,7 +196,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
                     />
                   </div>
 
@@ -208,7 +208,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
                     />
                   </div>
 
@@ -220,7 +220,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
                     />
                   </div>
 
@@ -232,7 +232,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-teal-600"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-indigo-600"
                     />
                   </div>
                 </div>
@@ -255,7 +255,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="checkbox"
                       checked={jobMatchAlerts}
                       onChange={(e) => setJobMatchAlerts(e.target.checked)}
-                      className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500"
+                      className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500"
                     />
                   </label>
 
@@ -268,7 +268,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="checkbox"
                       checked={recruiterMessages}
                       onChange={(e) => setRecruiterMessages(e.target.checked)}
-                      className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500"
+                      className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500"
                     />
                   </label>
 
@@ -281,7 +281,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                       type="checkbox"
                       checked={smsAlerts}
                       onChange={(e) => setSmsAlerts(e.target.checked)}
-                      className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500"
+                      className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500"
                     />
                   </label>
                 </div>
@@ -314,12 +314,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
                   MOAS Pro Candidate Plan
                 </h3>
 
-                <div className="p-6 bg-gradient-to-r from-teal-800 to-[#0F2E4D] text-white rounded-2xl space-y-2">
-                  <span className="px-2.5 py-0.5 bg-teal-400/20 text-teal-200 rounded-full text-xs font-bold">
+                <div className="p-6 bg-gradient-to-r from-indigo-800 to-[#290f4d] text-white rounded-2xl space-y-2">
+                  <span className="px-2.5 py-0.5 bg-indigo-400/20 text-indigo-200 rounded-full text-xs font-bold">
                     Active Plan
                   </span>
                   <h4 className="text-lg font-extrabold">MOAS Pro Engineer Tier</h4>
-                  <p className="text-xs text-teal-100">
+                  <p className="text-xs text-indigo-100">
                     Unlimited algorithmic match scoring, AI resume enhancements, and direct messaging with top tier recruiters.
                   </p>
                 </div>
@@ -329,7 +329,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ user, onUpdateUser }
             <div className="pt-4 border-t border-slate-100 flex justify-end">
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Preferences</span>

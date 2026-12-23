@@ -220,16 +220,16 @@ export const OtpView: React.FC<OtpViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between py-6">
+    <div className="min-h-screen bg-[#faf8fc] flex flex-col justify-between py-6">
       {/* Floating SMS Dispatch Notification Banner */}
       {dispatchNotice && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-lg bg-[#0F2E4D] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-teal-500/40 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-lg bg-[#290f4d] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-indigo-500/40 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
               {smsSent ? <Smartphone className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
             </div>
             <div>
-              <p className="text-xs font-bold text-teal-300">
+              <p className="text-xs font-bold text-indigo-300">
                 Verification SMS Requested
               </p>
               <p className="text-xs text-slate-200 mt-0.5">{dispatchNotice}</p>
@@ -260,7 +260,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-10 text-center">
           {/* Step indicator */}
           <div className="flex items-center justify-center gap-2 mb-6">
-            <span className="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold">
+            <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
               Step 3 of 3
             </span>
             <span className="text-xs text-slate-500 font-medium">
@@ -268,7 +268,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
             </span>
           </div>
 
-          <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-4 shadow-sm border border-teal-100">
+          <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mx-auto mb-4 shadow-sm border border-indigo-100">
             <ShieldCheck className="w-7 h-7" />
           </div>
 
@@ -282,18 +282,18 @@ export const OtpView: React.FC<OtpViewProps> = ({
           {/* Masked destination badges */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 rounded-full text-xs font-semibold text-slate-800">
-              <Smartphone className="w-3.5 h-3.5 text-teal-700" />
+              <Smartphone className="w-3.5 h-3.5 text-indigo-700" />
               {maskedPhone}
             </span>
             {email && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 rounded-full text-xs font-semibold text-slate-800">
-                <Mail className="w-3.5 h-3.5 text-teal-700" />
+                <Mail className="w-3.5 h-3.5 text-indigo-700" />
                 {maskedEmail}
               </span>
             )}
             <button
               onClick={onBackToRegister}
-              className="text-xs text-teal-700 hover:text-teal-800 underline font-semibold cursor-pointer ml-1"
+              className="text-xs text-indigo-700 hover:text-indigo-800 underline font-semibold cursor-pointer ml-1"
             >
               Change
             </button>
@@ -302,8 +302,8 @@ export const OtpView: React.FC<OtpViewProps> = ({
           {/* SMS Status Indicator */}
           <div className="mt-4 flex items-center justify-center gap-2">
             {isSending ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-full text-xs font-semibold text-amber-800">
-                <div className="w-3.5 h-3.5 border-2 border-amber-400 border-t-amber-700 rounded-full animate-spin" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-50 border border-cyan-200 rounded-full text-xs font-semibold text-cyan-800">
+                <div className="w-3.5 h-3.5 border-2 border-cyan-400 border-t-cyan-700 rounded-full animate-spin" />
                 Dispatching SMS to your phone...
               </span>
             ) : smsSent ? (
@@ -360,7 +360,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
                   className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-2xl font-black text-slate-800 bg-slate-50 border-2 rounded-xl focus:bg-white focus:outline-none transition-all shadow-inner ${
                     verificationError
                       ? "border-rose-300 focus:border-rose-500"
-                      : "border-slate-200 focus:border-teal-600"
+                      : "border-slate-200 focus:border-indigo-600"
                   }`}
                 />
               ))}
@@ -384,7 +384,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
                   type="button"
                   onClick={handleResendOtp}
                   disabled={resendCooldown > 0 || isSending || isVerifying || isSuccess}
-                  className="inline-flex items-center gap-1.5 font-bold text-teal-700 hover:text-teal-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   <RotateCw className={`w-3.5 h-3.5 ${isSending ? "animate-spin" : ""}`} />
                   <span>
@@ -402,7 +402,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
             <button
               type="submit"
               disabled={isSending || isVerifying || isSuccess || (smsSent && timer <= 0) || otpInputs.join("").length < 6}
-              className="w-full mt-6 py-3.5 px-4 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-6 py-3.5 px-4 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isVerifying ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -417,7 +417,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
 
           {/* Security Guarantee */}
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-slate-400 text-xs">
-            <Lock className="w-3.5 h-3.5 text-teal-600" />
+            <Lock className="w-3.5 h-3.5 text-indigo-600" />
             <span>Encrypted SMS Delivery · Code valid for 5 minutes · Maximum 5 attempts</span>
           </div>
         </div>

@@ -57,7 +57,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
       <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-amber-50 text-amber-700">
+            <span className="p-2 rounded-xl bg-cyan-50 text-cyan-700">
               <Bell className="w-5 h-5" />
             </span>
             <h1 className="text-xl font-bold text-slate-900">{t("alerts.title", "Job Alerts")}</h1>
@@ -72,7 +72,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
 
         <button
           onClick={onOpenCreateAlert}
-          className="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer shrink-0"
+          className="px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{t("alerts.createBtn", "Create New Alert")}</span>
@@ -80,11 +80,11 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
       </div>
 
       {/* Verified Real Company Notice Banner */}
-      <div className="p-4 bg-teal-50/70 border border-teal-200/80 rounded-2xl flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-teal-700 shrink-0 mt-0.5" />
+      <div className="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl flex items-start gap-3">
+        <ShieldCheck className="w-5 h-5 text-indigo-700 shrink-0 mt-0.5" />
         <div className="text-xs">
-          <span className="font-bold text-teal-900">Direct Employer Guarantee: </span>
-          <span className="text-teal-800">
+          <span className="font-bold text-indigo-900">Direct Employer Guarantee: </span>
+          <span className="text-indigo-800">
             MOAS does not generate artificial job messages or mock company notifications. You will only receive alerts when an actual company registers and publishes genuine openings matching your target roles.
           </span>
         </div>
@@ -94,7 +94,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Alerts</p>
-          <p className="text-2xl font-extrabold text-teal-700 mt-2">{activeCount}</p>
+          <p className="text-2xl font-extrabold text-indigo-700 mt-2">{activeCount}</p>
           <p className="text-[11px] text-slate-400 mt-1">Configured by you</p>
         </div>
 
@@ -112,7 +112,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
 
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Paused Alerts</p>
-          <p className="text-2xl font-extrabold text-amber-700 mt-2">{pausedCount}</p>
+          <p className="text-2xl font-extrabold text-cyan-700 mt-2">{pausedCount}</p>
           <p className="text-[11px] text-slate-400 mt-1">Currently on hold</p>
         </div>
       </div>
@@ -123,7 +123,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
           onClick={() => setActiveTab("Active")}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === "Active"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
           }`}
         >
@@ -134,7 +134,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
           onClick={() => setActiveTab("Paused")}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === "Paused"
-              ? "bg-teal-700 text-white shadow-xs"
+              ? "bg-indigo-700 text-white shadow-xs"
               : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
           }`}
         >
@@ -193,7 +193,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
                 <button
                   onClick={() => onToggleAlert(alert.id)}
                   className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
-                    alert.active ? "bg-teal-600" : "bg-slate-200"
+                    alert.active ? "bg-indigo-600" : "bg-slate-200"
                   }`}
                   title={alert.active ? "Pause Alert" : "Activate Alert"}
                 >
@@ -219,7 +219,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
 
           {filteredAlerts.length === 0 && (
             <div className="p-12 bg-white rounded-3xl border border-slate-200 text-center space-y-4">
-              <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center mx-auto">
                 <Bell className="w-7 h-7" />
               </div>
               <div className="max-w-md mx-auto space-y-1">
@@ -235,7 +235,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
               </div>
               <button
                 onClick={onOpenCreateAlert}
-                className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer inline-flex items-center gap-2"
+                className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer inline-flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 <span>{t("alerts.createBtn", "Create New Alert")}</span>
@@ -247,7 +247,7 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
           {notifications.length > 0 && (
             <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-2xs space-y-3">
               <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Building2 className="w-4 h-4 text-teal-600" />
+                <Building2 className="w-4 h-4 text-indigo-600" />
                 Real Employer Alert Notifications
               </h3>
               <div className="divide-y divide-slate-100">
@@ -269,24 +269,24 @@ export const JobAlertsView: React.FC<JobAlertsViewProps> = ({
         <div className="lg:col-span-4 space-y-6">
           <div className="p-6 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-4">
             <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Lightbulb className="w-4 h-4 text-amber-500" />
+              <Lightbulb className="w-4 h-4 text-cyan-500" />
               How Real Job Alerts Work
             </h3>
             <ul className="text-xs text-slate-600 space-y-3 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="text-teal-700 font-bold">•</span>
+                <span className="text-indigo-700 font-bold">•</span>
                 <span>
                   <strong>100% Real Employers:</strong> You will only be alerted when legitimate hiring managers publish verified job openings.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-teal-700 font-bold">•</span>
+                <span className="text-indigo-700 font-bold">•</span>
                 <span>
                   <strong>Keyword Precision:</strong> Use specific role terms (e.g. "Machine Learning", "React Native", "Data Engineer") to ensure high relevance.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-teal-700 font-bold">•</span>
+                <span className="text-indigo-700 font-bold">•</span>
                 <span>
                   <strong>Instant Delivery:</strong> Matches trigger notifications immediately upon an employer publishing a new role.
                 </span>
