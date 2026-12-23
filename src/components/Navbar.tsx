@@ -187,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Section: Language Selector, Notifications, Messages, Profile */}
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-0.5 sm:gap-3">
           {/* Multi-Language Selector Dropdown */}
           <div className="relative" ref={langRef}>
             <button
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100/80 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer border border-slate-200/70"
               title="Select Language"
             >
-              <Globe className="w-4 h-4 text-indigo-700" />
+              <Globe className="hidden sm:block w-4 h-4 text-indigo-700" />
               <span className="text-base leading-none">{currentLanguageOption.flag}</span>
               <span className="hidden sm:inline-block uppercase tracking-wider text-[11px] font-mono">
                 {currentLanguageOption.code}
@@ -388,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden md:inline-block text-sm font-semibold text-slate-800">
                 Hi, {user.name.split(" ")[0]}
               </span>
-              <ChevronDown className="w-4 h-4 text-slate-500" />
+              <ChevronDown className="hidden sm:block w-4 h-4 text-slate-500" />
             </button>
 
             {/* Profile Dropdown */}
