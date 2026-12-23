@@ -229,3 +229,8 @@ The primary objectives of MOAS are to:
 MOAS demonstrates the development of a modern web application for managing recruitment-related information and workflows. By combining React, TypeScript, Express, Firebase, and supporting integrations, the project provides a foundation for building secure, organized, and intelligent career services.
 
 The platform can be extended with advanced AI-driven recommendations, analytics, and recruitment automation to support more sophisticated career and hiring workflows.
+
+## Put it online
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/MOAS_NEW) reads `render.yaml` and starts the site with its server. Render asks for `GMAIL_USER` and `GMAIL_APP_PASSWORD` (sign-up codes by email) and `GEMINI_API_KEY`.
+The free plan sleeps after 15 minutes without visitors, so the first page can take about a minute.

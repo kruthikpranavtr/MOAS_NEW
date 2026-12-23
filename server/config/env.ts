@@ -34,7 +34,7 @@ export function validateEnvironment(): EnvironmentConfig {
   const isTest = nodeEnv === "test";
 
   const geminiApiKey = process.env.GEMINI_API_KEY;
-  const appUrl = process.env.APP_URL || `http://localhost:${port}`;
+  const appUrl = process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${port}`;
   const sessionSecret = process.env.SESSION_SECRET || "moas-secure-session-signing-secret-2026";
   const sessionTtlMs = 24 * 60 * 60 * 1000; // 24 hours
 
