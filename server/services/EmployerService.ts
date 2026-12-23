@@ -94,6 +94,15 @@ export class EmployerService {
     return saved;
   }
 
+  /** Companies where the employer is an accepted member. */
+  async getCompanies(employerUserId: string): Promise<Array<{ id: string; name: string; isVerified: boolean }>> {
+    const memberships = await companyMemberRepository.getUserCompanies(employerUserId);
+    const companies = await Promise.all(memberships.map((m) => companyRepository.getById(m.companyId)));
+    return companies
+      .filter((c): c is CompanyRecord => Boolean(c))
+      .map((c) => ({ id: c.id, name: c.name, isVerified: c.verificationStatus === "verified" }));
+  }
+
   async getDashboardStats(employerUserId: string): Promise<EmployerDashboardStats> {
     // 1. Fetch real PostgreSQL stats for jobs and applications
     const stats = await applicationRepository.getEmployerStats(employerUserId);

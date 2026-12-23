@@ -12,6 +12,9 @@ router.use(requireRole(["Employer", "employer", "Admin"]));
 // Dashboard metrics & hiring activity
 router.get("/dashboard", (req, res) => employerController.getDashboard(req, res));
 
+// Companies this employer belongs to
+router.get("/companies", (req, res) => employerController.getCompanies(req, res));
+
 // Employer Profile Management
 router.get("/profile", (req, res) => employerController.getProfile(req, res));
 router.put("/profile", (req, res) => employerController.updateProfile(req, res));

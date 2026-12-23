@@ -28,7 +28,6 @@ interface SidebarProps {
   user?: UserProfile;
   savedJobsCount?: number;
   activeAlertsCount?: number;
-  onOpenHelpModal?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -39,7 +38,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   user,
   savedJobsCount = 0,
   activeAlertsCount = 0,
-  onOpenHelpModal,
 }) => {
   const { t } = useLanguage();
 
@@ -241,17 +239,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="w-10 h-10 mx-auto rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2 shadow-2xs">
           <Headphones className="w-5 h-5" />
         </div>
-        <h4 className="text-xs font-bold text-slate-800">Architecture Support</h4>
+        <h4 className="text-xs font-bold text-slate-800">Need help?</h4>
         <p className="text-[11px] text-slate-500 mt-1 leading-normal">
           {isEmployer
-            ? "Connect with your talent partner for automated engineering sourcing assistance."
-            : "Review technical architecture guidelines or contact our 24/7 engineer support."}
+            ? "Ask the MOAS assistant about posting jobs and reviewing applicants."
+            : "Ask the MOAS assistant about jobs, applications or your resume."}
         </p>
         <button
-          onClick={onOpenHelpModal}
+          onClick={() => onNavigate("messages")}
           className="mt-3 w-full py-1.5 px-3 bg-white hover:bg-slate-100 border border-slate-200 text-indigo-700 rounded-xl text-xs font-bold transition-colors cursor-pointer font-mono"
         >
-          Open Support Center
+          Ask the assistant
         </button>
       </div>
     </aside>

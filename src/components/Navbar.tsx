@@ -13,6 +13,7 @@ import {
   Check,
   CheckCircle,
   Building2,
+  Menu,
 } from "lucide-react";
 import { NavigationState, UserProfile, AppNotification, LanguageCode } from "../types";
 import { MoasLogo } from "./MoasLogo";
@@ -33,6 +34,7 @@ interface NavbarProps {
   notifications?: AppNotification[];
   onClearNotifications?: () => void;
   onDataSync?: () => void;
+  onOpenMenu?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -47,6 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   notifications = [],
   onClearNotifications,
   onDataSync,
+  onOpenMenu,
 }) => {
   const { currentLanguage, setLanguage, supportedLanguages, currentLanguageOption, t } =
     useLanguage();
@@ -109,7 +112,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3 sm:gap-4">
         {/* Logo and Global Search */}
-        <div className="flex items-center gap-4 sm:gap-6 flex-1 max-w-xl">
+        <div className="flex items-center gap-1 sm:gap-6 flex-1 max-w-xl">
+          {onOpenMenu && (
+            <button
+              onClick={onOpenMenu}
+              aria-label="Open menu"
+              className="lg:hidden p-2 -ml-2 text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          )}
           <button
             onClick={() => onNavigate("home")}
             className="flex items-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg p-1 shrink-0"
@@ -181,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setLanguageDropdownOpen(!languageDropdownOpen)}
               className="flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100/80 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer border border-slate-200/70"
-              title="Select Language / सभी भाषाएं"
+              title="Select Language"
             >
               <Globe className="w-4 h-4 text-indigo-700" />
               <span className="text-base leading-none">{currentLanguageOption.flag}</span>
@@ -245,7 +257,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Live Cloud Database Status Badge */}
-          <DatabaseStatusBadge onDataSync={onDataSync} />
+          <div className="hidden sm:block">
+            <DatabaseStatusBadge onDataSync={onDataSync} />
+          </div>
 
           {/* AI Status Badge */}
           <div

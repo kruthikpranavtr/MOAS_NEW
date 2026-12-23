@@ -73,11 +73,21 @@ export function generateNumericOtp(): string {
   return crypto.randomInt(100000, 999999).toString();
 }
 
+// A secret written in public source code protects nothing, so production must set its own.
+let generatedSecret: string | undefined;
+function devOtpSecret(): string {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be set in production.");
+  }
+  generatedSecret ??= crypto.randomBytes(32).toString("hex");
+  return generatedSecret;
+}
+
 /**
  * Computes salted HMAC-SHA256 of an OTP code for secure storage at rest
  */
 export function hashOtp(otp: string, identifier: string): string {
-  const secret = process.env.SESSION_SECRET || "moas-otp-default-secret-salt-2026";
+  const secret = process.env.SESSION_SECRET || devOtpSecret();
   return crypto.createHmac("sha256", secret).update(`${identifier}:${otp}`).digest("hex");
 }
 

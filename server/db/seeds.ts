@@ -264,6 +264,15 @@ export async function runSeeds(force = false): Promise<{
       );
     }
 
+    // The demo employer owns its company, so team and job pages have data
+    await client.query(
+      `INSERT INTO company_members (id, company_id, user_id, role, is_verified)
+       SELECT 'cm-' || u.id || '-' || c.id, c.id, u.id, 'owner', true
+       FROM users u JOIN companies c ON c.name = u.company_name
+       WHERE u.id = 'usr-demo-employer'
+       ON CONFLICT (company_id, user_id) DO NOTHING;`
+    );
+
     // 3. Default Ratings
     const defaultRatings = [
       {

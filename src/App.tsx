@@ -76,6 +76,7 @@ export default function App() {
 
   // Authentication Guard: strictly protects the application
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => Boolean(urlView));
+  const [menuOpen, setMenuOpen] = useState(false);
   const [currentNav, setCurrentNav] = useState<NavigationState>(() => {
     if (urlView === "candidate-dashboard" || urlView === "dashboard") return "dashboard/jobseeker";
     if (urlView === "kanban" || urlView === "employer-dashboard") return "dashboard/employer";
@@ -504,6 +505,11 @@ export default function App() {
   const [jobSearchParams, setJobSearchParams] = useState<{ keyword?: string; location?: string; category?: string }>({});
 
   // Protected navigation handler with basic role-based route guarding
+  // Each page starts at the top, not where the previous page was scrolled to
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentNav]);
+
   const handleNavigate = (nav: NavigationState) => {
     // If not authenticated, restrict strictly to auth views
     if (!isAuthenticated) {
@@ -1265,8 +1271,49 @@ export default function App() {
             notifications={notifications}
             onClearNotifications={handleClearNotifications}
             onDataSync={fetchDataFromBackend}
+            onOpenMenu={() => setMenuOpen(true)}
           />
         )}
+
+      {/* Phone and tablet menu: the sidebar is hidden below the lg size */}
+      {!isAuthScreen && menuOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 lg:hidden"
+          onClick={() => setMenuOpen(false)}
+          onKeyDown={(e) => e.key === "Escape" && setMenuOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="h-full w-72 max-w-[85vw] overflow-y-auto bg-white p-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              autoFocus
+              onClick={() => setMenuOpen(false)}
+              className="mb-2 w-full rounded-xl px-3 py-2 text-right text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Close
+            </button>
+            <Sidebar
+              currentNav={currentNav}
+              onNavigate={(nav) => {
+                setMenuOpen(false);
+                handleNavigate(nav);
+              }}
+              onLogout={() => {
+                setMenuOpen(false);
+                handleLogout();
+              }}
+              user={user}
+              savedJobsCount={jobs.filter((j) => j.isSaved).length}
+              unreadMessagesCount={conversations.reduce((acc, c) => acc + c.unreadCount, 0)}
+              activeAlertsCount={alerts.filter((a) => a.active).length}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Main App Container */}
       <div className="flex-1 flex flex-col">
@@ -1372,7 +1419,7 @@ export default function App() {
                         onToggleSaveJob={handleToggleSaveJob}
                         onUpdateUser={handleUpdateUser}
                         onUpdateApplicationStatus={handleUpdateApplicationStatus}
-                        onQuickApplySample={handleQuickApplySample}
+                        onQuickApplySample={import.meta.env.DEV ? handleQuickApplySample : undefined}
                         onOpenLiveViewsModal={() => setIsLiveViewsModalOpen(true)}
                       />
                     )}
@@ -1434,7 +1481,7 @@ export default function App() {
                         }}
                         onUpdateStatus={handleUpdateApplicationStatus}
                         onDeleteApplication={handleDeleteApplication}
-                        onQuickApplySample={handleQuickApplySample}
+                        onQuickApplySample={import.meta.env.DEV ? handleQuickApplySample : undefined}
                       />
                     )}
 

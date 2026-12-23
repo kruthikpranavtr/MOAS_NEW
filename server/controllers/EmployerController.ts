@@ -29,6 +29,19 @@ export class EmployerController {
     }
   }
 
+  async getCompanies(req: AuthenticatedRequest, res: Response) {
+    try {
+      if (!req.user) {
+        return sendError(res, "Authentication required.", 401);
+      }
+      const companies = await employerService.getCompanies(req.user.userId);
+      return sendSuccess(res, { companies });
+    } catch (error: any) {
+      logger.error("[Employer] getCompanies error:", error);
+      return sendError(res, "Failed to fetch employer companies", 500);
+    }
+  }
+
   async getProfile(req: AuthenticatedRequest, res: Response) {
     try {
       if (!req.user) {
