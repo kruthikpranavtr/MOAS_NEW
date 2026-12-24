@@ -61,7 +61,7 @@ export class OtpService {
     // Provider call
     const smsResult = await sendTextBeeSms(normalizedPhone, smsBody);
 
-    const isTestMode = config.app.isTest || process.env.NODE_ENV === "test";
+    const isTestMode = config.app.isTest || process.env.NODE_ENV === "test" || config.app.isBrowser;
     if (isTestMode && !config.integrations.textbee.isConfigured) {
       return { ...smsResult, success: true, normalizedPhone, debugOtp: rawOtp };
     }

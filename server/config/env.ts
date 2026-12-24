@@ -7,6 +7,7 @@ export interface EnvironmentConfig {
   nodeEnv: "development" | "production" | "test";
   isProduction: boolean;
   isTest: boolean;
+  isBrowser: boolean;
   geminiApiKey?: string;
   appUrl: string;
   sessionSecret: string;
@@ -70,6 +71,8 @@ export function validateEnvironment(): EnvironmentConfig {
     nodeEnv,
     isProduction,
     isTest,
+    // The public demo runs this server inside the visitor's own browser, where no SMS or email can be sent
+    isBrowser: process.env.MOAS_BROWSER === "true",
     geminiApiKey,
     appUrl,
     sessionSecret,

@@ -19,6 +19,12 @@ const VALID_STATUS_TRANSITIONS: Record<string, string[]> = {
   Withdrawn: [],
 };
 
+/** "under_review" and "Under review" both mean the stage "Under Review". */
+function toStatus(value: string): string {
+  const plain = (x: string) => x.toLowerCase().replace(/[_\s-]+/g, " ").trim();
+  return Object.keys(VALID_STATUS_TRANSITIONS).find((s) => plain(s) === plain(String(value))) || value;
+}
+
 export class ApplicationService {
   async getApplications(
     caller: { userId: string; role: string },
@@ -180,7 +186,8 @@ export class ApplicationService {
 
     // 4. Construct authoritative application record
     const newApp: ApplicationRecord = {
-      id: data.id || `app-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
+      // Saving replaces the application with the same ID, so an ID that is taken must never be reused
+      id: (data.id && !(await applicationRepository.getById(data.id)) && data.id) || `app-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
       jobId: targetJob.id,
       jobTitle: targetJob.title,
       company: targetJob.company,
@@ -274,6 +281,9 @@ export class ApplicationService {
     caller: { userId: string; role: string; email?: string },
     reason?: string
   ): Promise<ApplicationRecord | null> {
+    newStatus = toStatus(newStatus) as ApplicationRecord["status"];
+    if (!(newStatus in VALID_STATUS_TRANSITIONS)) throw new Error(`Unknown application status "${newStatus}".`);
+    if (stage) stage = toStatus(stage);
     const role = (caller.role || "").toLowerCase();
 
     if (role === "candidate" || role === "jobseeker") {
@@ -295,7 +305,7 @@ export class ApplicationService {
       const allowedTransitions = VALID_STATUS_TRANSITIONS[existing.status] || [];
       if (!allowedTransitions.includes(newStatus) && existing.status !== newStatus) {
         throw new Error(
-          `Invalid status transition: Cannot transition application from "${existing.status}" to "${newStatus}". Allowed: ${allowedTransitions.join(", ")}`
+          `Invalid status transition: an application cannot go from "${existing.status}" to "${newStatus}". ${allowedTransitions.length ? `Possible next: ${allowedTransitions.join(", ")}.` : "This is the last stage."}`
         );
       }
     }

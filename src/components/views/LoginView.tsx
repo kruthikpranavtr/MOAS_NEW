@@ -41,10 +41,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
     message: string;
   } | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanIdentifier = identifier.trim().toLowerCase();
-    const cleanPassword = password.trim();
+    void login(identifier, password);
+  };
+
+  const login = async (givenIdentifier: string, givenPassword: string) => {
+    const cleanIdentifier = givenIdentifier.trim().toLowerCase();
+    const cleanPassword = givenPassword.trim();
 
     if (!cleanIdentifier) {
       setRoutingStatus({
@@ -103,7 +107,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         if (res.status === 404 || data.code === "USER_NOT_FOUND") {
           setRoutingStatus({
             type: "notFound",
-            message: data.error || `No account found for "${identifier.trim()}". Please check your credentials or create a new account.`,
+            message: data.error || `No account found for "${givenIdentifier.trim()}". Please check your credentials or create a new account.`,
           });
         } else {
           setRoutingStatus({
@@ -333,6 +337,18 @@ export const LoginView: React.FC<LoginViewProps> = ({
                   )}
                 </button>
               </form>
+
+              {import.meta.env.VITE_BROWSER_MODE && (
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  <p className="text-sm font-semibold text-slate-700 sm:col-span-2">Look around without an account</p>
+                  <button type="button" disabled={isLoading} onClick={() => login("candidate@moas.ai", "Candidate@1234")} className="rounded-xl border border-indigo-300 text-indigo-800 font-semibold text-sm px-4 py-3 hover:bg-indigo-50 cursor-pointer disabled:opacity-60">
+                    Enter as a job seeker
+                  </button>
+                  <button type="button" disabled={isLoading} onClick={() => login("employer@moas.ai", "Employer@1234")} className="rounded-xl border border-indigo-300 text-indigo-800 font-semibold text-sm px-4 py-3 hover:bg-indigo-50 cursor-pointer disabled:opacity-60">
+                    Enter as an employer
+                  </button>
+                </div>
+              )}
 
               {/* Bottom Notice */}
               <div className="mt-6 pt-5 border-t border-slate-100 text-center">

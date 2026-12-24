@@ -232,7 +232,7 @@ export async function runSeeds(force = false): Promise<{
         name: "Sarah Chen",
         phone: "+1-555-0188",
         company_name: "Google DeepMind",
-        company_email: "recruiting@deepmind.com",
+        company_email: "recruiting@example.com",
         industry: "Artificial Intelligence & Research",
         company_size: "1000-5000",
         contact_person: "Sarah Chen",
@@ -695,6 +695,12 @@ export async function runSeeds(force = false): Promise<{
         ]
       );
     }
+
+    // Openings are counted from the sample jobs, not made up
+    await client.query(`UPDATE companies c SET open_jobs_count = (SELECT COUNT(*) FROM jobs j WHERE j.company = c.name AND j.status IN ('open', 'published'));`);
+    // Employer pages find jobs through the company, and the badge follows the verification status
+    await client.query(`UPDATE jobs j SET company_id = c.id FROM companies c WHERE c.name = j.company AND j.company_id IS NULL;`);
+    await client.query(`UPDATE companies SET verification_status = 'verified' WHERE verified = true AND verification_status = 'pending' AND owner_user_id IS NULL;`);
 
     logger.info(`[Database Seed] Successfully seeded: ${companies.length} companies, ${0} reviews, ${jobs.length} jobs, ${users.length} users.`);
     return {

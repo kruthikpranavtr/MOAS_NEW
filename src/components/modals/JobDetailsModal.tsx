@@ -30,7 +30,7 @@ interface JobDetailsModalProps {
   user: UserProfile;
   isOpen: boolean;
   onClose: () => void;
-  onApply: (jobId: string, resumeName: string, coverLetter: string) => void;
+  onApply: (jobId: string, resumeName: string, coverLetter: string) => Promise<string | null>;
   onToggleSave: (jobId: string) => void;
   onOpenDirectChat?: (company: string, jobTitle: string) => void;
   onViewCompany?: (company: string) => void;
@@ -54,6 +54,8 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   );
   const [isGeneratingCoverLetter, setIsGeneratingCoverLetter] = useState(false);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
+  const [isApplying, setIsApplying] = useState(false);
+  const [applyError, setApplyError] = useState<string | null>(null);
   const [copiedPitch, setCopiedPitch] = useState(false);
 
   // RAG Deep Match State
@@ -188,10 +190,14 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   const isExpired = Boolean(job.applicationDeadline && new Date(job.applicationDeadline).getTime() < Date.now());
   const canApply = !isClosed && !isExpired;
 
-  const handleConfirmApply = (e: React.FormEvent) => {
+  const handleConfirmApply = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canApply) return;
-    onApply(job.id, selectedResume, coverLetter);
+    if (!canApply || isApplying) return;
+    setIsApplying(true);
+    const error = await onApply(job.id, selectedResume, coverLetter);
+    setIsApplying(false);
+    setApplyError(error);
+    if (error) return;
     setAppliedSuccess(true);
     setTimeout(() => {
       setAppliedSuccess(false);
@@ -409,6 +415,10 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 />
               </div>
 
+              {applyError && (
+                <p role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold">{applyError}</p>
+              )}
+
               <div className="pt-2 flex justify-end gap-3">
                 <button
                   type="button"
@@ -419,10 +429,11 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                  disabled={isApplying}
+                  className="disabled:opacity-60 px-6 py-2.5 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Submit Application</span>
+                  <span>{isApplying ? "Sending..." : "Submit Application"}</span>
                 </button>
               </div>
             </form>

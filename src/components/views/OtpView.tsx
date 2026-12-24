@@ -37,6 +37,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
   const [isSuccess, setIsSuccess] = useState(false);
   const [dispatchNotice, setDispatchNotice] = useState<string | null>(null);
   const [smsSent, setSmsSent] = useState(false);
+  const [demoCode, setDemoCode] = useState("");
   const [smsError, setSmsError] = useState<string | null>(null);
   const [attemptsRemaining, setAttemptsRemaining] = useState(5);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -91,6 +92,10 @@ export const OtpView: React.FC<OtpViewProps> = ({
         setSmsSent(true);
         setDispatchNotice("SMS accepted by the gateway. Check your phone for the code.");
         setTimer(300); // 5 min TTL
+        setResendCooldown(30);
+      } else if (response.ok && result.success && result.debugOtp) {
+        setDemoCode(result.debugOtp);
+        setTimer(300);
         setResendCooldown(30);
       } else {
         setSmsError(result.error || result.message || "Failed to send OTP.");
@@ -318,6 +323,12 @@ export const OtpView: React.FC<OtpViewProps> = ({
               </span>
             ) : null}
           </div>
+
+          {demoCode && (
+            <p className="mt-4 text-sm text-slate-700">
+              This demo cannot send an SMS. Your code is <strong className="font-mono text-base text-slate-900">{demoCode}</strong>.
+            </p>
+          )}
 
           {/* Error notice */}
           {verificationError && (

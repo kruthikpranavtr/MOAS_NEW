@@ -24,19 +24,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static site
-        run: npm run build
+      - name: Check types
+        run: npm run lint
 
-      - name: Create 404 fallback and nojekyll
-        run: |
-          cp dist/index.html dist/404.html
-          touch dist/.nojekyll
+      # The app with its server and database inside, so the public page needs no hosting
+      - name: Build the public demo
+        run: npm run build:demo
+
+      - name: Click through the demo
+        run: pip install playwright && python3 tests/demo_browser.py
+
+      - name: Create 404 fallback
+        run: cp site/index.html site/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -44,7 +49,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './site'
 
   deploy:
     environment:

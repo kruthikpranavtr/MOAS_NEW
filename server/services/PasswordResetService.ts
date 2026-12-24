@@ -44,9 +44,10 @@ export class PasswordResetService {
       ...genericResponse,
     };
 
-    const isTestMode = config.app.isTest || process.env.NODE_ENV === "test";
+    const isTestMode = config.app.isTest || process.env.NODE_ENV === "test" || config.app.isBrowser;
     if (isTestMode) {
       result.debugResetToken = rawToken;
+      if (config.app.isBrowser) result.message = "This demo cannot send email, so your reset code is already filled in below.";
     }
 
     return result;

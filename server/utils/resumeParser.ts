@@ -1,4 +1,4 @@
-import zlib from "zlib";
+import { unzipSync } from "fflate";
 
 /**
  * Standard list of tech, ML, and algorithmic skills recognized by MOAS.
@@ -64,141 +64,36 @@ export const KNOWN_TECHNICAL_SKILLS = [
 ];
 
 /**
- * Extracts raw text from a PDF buffer.
+ * Text of a PDF, also when its fonts are embedded (as Word and Google Docs do). Empty for a scanned page.
  */
-export function extractTextFromPdf(buffer: Buffer): string {
+export async function extractTextFromPdf(buffer: Buffer): Promise<string> {
   try {
-    const rawContent = buffer.toString("latin1");
-    const textPieces: string[] = [];
-
-    // 1. Look for stream blocks (often compressed or uncompressed)
-    const streamRegex = /stream[\r\n]+([\s\S]*?)[\r\n]+endstream/g;
-    let match: RegExpExecArray | null;
-
-    while ((match = streamRegex.exec(rawContent)) !== null) {
-      const streamData = match[1];
-      // Try to inflate if FlateDecode
-      let decoded = streamData;
-      try {
-        const streamBuffer = Buffer.from(streamData, "latin1");
-        const inflated = zlib.inflateSync(streamBuffer);
-        decoded = inflated.toString("utf8");
-      } catch {
-        // Not deflated or raw text
-      }
-
-      // Extract text in parenthesis: (Hello World) Tj or [(Hello) -10 (World)] TJ
-      const parenRegex = /\(([^)]+)\)\s*(?:Tj|'|")/g;
-      let pMatch: RegExpExecArray | null;
-      while ((pMatch = parenRegex.exec(decoded)) !== null) {
-        textPieces.push(pMatch[1]);
-      }
-
-      const tjArrayRegex = /\[([^\]]+)\]\s*TJ/g;
-      let tjMatch: RegExpExecArray | null;
-      while ((tjMatch = tjArrayRegex.exec(decoded)) !== null) {
-        const inner = tjMatch[1];
-        const innerParenRegex = /\(([^)]+)\)/g;
-        let ipMatch: RegExpExecArray | null;
-        while ((ipMatch = innerParenRegex.exec(inner)) !== null) {
-          textPieces.push(ipMatch[1]);
-        }
-      }
-    }
-
-    // 2. If stream parsing didn't find much, extract readable ASCII words from the whole buffer
-    if (textPieces.length < 5) {
-      const words = rawContent.match(/[A-Za-z0-9+#.-]{3,}/g) || [];
-      const filtered = words.filter(
-        (w) =>
-          !w.startsWith("obj") &&
-          !w.startsWith("endobj") &&
-          !w.startsWith("xref") &&
-          !w.startsWith("trailer") &&
-          !w.startsWith("FlateDecode") &&
-          w.length < 30
-      );
-      return filtered.join(" ");
-    }
-
-    // Clean up escaped sequences
-    return textPieces
-      .join(" ")
-      .replace(/\\n/g, "\n")
-      .replace(/\\r/g, "")
-      .replace(/\\t/g, " ")
-      .replace(/\\\(/g, "(")
-      .replace(/\\\)/g, ")")
-      .replace(/\\\\/g, "\\")
-      .replace(/\s+/g, " ")
-      .trim();
+    const { extractText } = await import("unpdf");
+    const { text } = await extractText(new Uint8Array(buffer), { mergePages: true });
+    return text.replace(/[ \t]+/g, " ").trim();
   } catch {
     return "";
   }
 }
 
+const MAX_DOCUMENT_XML = 20 * 1024 * 1024;
+
 /**
- * Extracts raw text from a DOCX buffer by unzipping word/document.xml.
+ * Text of a Word file, one line for each paragraph.
  */
 export function extractTextFromDocx(buffer: Buffer): string {
   try {
-    // Basic ZIP entry search for word/document.xml
-    // Local file header signature: 0x04034b50 (PK\x03\x04)
-    let offset = 0;
-    while (offset < buffer.length - 30) {
-      if (
-        buffer[offset] === 0x50 &&
-        buffer[offset + 1] === 0x4b &&
-        buffer[offset + 2] === 0x03 &&
-        buffer[offset + 3] === 0x04
-      ) {
-        const compressionMethod = buffer.readUInt16LE(offset + 8);
-        const compressedSize = buffer.readUInt32LE(offset + 18);
-        const filenameLen = buffer.readUInt16LE(offset + 26);
-        const extraLen = buffer.readUInt16LE(offset + 28);
-
-        const filename = buffer
-          .subarray(offset + 30, offset + 30 + filenameLen)
-          .toString("utf8");
-
-        const dataStart = offset + 30 + filenameLen + extraLen;
-
-        if (filename === "word/document.xml") {
-          const compressedData = buffer.subarray(dataStart, dataStart + compressedSize);
-          let xmlContent = "";
-          if (compressionMethod === 8) {
-            // Deflated
-            xmlContent = zlib.inflateRawSync(compressedData).toString("utf8");
-          } else if (compressionMethod === 0) {
-            // Stored
-            xmlContent = compressedData.toString("utf8");
-          }
-
-          // Strip XML tags, keeping text content
-          const textMatches = xmlContent.match(/<w:t[^>]*>(.*?)<\/w:t>/g) || [];
-          const text = textMatches
-            .map((t) => t.replace(/<[^>]+>/g, ""))
-            .join(" ")
-            .replace(/\s+/g, " ")
-            .trim();
-
-          if (text.length > 0) {
-            return text;
-          }
-        }
-
-        offset = dataStart + compressedSize;
-      } else {
-        offset++;
-      }
-    }
-
-    // Fallback: extract XML-like words
-    const content = buffer.toString("utf8");
-    const tagMatches = content.match(/<w:t[^>]*>(.*?)<\/w:t>/g) || [];
-    return tagMatches
-      .map((t) => t.replace(/<[^>]+>/g, ""))
-      .join(" ")
+    const name = "word/document.xml";
+    const files = unzipSync(new Uint8Array(buffer), { filter: (f) => f.name === name && f.originalSize <= MAX_DOCUMENT_XML });
+    if (!files[name]) return "";
+    return new TextDecoder()
+      .decode(files[name])
+      .replace(/<w:(?:tab|br)\b[^>]*>/g, " ")
+      .replace(/<\/w:p>/g, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&")
+      .replace(/[ \t]+/g, " ")
+      .replace(/\s*\n\s*/g, "\n")
       .trim();
   } catch {
     return "";

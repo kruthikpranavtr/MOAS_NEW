@@ -117,7 +117,7 @@ export class ResumeService {
     // 2. Extract parsed text from the document
     let parsedText = "";
     if (validation.detectedType === "PDF") {
-      parsedText = extractTextFromPdf(buffer);
+      parsedText = await extractTextFromPdf(buffer);
     } else if (validation.detectedType === "DOCX") {
       parsedText = extractTextFromDocx(buffer);
     }
@@ -321,7 +321,7 @@ export class ResumeService {
           const buffer = await readResumeFile(resume.storageKey);
           if (buffer) {
             parsedText =
-              resume.type === "DOCX" ? extractTextFromDocx(buffer) : extractTextFromPdf(buffer);
+              resume.type === "DOCX" ? extractTextFromDocx(buffer) : await extractTextFromPdf(buffer);
           }
         }
         extractedSkills = extractSkillsFromText(parsedText);

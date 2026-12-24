@@ -503,8 +503,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {/* Profile Info Overlay */}
         <div className="px-6 sm:px-8 pb-6 relative">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between -mt-14 sm:-mt-16 gap-4">
-            <div className="flex items-end gap-4">
-              <div className="relative">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-4">
+              <div className="relative w-fit shrink-0">
                 <img
                   src={user.avatarUrl && !user.avatarUrl.includes("name=User") ? user.avatarUrl : getInitialsAvatar(user.name)}
                   alt={user.name}
@@ -521,7 +521,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </button>
               </div>
 
-              <div className="mb-2">
+              <div className="mb-2 sm:pt-20">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{user.name}</h1>
                   <span className="font-mono text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md flex items-center gap-1">

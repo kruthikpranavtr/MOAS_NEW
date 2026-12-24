@@ -69,7 +69,8 @@ export class JobService {
     }
 
     const newJob: JobRecord = {
-      id: data.id || `job-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      // Saving replaces the job with the same ID, so an ID that is taken must never be reused
+      id: (data.id && !(await jobRepository.getById(data.id)) && data.id) || `job-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       title: data.title.trim(),
       company: data.company.trim(),
       companyId: data.companyId || undefined,

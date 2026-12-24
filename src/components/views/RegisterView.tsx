@@ -172,6 +172,10 @@ export const RegisterView: React.FC<RegisterViewProps> = ({
       setValidationError("Password must contain at least one uppercase letter (A-Z).");
       return;
     }
+    if (!/[a-z]/.test(password)) {
+      setValidationError("Password must contain at least one lowercase letter (a-z).");
+      return;
+    }
     if (!hasNumber) {
       setValidationError("Password must contain at least one number (0-9).");
       return;

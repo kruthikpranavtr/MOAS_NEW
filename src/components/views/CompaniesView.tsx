@@ -429,24 +429,26 @@ export const CompaniesView: React.FC<CompaniesViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {paginatedCompanies.map((company, index) => {
             const rank = (currentPage - 1) * pageSize + index + 1;
-            let rankBadge = (
+            // A place in the ranking needs ratings to stand on
+            const isRated = Number(company.rating) > 0;
+            let rankBadge = isRated ? (
               <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center">
                 #{rank}
               </span>
-            );
-            if (rank === 1) {
+            ) : null;
+            if (isRated && rank === 1) {
               rankBadge = (
                 <span className="px-2.5 py-1 rounded-full bg-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1 shadow-2xs">
                   🏆 #1 Top Rated
                 </span>
               );
-            } else if (rank === 2) {
+            } else if (isRated && rank === 2) {
               rankBadge = (
                 <span className="px-2.5 py-1 rounded-full bg-slate-200 text-slate-900 font-black text-xs flex items-center gap-1">
                   🥈 #2 Top Rated
                 </span>
               );
-            } else if (rank === 3) {
+            } else if (isRated && rank === 3) {
               rankBadge = (
                 <span className="px-2.5 py-1 rounded-full bg-cyan-700/20 text-cyan-900 font-black text-xs flex items-center gap-1">
                   🥉 #3 Top Rated

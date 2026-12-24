@@ -504,7 +504,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
       )}
 
       {/* Column 1: Conversations List (3.5 cols) */}
-      <div className="lg:col-span-4 border-r border-slate-200/80 flex flex-col bg-slate-50/50">
+      <div className="lg:col-span-4 min-w-0 border-r border-slate-200/80 flex flex-col bg-slate-50/50">
         <div className="p-4 border-b border-slate-200/80 space-y-3 bg-white">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -586,7 +586,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
       </div>
 
       {/* Column 2: Active Chat Window (5.5 cols) */}
-      <div className="lg:col-span-5 flex flex-col justify-between border-r border-slate-200/80 bg-white min-h-[580px]">
+      <div className="lg:col-span-5 min-w-0 flex flex-col justify-between border-r border-slate-200/80 bg-white min-h-[580px]">
         {currentConv ? (
           <>
             {/* Chat Top Header */}
@@ -966,7 +966,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder={`Ask in ${activeLanguageOption.name} (${activeLanguageOption.nativeName}) or any language...`}
-                    className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="flex-1 min-w-0 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
 
                   <button
@@ -1403,7 +1403,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
       </div>
 
       {/* Column 3: Right Details Sidebar (3 cols) */}
-      <div className="lg:col-span-3 p-5 bg-slate-50/50 flex flex-col justify-between space-y-6">
+      <div className="lg:col-span-3 min-w-0 p-5 bg-slate-50/50 flex flex-col justify-between space-y-6">
         <div className="space-y-4">
           <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
             AI Architecture & Engine

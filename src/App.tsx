@@ -99,6 +99,8 @@ export default function App() {
     const headers: Record<string, string> = {};
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
+    } else if (/\/(applications|profile-views)$/.test(url)) {
+      return null; // private data, nothing to ask for before login
     }
 
     for (let attempt = 0; attempt <= retries; attempt++) {
@@ -166,7 +168,7 @@ export default function App() {
     try {
       // Execute fetches in parallel for fast initial load
       const [jobsData, appsData, compData, ratingsData, viewsData] = await Promise.all([
-        safeFetchJson<{ success: boolean; jobs?: any[]; data?: any }>("/api/jobs"),
+        safeFetchJson<{ success: boolean; jobs?: any[]; data?: any }>("/api/jobs?limit=100"),
         safeFetchJson<{ success: boolean; applications?: any[]; data?: any }>("/api/applications"),
         safeFetchJson<{ success: boolean; companies?: any[]; data?: any }>("/api/v1/companies?limit=50").then(
           (res) => res || safeFetchJson<{ success: boolean; companies?: any[]; data?: any }>("/api/moas/top-companies")
@@ -208,11 +210,7 @@ export default function App() {
           };
         });
 
-        // Merge initialJobs missing from backend to guarantee full coverage of all local/trade/daily/freelance jobs
-        const existingBackendIds = new Set(mappedBackendJobs.map((j) => j.id));
-        const missingInitial = initialJobs.filter((j) => !existingBackendIds.has(j.id));
-        const finalJobs = [...mappedBackendJobs, ...missingInitial];
-        setJobs(finalJobs);
+        setJobs(mappedBackendJobs);
       }
 
       // 2. Applications
@@ -254,9 +252,10 @@ export default function App() {
     }
   }, []);
 
+  // Loads again after login, so a person's own applications and views appear at once
   useEffect(() => {
     fetchDataFromBackend();
-  }, [fetchDataFromBackend]);
+  }, [fetchDataFromBackend, isAuthenticated]);
 
   // Periodic real-time live sync for recruiter profile views
   useEffect(() => {
@@ -579,7 +578,6 @@ export default function App() {
       if (res.ok && data?.token && data?.user) {
         localStorage.setItem("moas_auth_token", data.token);
         handleDirectLoginSuccess(data.user);
-        fetchDataFromBackend();
         return;
       }
       failure = data?.error || "Your account could not be created. Please try again.";
@@ -629,29 +627,11 @@ export default function App() {
     }).catch((e) => console.warn("[MOAS Save Job Sync]", e?.message || e));
   };
 
-  const handleJobPublished = (newJob: Job) => {
-    setJobs((prev) => [newJob, ...prev]);
+  // PostJobView has already saved the job; here the lists are only refreshed
+  const handleJobPublished = (newJob: Job & { status?: string }) => {
+    if ((newJob.status || "").toLowerCase() === "draft") return;
+    fetchDataFromBackend();
 
-    // Persist new job to Cloud Firestore database
-    authFetch("/api/jobs", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: newJob.id,
-        title: newJob.title,
-        company: newJob.company,
-        location: newJob.location,
-        type: newJob.employmentType,
-        experience: newJob.experience,
-        salary: newJob.salaryText,
-        description: newJob.description,
-        requirements: newJob.requirements,
-        tags: newJob.tags,
-        workMode: newJob.workMode,
-      }),
-    }).catch((e) => console.warn("[MOAS Publish Job Sync]", e?.message || e));
-
-    // Real employer job alert notification
     const newNotif: AppNotification = {
       id: `notif-${Date.now()}`,
       title: `New Position at ${newJob.company}`,
@@ -664,13 +644,14 @@ export default function App() {
     setNotifications((prev) => [newNotif, ...prev]);
   };
 
-  const handleApplyToJob = (
+  /** Returns an error text when the server did not take the application. */
+  const handleApplyToJob = async (
     jobId: string,
     resumeName: string,
     coverLetter: string
-  ) => {
+  ): Promise<string | null> => {
     const targetJob = jobs.find((j) => j.id === jobId);
-    if (!targetJob) return;
+    if (!targetJob) return "This job is no longer listed.";
 
     const newApp: Application = {
       id: `app-${Date.now()}`,
@@ -684,23 +665,24 @@ export default function App() {
       status: "Applied",
     };
 
-    setApplications((prev) => [newApp, ...prev]);
-
-    // Persist job application to Cloud Firestore database
-    authFetch("/api/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: newApp.id,
-        jobId: targetJob.id,
-        jobTitle: targetJob.title,
-        company: targetJob.company,
-        candidateId: user.id,
-        candidateName: user.name,
-        candidateEmail: user.email,
-        resumeName,
-      }),
-    }).catch((e) => console.warn("[MOAS Application Sync]", e?.message || e));
+    try {
+      const res = await authFetch("/api/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jobId: targetJob.id,
+          resumeId: user.resumes.find((r) => r.name === resumeName)?.id,
+          resumeName,
+          coverLetter,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) return (data.error || "Your application could not be sent.").replace(/^(Conflict|Forbidden): /, "");
+      const saved = data.application || data.data?.application;
+      setApplications((prev) => [{ ...newApp, id: saved?.id || newApp.id }, ...prev]);
+    } catch (e) {
+      return "The server could not be reached, so your application was not sent. Please try again.";
+    }
 
     // Real employer application update notification
     const newNotif: AppNotification = {
@@ -713,6 +695,7 @@ export default function App() {
       read: false,
     };
     setNotifications((prev) => [newNotif, ...prev]);
+    return null;
   };
 
   const handleQuickApplySample = (count: number) => {
@@ -796,36 +779,6 @@ export default function App() {
         time: "Just now",
         type: "application",
         company: "MOAS Pipeline",
-        read: false,
-      };
-      setNotifications((prev) => [newNotif, ...prev]);
-    }
-  };
-
-  const handleUpdateApplicationStatus = (
-    appId: string,
-    newStatus: Application["status"]
-  ) => {
-    setApplications((prev) =>
-      prev.map((app) => (app.id === appId ? { ...app, status: newStatus } : app))
-    );
-
-    // Persist status update to Cloud Firestore database
-    authFetch(`/api/applications/${appId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
-    }).catch((e) => console.warn("[MOAS App Status Sync]", e?.message || e));
-
-    const targetApp = applications.find((a) => a.id === appId);
-    if (targetApp) {
-      const newNotif: AppNotification = {
-        id: `notif-${Date.now()}`,
-        title: `Status Update: ${newStatus}`,
-        description: `Your application at ${targetApp.company} is now ${newStatus}.`,
-        time: "Just now",
-        type: "application",
-        company: targetApp.company,
         read: false,
       };
       setNotifications((prev) => [newNotif, ...prev]);
@@ -1169,9 +1122,11 @@ export default function App() {
 
               {/* Main Content Area with Smooth Animation */}
               <main className="lg:col-span-9 xl:col-span-9 min-w-0">
-                <p className="mb-4 px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
-                  Demo project: the jobs and companies that come with MOAS are samples, not real openings.
-                </p>
+                {!import.meta.env.VITE_BROWSER_MODE && (
+                  <p className="mb-4 px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
+                    Demo project: the jobs and companies that come with MOAS are samples, not real openings.
+                  </p>
+                )}
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentNav}
@@ -1206,7 +1161,6 @@ export default function App() {
                         onSelectJob={(j) => setSelectedJob(j)}
                         onToggleSaveJob={handleToggleSaveJob}
                         onUpdateUser={handleUpdateUser}
-                        onUpdateApplicationStatus={handleUpdateApplicationStatus}
                         onQuickApplySample={import.meta.env.DEV ? handleQuickApplySample : undefined}
                         onOpenLiveViewsModal={() => setIsLiveViewsModalOpen(true)}
                       />
@@ -1221,7 +1175,6 @@ export default function App() {
                         applications={applications}
                         onNavigate={handleNavigate}
                         onSelectJob={(j) => setSelectedJob(j)}
-                        onUpdateApplicationStatus={handleUpdateApplicationStatus}
                         onRecordCandidateView={handleEmployerRecordCandidateView}
                       />
                     )}
@@ -1266,7 +1219,6 @@ export default function App() {
                           const targetJob = jobs.find((j) => j.id === app.jobId);
                           if (targetJob) setSelectedJob(targetJob);
                         }}
-                        onUpdateStatus={handleUpdateApplicationStatus}
                         onDeleteApplication={handleDeleteApplication}
                         onQuickApplySample={import.meta.env.DEV ? handleQuickApplySample : undefined}
                       />

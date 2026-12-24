@@ -1,5 +1,6 @@
 # Hosting on Render: dashboard.render.com > New > Blueprint > choose this repository.
-# Render asks for the values marked "sync: false". People need the Gmail values to receive the sign-up code.
+# Render asks for the values marked "sync: false". New users need the TextBee values (textbee.dev, sends
+# SMS through your own Android phone) to receive the sign-up code.
 # The free database is deleted after 30 days unless you upgrade it.
 databases:
   - name: moas-db
@@ -26,9 +27,9 @@ services:
         fromDatabase:
           name: moas-db
           property: connectionString
-      - key: GMAIL_USER
+      - key: TEXTBEE_API_KEY
         sync: false
-      - key: GMAIL_APP_PASSWORD
+      - key: TEXTBEE_DEVICE_ID
         sync: false
       - key: GEMINI_API_KEY
         sync: false

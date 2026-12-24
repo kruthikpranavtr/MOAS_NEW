@@ -1,3 +1,4 @@
+import { config } from "../config/index.js";
 import { getAIClient } from "../integrations/gemini.js";
 import { handleRAGSearch, handleRAGJobMatch, JobDocument } from "../ragEngine.js";
 import { runCareerAgent } from "../agenticEngine.js";
@@ -337,7 +338,7 @@ Only output the JSON array.`;
       const help = getLocalizedFallbackReply(message, language);
       return { success: true, reply: help ? `${why}\n\n${help}` : why, language, live: false, sources: [], source: "offline-help" };
     };
-    if (!ai) return offline("The AI assistant is not connected yet (no Gemini API key on the server), so I can only show basic help.");
+    if (!ai) return offline(config.app.isBrowser ? "AI is off in this demo. Choose \"Turn on AI\" at the top of the page and add your own Gemini key. Until then I can only show basic help." : "The AI assistant is not connected yet (no Gemini API key on the server), so I can only show basic help.");
 
     try {
       const systemInstruction = `You are MOAS AI Career Assistant, the intelligent multilingual chatbot on the MOAS (ML Opportunities and Algorithmic Services) platform.

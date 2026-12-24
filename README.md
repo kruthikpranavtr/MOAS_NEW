@@ -8,6 +8,19 @@ The project aims to bridge the gap between job seekers and employers by providin
 
 Developed as a college project, MOAS explores modern full-stack web technologies, cloud-based authentication, database management, and AI integration.
 
+## Try it
+
+**https://kruthikpranavtr.github.io/MOAS_NEW/** opens the whole app without an account: choose "Enter as a job seeker" or "Enter as an employer".
+
+The public page has no hosting behind it. The same Express server and a PostgreSQL database ([PGlite](https://pglite.dev)) run inside the visitor's browser, so you can sign up, upload a resume, apply, switch to the employer and move the applicant through the stages. The jobs are samples, everything stays in that browser, and "Start again" deletes it. The first visit downloads about 6 MB. AI answers need your own Gemini key ("Turn on AI").
+
+```bash
+npm run build:demo             # builds the public page into site/
+python3 tests/demo_browser.py  # clicks through it (needs Python playwright and Chrome)
+```
+
+`browser/` holds the small stand-ins for Express, the PostgreSQL client and files; the server code itself is the same.
+
 ## Project Overview
 
 Traditional recruitment processes often involve multiple platforms for job searching, resume management, and application tracking. MOAS aims to bring these activities together into a unified application.
@@ -44,7 +57,7 @@ The following are the core capabilities identified from the project's architectu
 
 ### 5. Security and Access Control
 - Role-based authorization
-- Firebase security rules
+- Checks on the server for every request
 - User data ownership validation
 - Input validation and restricted field updates
 - Protection against privilege escalation and unauthorized access
@@ -63,10 +76,10 @@ The exact end-user workflows using these integrations should be verified against
 | Styling | Tailwind CSS |
 | Build Tool | Vite |
 | Backend | Node.js, Express |
-| Database | Firebase Firestore, PGlite |
-| Authentication | Firebase |
+| Database | PostgreSQL (PGlite in the public demo) |
+| Authentication | Server sessions in PostgreSQL, scrypt password hashes |
 | AI Integration | Google GenAI SDK |
-| Communication | Twilio, Nodemailer |
+| Communication | TextBee SMS for sign-up codes |
 | UI and Animation | Lucide React, Motion |
 | Development Tools | npm, TypeScript, tsx, esbuild |
 
@@ -232,5 +245,5 @@ The platform can be extended with advanced AI-driven recommendations, analytics,
 
 ## Put it online
 
-[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/MOAS_NEW) reads `render.yaml` and starts the site with its server. Render asks for `GMAIL_USER` and `GMAIL_APP_PASSWORD` (sign-up codes by email) and `GEMINI_API_KEY`.
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/MOAS_NEW) reads `render.yaml` and starts the site with its server. Render asks for `TEXTBEE_API_KEY` and `TEXTBEE_DEVICE_ID` (without them nobody can receive a sign-up code) and `GEMINI_API_KEY`.
 The free plan sleeps after 15 minutes without visitors, so the first page can take about a minute.

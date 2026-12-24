@@ -213,13 +213,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <Briefcase className="w-4 h-4" />
             <span>Browse Jobs</span>
           </button>
-          <button
-            onClick={() => onNavigate("post-job")}
-            className="px-5 py-2.5 bg-indigo-400 hover:bg-indigo-300 active:bg-indigo-500 text-indigo-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Post a Job</span>
-          </button>
         </div>
       </div>
 

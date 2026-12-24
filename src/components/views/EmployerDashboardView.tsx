@@ -40,11 +40,11 @@ interface EmployerDashboardViewProps {
   applications: Application[];
   onNavigate: (nav: NavigationState) => void;
   onSelectJob?: (job: Job) => void;
-  onUpdateApplicationStatus?: (appId: string, status: Application["status"]) => void;
   onRecordCandidateView?: (candidateId: string, candName: string, roleTitle: string) => void;
 }
 
 interface BackendApplicant {
+  coverLetter?: string;
   id: string;
   jobId: string;
   jobTitle?: string;
@@ -91,7 +91,6 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
   applications: initialPropApps,
   onNavigate,
   onSelectJob,
-  onUpdateApplicationStatus,
   onRecordCandidateView,
 }) => {
   const [activeTab, setActiveTab] = useState<"pipeline" | "jobs" | "company" | "analytics">("pipeline");
@@ -316,10 +315,6 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
         prev.map((a) => (a.id === applicantId ? { ...a, status: newStage } : a))
       );
 
-      if (onUpdateApplicationStatus) {
-        onUpdateApplicationStatus(applicantId, newStage as Application["status"]);
-      }
-
       setActionNotice(`✓ Candidate moved to "${newStage}" stage.`);
       setTimeout(() => setActionNotice(null), 3500);
       loadDashboardData();
@@ -387,7 +382,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
       setLiveApplicants((prev) =>
         prev.map((a) =>
           a.id === selectedApplicantForInterview.id
-            ? { ...a, status: "interview", interviewDate: interviewDateInput }
+            ? { ...a, status: "Interview Scheduled", interviewDate: interviewDateInput }
             : a
         )
       );
@@ -438,7 +433,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
       // Status filter
       if (applicantFilter !== "all") {
         const s = (app.status || "").toLowerCase();
-        const f = applicantFilter.toLowerCase();
+        const f = applicantFilter.toLowerCase().replace("_", " ");
         if (f === "interview" && !s.includes("interview")) return false;
         if (f === "applied" && s !== "applied" && s !== "new") return false;
         if (f !== "interview" && f !== "applied" && !s.includes(f)) return false;
@@ -787,7 +782,7 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredApplicants.map((applicant) => {
-                const stage = (applicant.status || "applied").toLowerCase();
+                const stage = applicant.status === "Interview" ? "Interview Scheduled" : applicant.status || "Applied";
                 return (
                   <div
                     key={applicant.id}
@@ -843,6 +838,13 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                       </div>
                     )}
 
+                    {applicant.coverLetter && (
+                      <details className="text-xs text-slate-700">
+                        <summary className="cursor-pointer font-bold text-indigo-700 py-1">Cover letter</summary>
+                        <p className="mt-1 whitespace-pre-wrap leading-relaxed">{applicant.coverLetter}</p>
+                      </details>
+                    )}
+
                     {/* Contact & Resume */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
                       <div className="flex items-center gap-3">
@@ -878,13 +880,14 @@ export const EmployerDashboardView: React.FC<EmployerDashboardViewProps> = ({
                           onChange={(e) => handleUpdateStage(applicant.id, e.target.value)}
                           className="text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-800 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                         >
-                          <option value="applied">Applied (New)</option>
-                          <option value="under_review">Under Review</option>
-                          <option value="shortlisted">Shortlisted</option>
-                          <option value="interview">Interview Scheduled</option>
-                          <option value="offered">Offer Extended</option>
-                          <option value="hired">Hired</option>
-                          <option value="rejected">Rejected</option>
+                          <option value="Applied">Applied (New)</option>
+                          <option value="Under Review">Under Review</option>
+                          <option value="Shortlisted">Shortlisted</option>
+                          <option value="Interview Scheduled">Interview Scheduled</option>
+                          <option value="Offered">Offer Extended</option>
+                          <option value="Hired">Hired</option>
+                          <option value="Rejected">Rejected</option>
+                          <option value="Withdrawn" disabled>Withdrawn</option>
                         </select>
                       </div>
 

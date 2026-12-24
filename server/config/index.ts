@@ -8,6 +8,7 @@ export const config = {
     env: env.nodeEnv,
     isProduction: env.isProduction,
     isTest: env.isTest,
+    isBrowser: env.isBrowser,
     url: env.appUrl,
   },
   auth: {
