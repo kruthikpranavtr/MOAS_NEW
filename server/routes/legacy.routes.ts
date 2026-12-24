@@ -105,8 +105,8 @@ import multer from "multer";
 const legacyUploadResume = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 const legacyUploadPhoto = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024 } });
 
-legacyRouter.get("/moas/users", (req, res) => userController.getAllUsers(req, res));
-legacyRouter.get("/moas/users/:id", (req, res) => userController.getUserById(req, res));
+legacyRouter.get("/moas/users", requireAuth, requireAdmin, (req, res) => userController.getAllUsers(req, res));
+legacyRouter.get("/moas/users/:id", requireAuth, (req, res) => userController.getUserById(req, res));
 legacyRouter.put("/moas/users/:id", requireAuth, (req, res) => userController.updateProfile(req, res));
 legacyRouter.patch("/moas/users/:id/role", requireAuth, requireAdmin, (req, res) => userController.updateUserRole(req, res));
 legacyRouter.post("/moas/users", authRateLimiter, (req, res) => userController.registerUser(req, res));

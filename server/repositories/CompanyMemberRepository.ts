@@ -96,6 +96,34 @@ export class CompanyMemberRepository {
     return mapRowToMember(res.rows[0]);
   }
 
+  /**
+   * Links an employer to a company they named themselves. A name is not proof, so only a company that
+   * nobody owns and no admin verified can be claimed; otherwise the link waits for the owner's invitation.
+   * Returns true when the employer may act for the company.
+   */
+  async claimCompany(companyId: string, userId: string, client: { query: typeof query } = { query }): Promise<boolean> {
+    const res = await client.query(
+      `SELECT c.owner_user_id, (c.verified OR c.verification_status = 'verified') AS verified,
+              EXISTS (SELECT 1 FROM moas.company_members m WHERE m.company_id = c.id AND m.user_id <> $2 AND m.status = 'accepted') AS has_members,
+              (SELECT m.is_verified AND m.status = 'accepted' FROM moas.company_members m WHERE m.company_id = c.id AND m.user_id = $2) AS is_member
+       FROM moas.companies c WHERE c.id = $1;`,
+      [companyId, userId]
+    );
+    const company = res.rows[0];
+    if (!company) return false;
+    if (company.is_member) return true;
+    const free = !company.verified && !company.has_members && (!company.owner_user_id || company.owner_user_id === userId);
+    await client.query(
+      `INSERT INTO moas.company_members (id, company_id, user_id, role, status, is_verified)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (company_id, user_id) DO UPDATE SET role = EXCLUDED.role, status = EXCLUDED.status, is_verified = EXCLUDED.is_verified
+       WHERE $6 = true;`,
+      [`cm-${userId}-${companyId}`, companyId, userId, free ? "owner" : "recruiter", free ? "accepted" : "pending", free]
+    );
+    if (free) await client.query(`UPDATE moas.companies SET owner_user_id = $1 WHERE id = $2;`, [userId, companyId]);
+    return free;
+  }
+
   async updateMemberRole(
     companyId: string,
     userId: string,

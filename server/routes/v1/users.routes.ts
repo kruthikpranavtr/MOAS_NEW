@@ -15,7 +15,7 @@ const uploadPhoto = multer({
   },
 });
 
-router.get("/", (req, res) => userController.getAllUsers(req, res));
+router.get("/", requireAuth, requireAdmin, (req, res) => userController.getAllUsers(req, res));
 
 const photoUploadMiddleware = (req: any, res: any, next: any) => {
   uploadPhoto.any()(req, res, (err) => {
@@ -61,7 +61,7 @@ router.get("/:id/completeness", requireAuth, (req, res) =>
   userController.getCompleteness(req, res)
 );
 
-router.get("/:id", (req, res) => userController.getUserById(req, res));
+router.get("/:id", requireAuth, (req, res) => userController.getUserById(req, res));
 
 router.post(
   "/",

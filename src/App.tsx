@@ -39,9 +39,6 @@ import { CreateAlertModal } from "./components/modals/CreateAlertModal";
 import { RateCompanyModal } from "./components/modals/RateCompanyModal";
 import { LiveProfileViewsModal } from "./components/modals/LiveProfileViewsModal";
 
-// Initial registered users list - empty for clean user registration & testing
-const initialRegisteredUsers: RegisteredUser[] = [];
-
 // Animation Variants for smooth page transitions
 const pageVariants = {
   initial: {
@@ -74,7 +71,6 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentNav, setCurrentNav] = useState<NavigationState>("login");
-  const [registeredUsers, setRegisteredUsers] = useState<RegisteredUser[]>([]);
   const [pendingUser, setPendingUser] = useState<RegisteredUser | null>(null);
   const [registrationNotice, setRegistrationNotice] = useState<string | undefined>(undefined);
   const [authEmail, setAuthEmail] = useState("");
@@ -169,10 +165,9 @@ export default function App() {
   const fetchDataFromBackend = useCallback(async () => {
     try {
       // Execute fetches in parallel for fast initial load
-      const [jobsData, appsData, usersData, compData, ratingsData, viewsData] = await Promise.all([
+      const [jobsData, appsData, compData, ratingsData, viewsData] = await Promise.all([
         safeFetchJson<{ success: boolean; jobs?: any[]; data?: any }>("/api/jobs"),
         safeFetchJson<{ success: boolean; applications?: any[]; data?: any }>("/api/applications"),
-        safeFetchJson<{ success: boolean; users?: any[] }>("/api/moas/users"),
         safeFetchJson<{ success: boolean; companies?: any[]; data?: any }>("/api/v1/companies?limit=50").then(
           (res) => res || safeFetchJson<{ success: boolean; companies?: any[]; data?: any }>("/api/moas/top-companies")
         ),
@@ -234,19 +229,6 @@ export default function App() {
           status: app.status || "Applied",
         }));
         setApplications(mappedApps);
-      }
-
-      // 3. Registered users
-      if (usersData?.success && Array.isArray(usersData.users)) {
-        const testUsernames = new Set(["arunkumar"]);
-        const filtered = usersData.users.filter(
-          (u: any) => !testUsernames.has(u.username?.toLowerCase() || "")
-        );
-        setRegisteredUsers((prev) => {
-          const existingIds = new Set(prev.map((p) => p.id));
-          const newFromBackend = filtered.filter((u: any) => !existingIds.has(u.id));
-          return [...prev, ...newFromBackend];
-        });
       }
 
       // 4. Companies & Ratings
@@ -580,72 +562,32 @@ export default function App() {
   };
 
   // 3. Verifying OTP: only after OTP is verified is the new account added, authenticated, and granted access
-  const handleOtpVerifySuccess = () => {
-    let targetNav: NavigationState = "dashboard/jobseeker";
-
-    if (pendingUser) {
-      const isEmployer = pendingUser.role?.toLowerCase() === "employer";
-      targetNav = isEmployer ? "dashboard/employer" : "dashboard/jobseeker";
-
-      setRegisteredUsers((prev) => {
-        const updated = [
-          pendingUser,
-          ...prev.filter(
-            (u) =>
-              u.email.toLowerCase() !== pendingUser.email.toLowerCase() &&
-              u.id.toLowerCase() !== pendingUser.id.toLowerCase() &&
-              (u.username ? u.username.toLowerCase() !== pendingUser.username?.toLowerCase() : true)
-          ),
-        ];
-        return updated;
-      });
-
-      const prev = initialProfile;
-      setUser({
-        ...prev,
-        ...(pendingUser as Partial<UserProfile>),
-        id: pendingUser.id,
-        username: pendingUser.username,
-        password: pendingUser.password,
-        name: pendingUser.name,
-        email: pendingUser.email,
-        role: pendingUser.role?.toLowerCase() === "admin"
-          ? "Admin"
-          : pendingUser.role?.toLowerCase() === "employer"
-          ? "Employer"
-          : "Candidate",
-        companyName: pendingUser.companyName || prev.companyName,
-        companyEmail: pendingUser.companyEmail || prev.companyEmail,
-        industry: pendingUser.industry || prev.industry,
-        companySize: pendingUser.companySize || prev.companySize,
-        contactPerson: pendingUser.contactPerson || prev.contactPerson,
-        companyWebsite: pendingUser.companyWebsite || prev.companyWebsite,
-        avatarUrl: pendingUser.avatarUrl || prev.avatarUrl,
-        location: pendingUser.location || prev.location,
-        resumes: pendingUser.resumes || prev.resumes,
-      });
-
-      // Synchronize permanent candidate or employer record to backend
-      authFetch("/api/moas/users", {
+  const handleOtpVerifySuccess = async () => {
+    if (!pendingUser) {
+      setCurrentNav("register");
+      return;
+    }
+    // The account exists only once the server has saved it
+    let failure = "";
+    try {
+      const res = await fetch("/api/moas/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(pendingUser),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data?.token) {
-            localStorage.setItem("moas_auth_token", data.token);
-          }
-        })
-        .catch((e) => console.warn("[MOAS User Sync]", e?.message || e));
-
-      setPendingUser(null);
+      });
+      const data = await res.json();
+      if (res.ok && data?.token && data?.user) {
+        localStorage.setItem("moas_auth_token", data.token);
+        handleDirectLoginSuccess(data.user);
+        fetchDataFromBackend();
+        return;
+      }
+      failure = data?.error || "Your account could not be created. Please try again.";
+    } catch (e) {
+      failure = "The server could not be reached, so your account was not created. Please try again.";
     }
-
-    setRegistrationNotice(undefined);
-    setIsAuthenticated(true);
-    // Conditional role-based redirection post-registration
-    setCurrentNav(targetNav);
+    setRegistrationNotice(failure);
+    setCurrentNav("register");
   };
 
   // Logout handler
@@ -1063,61 +1005,7 @@ export default function App() {
   const handleUpdateUser = async (updated: UserProfile) => {
     setUser(updated);
 
-    // 1. Synchronize registeredUsers list in state
-    setRegisteredUsers((prev) => {
-      const idx = prev.findIndex(
-        (u) =>
-          u.id.toLowerCase() === updated.id.toLowerCase() ||
-          (u.email && u.email.toLowerCase() === updated.email.toLowerCase())
-      );
-      let nextList: RegisteredUser[];
-      if (idx !== -1) {
-        nextList = [...prev];
-        nextList[idx] = {
-          ...nextList[idx],
-          name: updated.name,
-          email: updated.email,
-          phone: updated.phone,
-          role: updated.role as any,
-          companyName: updated.companyName,
-          companyEmail: updated.companyEmail,
-          industry: updated.industry,
-          companySize: updated.companySize,
-          contactPerson: updated.contactPerson,
-          companyWebsite: updated.companyWebsite,
-          avatarUrl: updated.avatarUrl,
-          location: updated.location,
-          skills: updated.skills,
-          resumes: updated.resumes,
-        };
-      } else {
-        nextList = [
-          {
-            id: updated.id,
-            username: updated.username,
-            name: updated.name,
-            email: updated.email,
-            phone: updated.phone,
-            role: updated.role as any,
-            companyName: updated.companyName,
-            companyEmail: updated.companyEmail,
-            industry: updated.industry,
-            companySize: updated.companySize,
-            contactPerson: updated.contactPerson,
-            companyWebsite: updated.companyWebsite,
-            avatarUrl: updated.avatarUrl,
-            location: updated.location,
-            skills: updated.skills,
-            resumes: updated.resumes,
-            createdAt: updated.memberSince || new Date().toISOString(),
-          },
-          ...prev,
-        ];
-      }
-      return nextList;
-    });
-
-    // 3. Persist to backend and Google Cloud Firestore database
+    // Persist to the backend
     try {
       await authFetch(`/api/moas/users/${updated.id}`, {
         method: "PUT",
@@ -1230,7 +1118,6 @@ export default function App() {
                 {currentNav === "login" && (
                   <LoginView
                     initialEmail={authEmail}
-                    registeredUsers={registeredUsers}
                     onDirectLoginSuccess={handleDirectLoginSuccess}
                     onNewUserDetected={handleNewUserDetected}
                     onNavigateRegister={handleNavigateRegister}
@@ -1332,7 +1219,6 @@ export default function App() {
                         user={user}
                         jobs={jobs}
                         applications={applications}
-                        registeredUsers={registeredUsers}
                         onNavigate={handleNavigate}
                         onSelectJob={(j) => setSelectedJob(j)}
                         onUpdateApplicationStatus={handleUpdateApplicationStatus}

@@ -1,6 +1,8 @@
 import { userRepository } from "../repositories/UserRepository.js";
 import { UserRecord, SanitizedUser, UserRole, CandidateProfileRecord } from "../models/types.js";
-import { hashPassword, sanitizeUser } from "../utils/crypto.js";
+import { hashPassword, sanitizeUser, validatePasswordStrength } from "../utils/crypto.js";
+import { withTransaction } from "../db/postgresClient.js";
+import { authService } from "./AuthService.js";
 import { createSessionRecord } from "../middleware/auth.js";
 import { auditLogger } from "../utils/auditLogger.js";
 import {
@@ -20,67 +22,73 @@ export class UserService {
     return all.map((u) => sanitizeUser(u)!);
   }
 
+  /** What other logged-in people may see: no email, phone, resumes or company contact. */
+  publicCard(user: SanitizedUser) {
+    const { id, name, role, avatarUrl, companyName, location, quote, aboutMe, skills, experienceLevel } = user;
+    return { id, name, role, avatarUrl, companyName, location, quote, aboutMe, skills, experienceLevel };
+  }
+
   async getUserById(idOrEmail: string): Promise<SanitizedUser | null> {
     const user = await userRepository.getByIdOrEmail(idOrEmail);
     return sanitizeUser(user);
   }
 
+  /**
+   * Creates a new account. It never touches an existing one: this route is open to everybody, so an
+   * update here would let anyone set a new password for another person's account.
+   */
   async registerUser(data: Partial<UserRecord>): Promise<{ user: SanitizedUser; token: string }> {
-    return await this.registerOrUpsertUser(data);
-  }
+    const email = data.email?.trim().toLowerCase();
+    const username = data.username?.trim().toLowerCase();
+    const id = data.id?.trim() || `MOAS-ID-${Math.floor(10000 + Math.random() * 90000)}`;
+    const password = data.password ? String(data.password).trim() : "";
 
-  async registerOrUpsertUser(data: Partial<UserRecord>): Promise<{ user: SanitizedUser; token: string }> {
-    const email = data.email?.trim();
-    const id = data.id?.trim();
-    const username = data.username?.trim();
+    if (!email || !email.includes("@")) throw new Error("A valid email address is required.");
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(id)) throw new Error("The user ID may only contain letters, numbers, hyphens and underscores.");
+    const strength = validatePasswordStrength(password);
+    if (!strength.valid) throw new Error(strength.error);
 
-    if (!email && !id && !username) {
-      throw new Error("Email, username, or ID is required");
+    for (const [label, value] of [["email", email], ["username", username], ["user ID", id]] as const) {
+      if (value && (await userRepository.getByIdOrEmail(value))) {
+        throw new Error(`This ${label} is already registered. Please log in or choose another.`);
+      }
     }
 
-    const existing = await userRepository.getByIdOrEmail(id || email || username || "");
-    const permanentId = id || existing?.id || `MOAS-ID-${Math.floor(10000 + Math.random() * 90000)}`;
-
-    const rawPass = data.password ? String(data.password).trim() : "User@2026!";
-    const hashedPassword = rawPass.startsWith("scrypt:") ? rawPass : hashPassword(rawPass);
-
-    // Prevent Admin self-registration: only Candidate or Employer allowed on public registration
-    const requestedRole = (data.role || "").toLowerCase();
-    const safeRole: UserRole = requestedRole === "employer" ? "Employer" : "Candidate";
-
+    // Admin accounts cannot be self-registered
+    const role: UserRole = (data.role || "").toLowerCase() === "employer" ? "Employer" : "Candidate";
+    const now = new Date().toISOString();
     const userToSave: UserRecord = {
-      id: permanentId,
-      username: username || existing?.username || permanentId.toLowerCase(),
-      password: hashedPassword,
-      name: data.name || existing?.name || "New User",
-      email: email || existing?.email || `${permanentId.toLowerCase()}@moas.internal`,
-      phone: data.phone || existing?.phone || "+91 98000 00000",
-      role: existing ? existing.role : safeRole, // Never allow role escalation on upsert
-      companyName: data.companyName !== undefined ? data.companyName : existing?.companyName,
-      companyEmail: data.companyEmail !== undefined ? data.companyEmail : existing?.companyEmail,
-      industry: data.industry !== undefined ? data.industry : existing?.industry,
-      companySize: data.companySize !== undefined ? data.companySize : existing?.companySize,
-      contactPerson: data.contactPerson !== undefined ? data.contactPerson : existing?.contactPerson,
-      companyWebsite: data.companyWebsite !== undefined ? data.companyWebsite : existing?.companyWebsite,
-      avatarUrl: data.avatarUrl || existing?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=faces",
-      location: data.location || existing?.location || "Bangalore, India",
-      quote: data.quote !== undefined ? data.quote : (existing?.quote ?? "Innovate, build, excel."),
-      aboutMe: data.aboutMe !== undefined ? data.aboutMe : (existing?.aboutMe ?? "Verified professional on MOAS Platform."),
-      skills: data.skills || existing?.skills || ["Problem Solving", "Communication", "Software Engineering"],
-      experienceLevel: data.experienceLevel || existing?.experienceLevel,
-      education: data.education || existing?.education || [],
-      resumes: data.resumes || existing?.resumes || [],
-      createdAt: existing?.createdAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      id,
+      username: username || id.toLowerCase(),
+      password: hashPassword(password),
+      name: data.name?.trim() || "New User",
+      email,
+      phone: data.phone || "",
+      role,
+      companyName: data.companyName,
+      companyEmail: data.companyEmail,
+      industry: data.industry,
+      companySize: data.companySize,
+      contactPerson: data.contactPerson,
+      companyWebsite: data.companyWebsite,
+      avatarUrl: data.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=faces",
+      location: data.location || "Bangalore, India",
+      quote: data.quote || "",
+      aboutMe: data.aboutMe || "",
+      skills: data.skills || [],
+      experienceLevel: data.experienceLevel,
+      education: data.education || [],
+      resumes: data.resumes || [],
+      createdAt: now,
+      updatedAt: now,
     };
 
-    const saved = await userRepository.save(userToSave);
-    const token = await createSessionRecord(saved);
-
-    return {
-      user: sanitizeUser(saved)!,
-      token,
-    };
+    const saved = await withTransaction(async (client) => {
+      const user = await userRepository.save(userToSave);
+      if (role === "Employer") await authService.setUpEmployer(client, userToSave);
+      return user;
+    });
+    return { user: sanitizeUser(saved)!, token: await createSessionRecord(saved) };
   }
 
   async updateProfile(

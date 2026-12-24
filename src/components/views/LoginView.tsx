@@ -19,7 +19,6 @@ import { ForgotPasswordModal } from "../modals/ForgotPasswordModal";
 
 interface LoginViewProps {
   initialEmail?: string;
-  registeredUsers: RegisteredUser[];
   onDirectLoginSuccess: (user: RegisteredUser) => void;
   onNewUserDetected: (email: string) => void;
   onNavigateRegister: (email?: string) => void;
@@ -27,7 +26,6 @@ interface LoginViewProps {
 
 export const LoginView: React.FC<LoginViewProps> = ({
   initialEmail = "",
-  registeredUsers,
   onDirectLoginSuccess,
   onNewUserDetected,
   onNavigateRegister,

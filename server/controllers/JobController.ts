@@ -122,16 +122,8 @@ export class JobController {
             const isMember = userMemberships.some(
               (m) => m.companyId === existingComp.id && (m.isVerified || m.role === "owner" || m.role === "admin")
             );
-            if (!isMember && userMemberships.length > 0) {
-              return sendError(res, "Forbidden: You are not authorized to post jobs on behalf of this company.", 403);
-            }
-            if (!isMember && userMemberships.length === 0) {
-              await companyMemberRepository.addMember({
-                companyId: existingComp.id,
-                userId: callerId,
-                role: "owner",
-                isVerified: true,
-              });
+            if (!isMember && (userMemberships.length > 0 || !(await companyMemberRepository.claimCompany(existingComp.id, callerId)))) {
+              return sendError(res, `Forbidden: ${existingComp.name} is already on MOAS. Ask its owner to invite you before posting jobs for it.`, 403);
             }
             targetCompanyId = existingComp.id;
           } else {
@@ -164,14 +156,11 @@ export class JobController {
                   ownerUserId: callerId,
                   verified: false,
                 }));
+              if (!(await companyMemberRepository.claimCompany(comp.id, callerId))) {
+                return sendError(res, `Forbidden: ${comp.name} is already on MOAS. Ask its owner to invite you before posting jobs for it.`, 403);
+              }
               targetCompanyId = comp.id;
               targetCompanyName = comp.name;
-              await companyMemberRepository.addMember({
-                companyId: comp.id,
-                userId: callerId,
-                role: "owner",
-                isVerified: true,
-              });
             }
           }
         }

@@ -155,7 +155,7 @@ export class UserRepository implements IUserRepository {
       if (existing.rows.length > 0) {
         passwordHash = existing.rows[0].password_hash;
       } else {
-        passwordHash = hashPassword("Default@Secure2026");
+        throw new Error("A password is required to create an account.");
       }
     }
 

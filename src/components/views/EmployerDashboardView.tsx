@@ -38,7 +38,6 @@ interface EmployerDashboardViewProps {
   user: UserProfile;
   jobs: Job[];
   applications: Application[];
-  registeredUsers?: RegisteredUser[];
   onNavigate: (nav: NavigationState) => void;
   onSelectJob?: (job: Job) => void;
   onUpdateApplicationStatus?: (appId: string, status: Application["status"]) => void;

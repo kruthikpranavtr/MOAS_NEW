@@ -11,6 +11,8 @@ import { migrator } from "../server/db/migrator.js";
 // Import initialized Express app
 const { app } = await import("../server.js");
 
+const acme = `Acme Tech ${Date.now()}`; // a name owned by an earlier run could not be used again
+
 test("MOAS Security & Production Runtime Test Suite", async (t) => {
   await initDatabase();
   await migrator.runMigrations();
@@ -118,20 +120,39 @@ test("MOAS Security & Production Runtime Test Suite", async (t) => {
   });
 
   // 6. Password Protection across all User APIs
-  await t.test("6. Password protection: GET /api/moas/users and /api/moas/users/:id never leak passwords", async () => {
-    const listRes = await request(app).get("/api/moas/users");
-    assert.equal(listRes.status, 200);
-    assert.ok(Array.isArray(listRes.body.users));
+  await t.test("6. Privacy: the user list is for admins, and one user is readable only after login", async () => {
+    assert.equal((await request(app).get("/api/moas/users")).status, 401);
+    assert.equal((await request(app).get("/api/v1/users")).status, 401);
+    assert.equal((await request(app).get(`/api/moas/users/${candidateId}`)).status, 401);
+    const asCandidate = await request(app).get("/api/moas/users").set("Authorization", `Bearer ${candidateToken}`);
+    assert.equal(asCandidate.status, 403);
 
-    for (const u of listRes.body.users) {
-      assert.equal(u.password, undefined, `User ${u.id} exposed password!`);
-      assert.equal(u.passwordHash, undefined, `User ${u.id} exposed passwordHash!`);
+    const own = await request(app).get(`/api/moas/users/${candidateId}`).set("Authorization", `Bearer ${candidateToken}`);
+    assert.equal(own.status, 200);
+    assert.ok(own.body.user.email);
+    assert.equal(own.body.user.password, undefined);
+    assert.equal(own.body.user.passwordHash, undefined);
+  });
+
+  await t.test("6b. Account takeover: registering again with a known ID, email or username changes nothing", async () => {
+    const attack = { name: "Attacker", password: "AttackerPassword@2026!", role: "Candidate" };
+    for (const body of [
+      { ...attack, id: candidateId, email: `x-${candidateId}@evil.internal` },
+      { ...attack, id: candidateId },
+      { ...attack, email: `${candidateId}@moas.internal`.toUpperCase() },
+      { ...attack, email: `y-${candidateId}@evil.internal`, username: `USER_${candidateId}` },
+      { ...attack, id: `${candidateId}@moas.internal`, email: `z-${candidateId}@evil.internal` },
+    ]) {
+      const res = await request(app).post("/api/moas/users").send(body);
+      assert.ok([400, 409].includes(res.status), JSON.stringify(body));
+      assert.equal(res.body.token, undefined);
     }
-
-    const singleRes = await request(app).get(`/api/moas/users/${candidateId}`);
-    assert.equal(singleRes.status, 200);
-    assert.equal(singleRes.body.user.password, undefined);
-    assert.equal(singleRes.body.user.passwordHash, undefined);
+    const login = (password: string) => request(app).post("/api/auth/login").send({ identifier: candidateId, password });
+    assert.equal((await login("AttackerPassword@2026!")).status, 401);
+    assert.equal((await login("CandidateSecurePassword@2026!")).status, 200);
+    // No password means no account, never a known default
+    assert.equal((await request(app).post("/api/moas/users").send({ email: `n-${candidateId}@moas.internal` })).status, 400);
+    assert.equal((await request(app).post("/api/moas/users").send({ email: `h-${candidateId}@moas.internal`, password: "scrypt:aa:bb" })).status, 400);
   });
 
   // 7. Setup Employer and Attacker Accounts
@@ -146,7 +167,7 @@ test("MOAS Security & Production Runtime Test Suite", async (t) => {
         email: `${employerId}@company.internal`,
         password: "EmployerPassword@2026!",
         role: "Employer",
-        companyName: "Acme Tech",
+        companyName: acme,
       });
     assert.equal(empRes.status, 200);
     employerToken = empRes.body.token;
@@ -164,6 +185,30 @@ test("MOAS Security & Production Runtime Test Suite", async (t) => {
       });
     assert.equal(atkRes.status, 200);
     attackerToken = atkRes.body.token;
+  });
+
+  await t.test("7b. Naming another company at sign-up gives no access to it", async () => {
+    const stamp = Date.now();
+    const name = `Owned Corp ${stamp}`;
+    const join = (n: string, companyName: string) =>
+      request(app).post("/api/moas/users").send({
+        id: `own-${n}-${stamp}`, username: `own_${n}_${stamp}`, name: "Recruiter", email: `own-${n}-${stamp}@moas.internal`,
+        password: "OwnerPassword@2026!", role: "Employer", companyName,
+      });
+    const owner = (await join("a", name)).body.token;
+    const stranger = (await join("b", name.toUpperCase())).body.token;
+    const post = (token: string, body = {}) =>
+      request(app).post("/api/jobs").set("Authorization", `Bearer ${token}`).send({ title: "Engineer", company: name, description: "A job", ...body });
+
+    const job = await post(owner);
+    assert.equal(job.status, 201);
+    assert.equal((await post(stranger)).status, 403);
+    assert.equal((await post(stranger, { company: undefined })).status, 403);
+
+    await request(app).post("/api/applications").set("Authorization", `Bearer ${candidateToken}`).send({ jobId: job.body.job.id });
+    const seen = async (token: string) => JSON.stringify((await request(app).get("/api/v1/employer/applicants").set("Authorization", `Bearer ${token}`)).body);
+    assert.ok((await seen(owner)).includes(candidateId));
+    assert.ok(!(await seen(stranger)).includes(candidateId));
   });
 
   // 8. Unauthorized API Access
@@ -204,7 +249,7 @@ test("MOAS Security & Production Runtime Test Suite", async (t) => {
       .set("Authorization", `Bearer ${employerToken}`)
       .send({
         title: "Senior AI Engineer",
-        company: "Acme Tech",
+        company: acme,
         location: "Bangalore / Remote",
         salary: "$150,000",
       });
@@ -219,7 +264,7 @@ test("MOAS Security & Production Runtime Test Suite", async (t) => {
       .send({
         jobId: createdJobId,
         jobTitle: "Senior AI Engineer",
-        company: "Acme Tech",
+        company: acme,
         resumeName: "Candidate_Resume.pdf",
       });
     assert.equal(candAppRes.status, 201);

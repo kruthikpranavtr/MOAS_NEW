@@ -208,7 +208,7 @@ export const OtpView: React.FC<OtpViewProps> = ({
 
   const maskedPhone = phone
     ? phone.replace(/(\+?\d{2,3})(\d{4})(\d{4})/, "$1 **** $3")
-    : "+91 98437 67005";
+    : "your phone";
   const maskedEmail = email
     ? email.replace(/(.{2})(.*)(@.*)/, "$1****$3")
     : "user@domain.com";

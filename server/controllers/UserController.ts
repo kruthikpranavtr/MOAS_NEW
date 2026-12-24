@@ -16,14 +16,16 @@ export class UserController {
     }
   }
 
-  async getUserById(req: Request, res: Response) {
+  async getUserById(req: AuthenticatedRequest, res: Response) {
     try {
       const { id } = req.params;
       const user = await userService.getUserById(id);
       if (!user) {
         return sendError(res, `User with ID "${id}" not found`, 404);
       }
-      return sendSuccess(res, { user });
+      const isSelf = req.user!.userId === user.id;
+      const isAdmin = (req.user!.role || "").toLowerCase() === "admin";
+      return sendSuccess(res, { user: isSelf || isAdmin ? user : userService.publicCard(user) });
     } catch (error: any) {
       logger.error("[User] getUserById error:", error);
       return sendError(res, error.message || "Failed to fetch user", 500);
