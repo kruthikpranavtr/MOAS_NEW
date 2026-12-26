@@ -259,13 +259,13 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
         </div>
 
         {/* Tab Selector: Overview | RAG Deep Match | Agentic Auto-Apply */}
-        <div className="px-6 sm:px-8 pt-4 pb-0 bg-white border-b border-slate-100 flex items-center gap-2 overflow-x-auto">
+        <div className="shrink-0 px-4 sm:px-8 pt-4 pb-0 bg-white border-b border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
           <button
             onClick={() => {
               setActiveTab("overview");
               setShowApplyForm(false);
             }}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+            className={`px-2.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-b-2 ${
               activeTab === "overview" && !showApplyForm
                 ? "border-indigo-700 text-indigo-800 bg-indigo-50/60"
                 : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
@@ -281,7 +281,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
               setShowApplyForm(false);
               if (!ragResult && !isRagLoading) handleRunRAGMatch();
             }}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+            className={`px-2.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-b-2 ${
               activeTab === "rag-match"
                 ? "border-indigo-700 text-indigo-800 bg-indigo-50/60"
                 : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
@@ -289,7 +289,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
           >
             <BookOpen className="w-4 h-4 text-emerald-600" />
             <span>RAG Deep Match</span>
-            <span className="px-1.5 py-0.5 text-[10px] bg-emerald-100 text-emerald-800 rounded-full font-extrabold">
+            <span className="hidden sm:inline px-1.5 py-0.5 text-[10px] bg-emerald-100 text-emerald-800 rounded-full font-extrabold">
               RAG
             </span>
           </button>
@@ -300,7 +300,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
               setShowApplyForm(false);
               if (!agentResult && !isAgentRunning) handleRunAgent();
             }}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+            className={`px-2.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-b-2 ${
               activeTab === "agentic-apply"
                 ? "border-indigo-700 text-indigo-800 bg-indigo-50/60"
                 : "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
@@ -308,7 +308,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
           >
             <Bot className="w-4 h-4 text-indigo-600" />
             <span>Agentic Auto-Apply</span>
-            <span className="px-1.5 py-0.5 text-[10px] bg-indigo-100 text-indigo-800 rounded-full font-extrabold">
+            <span className="hidden sm:inline px-1.5 py-0.5 text-[10px] bg-indigo-100 text-indigo-800 rounded-full font-extrabold">
               AGENT
             </span>
           </button>
@@ -774,7 +774,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 
               {/* MOAS Algorithmic Match Card */}
               {jobMatch.matchScore !== null && (
-                <div className="p-4 bg-gradient-to-r from-indigo-50 via-emerald-50/60 to-slate-50 border border-indigo-200/80 rounded-2xl flex items-center justify-between gap-4">
+                <div className="p-4 bg-gradient-to-r from-indigo-50 via-emerald-50/60 to-slate-50 border border-indigo-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
                       {jobMatch.matchScore}%
@@ -794,7 +794,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                       setActiveTab("rag-match");
                       if (!ragResult && !isRagLoading) handleRunRAGMatch();
                     }}
-                    className="px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl transition-colors shrink-0 cursor-pointer"
+                    className="self-start sm:self-auto px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl transition-colors shrink-0 cursor-pointer"
                   >
                     View RAG Details
                   </button>
